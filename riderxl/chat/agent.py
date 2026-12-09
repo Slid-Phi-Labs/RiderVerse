@@ -27,7 +27,7 @@ AGENT_NAME = "RiderXL"
 
 # Scopes the agent asks a personal identity for (shown on the card).
 # Review fix 2026-10-07: approvals ride on a DEDICATED spend:approve scope
-# (not chat:write — privilege conflation). The permission card grants all
+# (not chat:write - privilege conflation). The permission card grants all
 # four; approve/deny of spend-like requests checks spend:approve only.
 AGENT_SCOPES = ["chat:read", "chat:write", "spend:propose", "spend:approve"]
 
@@ -39,7 +39,7 @@ SPEND_KEYWORDS = (
 # Review fix 2026-10-07: word-boundary regexes compiled from the keyword
 # list. The old `k in low` substring test over-triggered ("book" matched
 # "bookkeeper") and under-triggered on trivial spacing games. This is
-# still a heuristic — a determined obfuscator ("b o o k") beats any
+# still a heuristic - a determined obfuscator ("b o o k") beats any
 # keyword list; the hard guarantee is that NOTHING acts without an
 # approval, not that every phrasing is caught. Documented, not hidden.
 _SPEND_RES = [

@@ -1,4 +1,4 @@
-"""chat/tests/test_auth.py — caller-auth (proof-of-ownership) tests.
+"""chat/tests/test_auth.py - caller-auth (proof-of-ownership) tests.
 
 Review fix 2026-10-07 (BLOCKER): trust-mutating chat endpoints accepted a
 client-supplied identity_id / member_id with NO proof of ownership, so a
@@ -35,7 +35,7 @@ from chat import server
 from chat import permissions as perms
 
 
-# Every test (unit and live) gets a scratch key registry — the real
+# Every test (unit and live) gets a scratch key registry - the real
 # chat/data/identity_keys.json is never touched by tests.
 @pytest.fixture(autouse=True)
 def _scratch_keys(tmp_path, monkeypatch):

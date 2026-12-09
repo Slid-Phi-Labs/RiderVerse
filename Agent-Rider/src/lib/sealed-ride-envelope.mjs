@@ -1,10 +1,10 @@
 /**
- * Sealed ride payload envelope — create → bind seat → verify (PARKED / not live).
+ * Sealed ride payload envelope - create -> bind seat -> verify (PARKED / not live).
  *
  * Packs metadata for a future sealed mint boundary. Never embeds or logs ar_
  * values, RIDER_PRIVATE_KEY, JWTs, or payment secrets.
  *
- * Env: SEALED_RIDE_REQUIRED — default off. Truthy: "1" | "true" | "yes".
+ * Env: SEALED_RIDE_REQUIRED - default off. Truthy: "1" | "true" | "yes".
  * When on, verifySealedRideForExecute refuses unbound / invalid envelopes.
  * When off, verify is a no-op allow (production unchanged).
  *
@@ -43,7 +43,7 @@ export function isSealedRideRequired(env = process.env) {
 
 /**
  * Deep-ish redact for log-safe JSON: strips forbidden keys, redacts string
- * values that look like ar_… secrets. Does not claim encryption.
+ * values that look like ar_... secrets. Does not claim encryption.
  *
  * @param {unknown} input
  * @returns {unknown}
@@ -80,7 +80,7 @@ export function serializeSealedRideEnvelope(envelope) {
 }
 
 /**
- * Create an unbound sealed-ride envelope (structure only — not live Nitro).
+ * Create an unbound sealed-ride envelope (structure only - not live Nitro).
  *
  * @param {{ purpose?: string, agent_id?: string | null, rider_claims?: object | null, attestation?: object | null }} [opts]
  * @returns {object}
@@ -151,9 +151,9 @@ export function bindSealedRideSeat(envelope, seat) {
 
 /**
  * Verify sealed ride for execute path.
- * - SEALED_RIDE_REQUIRED off → allow (pass-through).
- * - on + missing/unbound/invalid → refuse.
- * - on + bound + shape-ok → accept (structure gate only; not Nitro-live).
+ * - SEALED_RIDE_REQUIRED off -> allow (pass-through).
+ * - on + missing/unbound/invalid -> refuse.
+ * - on + bound + shape-ok -> accept (structure gate only; not Nitro-live).
  *
  * @param {unknown} envelope
  * @param {NodeJS.ProcessEnv | Record<string, string | undefined>} [env]
@@ -239,7 +239,7 @@ export function sealedRefuseBody(error, extra = {}) {
     status: "sealed_ride_required_refused",
     live: false,
     message:
-      "Sealed ride is PARKED until proven — SEALED_RIDE_REQUIRED fail-closed (not live Nitro).",
+      "Sealed ride is PARKED until proven - SEALED_RIDE_REQUIRED fail-closed (not live Nitro).",
     docs: SEALED_RIDE_DOCS,
     hint: "Unset SEALED_RIDE_REQUIRED (default off) for normal execute. Do not claim sealed host.",
     ...extra,

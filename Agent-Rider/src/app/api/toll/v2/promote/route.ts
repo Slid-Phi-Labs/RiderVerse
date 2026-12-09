@@ -5,8 +5,8 @@ import { isToll2PromoteLive, TOLL2_PROMOTE_OFF_BODY } from "@/lib/toll-flags";
 import { checkCheckoutLimit, getClientIp } from "@/lib/rate-limit";
 
 /**
- * Toll 2 promote — Stripe $9/mo per capability.
- * Flag TOLL2_PROMOTE_LIVE default OFF → 503 stub (no charge, no subscription create).
+ * Toll 2 promote - Stripe $9/mo per capability.
+ * Flag TOLL2_PROMOTE_LIVE default OFF -> 503 stub (no charge, no subscription create).
  * When ON: creates a Checkout Session for STRIPE_CAPABILITY_PROMOTE_PRICE_ID
  * ($9/mo recurring). The Stripe webhook (checkout.session.completed) marks the
  * capability promoted via its placement { promoted, promoted_until }.
@@ -30,8 +30,8 @@ export async function POST(req: NextRequest) {
       {
         ...TOLL2_PROMOTE_OFF_BODY,
         shape_when_live: {
-          body: { capability_id: "cap_…", email: "optional@example.com" },
-          auth: "Authorization: Bearer <redacted>… or X-Merchant-Key",
+          body: { capability_id: "cap_...", email: "optional@example.com" },
+          auth: "Authorization: Bearer <redacted>... or X-Merchant-Key",
           env: ["STRIPE_CAPABILITY_PROMOTE_PRICE_ID", "TOLL2_PROMOTE_LIVE"],
         },
       },
@@ -66,7 +66,7 @@ export async function POST(req: NextRequest) {
     if (typeof body?.capability_id === "string") capabilityId = body.capability_id.trim();
     if (typeof body?.email === "string" && EMAIL_RE.test(body.email)) email = body.email;
   } catch {
-    // no body — capability_id check below will 400 honestly
+    // no body - capability_id check below will 400 honestly
   }
 
   if (!capabilityId) {

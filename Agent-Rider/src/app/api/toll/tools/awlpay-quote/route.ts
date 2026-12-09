@@ -14,12 +14,12 @@ import {
 import { runAwlpayQuote, validateAwlpayQuote } from "@/lib/toll-tools-wave3.mjs";
 
 /**
- * Tool — cross-rail payment quote ($0.005 per quote, 5,000 µUSDC).
+ * Tool - cross-rail payment quote ($0.005 per quote, 5,000 µUSDC).
  * POST /api/toll/tools/awlpay-quote { amount_uusdc, rail }
- * → pure integer math, no dependencies: fee_uusdc = ceil(amount * 0.5%)
+ * -> pure integer math, no dependencies: fee_uusdc = ceil(amount * 0.5%)
  * computed WITHOUT floats as floor((amount*5 + 999) / 1000); net_uusdc =
  * amount_uusdc - fee_uusdc. Only fails on bad input (400).
- * Flag TOLL_TOOLS_LIVE default OFF → 503 (no state).
+ * Flag TOLL_TOOLS_LIVE default OFF -> 503 (no state).
  */
 
 const TOOL = "awlpay-quote" as const;
@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(TOLL_TOOLS_OFF_BODY, { status: 503, headers: TOOL_CORS_HEADERS });
   }
 
-  // Corruption sandbox: demo key runs input validation only — no sign,
+  // Corruption sandbox: demo key runs input validation only - no sign,
   // no meter, no side effects.
   if (isSandboxRequest(req)) {
     return sandboxTool(req, TOOL, (body: unknown): ToolValidateResult => {
@@ -57,7 +57,7 @@ export async function POST(req: NextRequest) {
   const v = validateAwlpayQuote(body);
   if (v.ok === false) return bad(400, v.code, { reason: v.reason });
 
-  // Pure integer math — no dependencies, cannot fail closed.
+  // Pure integer math - no dependencies, cannot fail closed.
   const out = runAwlpayQuote(v.value);
 
   const price_uusdc = TOOL_PRICE_UUSDC_FLAT[TOOL] ?? 5_000;

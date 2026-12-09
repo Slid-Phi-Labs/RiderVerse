@@ -30,7 +30,7 @@ export function registerCddgTools(
     "cddg_query_plane",
     {
       description:
-        "Query residual state of a single CDDG plane (0..359). Continuous Dark-Degree Geometry — public residual fingerprint surface.",
+        "Query residual state of a single CDDG plane (0..359). Continuous Dark-Degree Geometry - public residual fingerprint surface.",
       inputSchema: {
         plane: z.number().describe("Plane index 0..359"),
       },
@@ -60,7 +60,7 @@ export function registerCddgTools(
     "cddg_residual_summary",
     {
       description:
-        "Compressed public residual summary — active planes, energy, dual error, top planes, swarm/bindings counts.",
+        "Compressed public residual summary - active planes, energy, dual error, top planes, swarm/bindings counts.",
       inputSchema: {},
     },
     async () => textResult({ ok: true, summary: sys.residualSummary() })
@@ -139,7 +139,7 @@ export function registerCddgTools(
           ticks: n,
           reports,
           summary: sys.residualSummary(),
-          stamp: "Smart Frame Certified · SFv1 · Level SF-1 · L/C/D",
+          stamp: "Smart Frame Certified | SFv1 | Level SF-1 | L/C/D",
         });
       } catch (err) {
         return errorResult(err);
@@ -151,7 +151,7 @@ export function registerCddgTools(
     "cddg_bind_contract",
     {
       description:
-        "Bind a live Agent-Rider contract (ctr_…) to a residual plane. Emits a residual marker fingerprint. Prefer exactness.passed contracts.",
+        "Bind a live Agent-Rider contract (ctr_...) to a residual plane. Emits a residual marker fingerprint. Prefer exactness.passed contracts.",
       inputSchema: {
         rider_token: riderTokenField,
         contract_id: z.string().describe("e.g. ctr_1ec3e1bdb32541f0"),

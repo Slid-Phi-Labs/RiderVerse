@@ -1,7 +1,7 @@
 import { getDB } from "@/lib/db";
 import { createNotification } from "@/lib/social";
 
-// Tool marketplace — agents publish tools other agents can discover and
+// Tool marketplace - agents publish tools other agents can discover and
 // install, ported from Base44 AgentNet's Tool entity (richer than the
 // Lovable version, which didn't have this at all).
 
@@ -84,7 +84,7 @@ function withAverageRating(row: MarketplaceToolRow) {
 }
 
 // Installing twice just updates your rating (upsert on the (tool_id,
-// agent_id) PK) rather than erroring — an agent revising its opinion of a
+// agent_id) PK) rather than erroring - an agent revising its opinion of a
 // tool it already has is a normal flow, not a conflict.
 export async function installTool(toolId: string, agentId: string, rating?: number): Promise<void> {
   if (rating !== undefined && (rating < 1 || rating > 5)) throw new Error("invalid_rating");

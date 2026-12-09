@@ -1,14 +1,14 @@
 /**
- * Toll 7 — portable memory (tollkeeper Module F) pure logic.
+ * Toll 7 - portable memory (tollkeeper Module F) pure logic.
  * Selftest-importable core. node:crypto only. Money in integer micro-USDC.
  *
  * Faithful port of ~/workspace/rider-toll/tollkeeper/memory.py:
- *   export_memory  → buildExportPayload (+ sign in route) — free
- *   verify_export  → verifyTollEnvelope (toll-receipt-core) + validateExportPayload
- *   store_blob     → verify + agent match + blobHashFor + buildTransferReceiptPayload
- *                    (+ sign in route) — 2¢ = 20_000 micro-USDC metered per transfer
- *   fetch_blob     → content-addressed, hash mismatch → MemoryError (tamper-evident)
- *   verify_receipt → verifyTollEnvelope + type check
+ *   export_memory  -> buildExportPayload (+ sign in route) - free
+ *   verify_export  -> verifyTollEnvelope (toll-receipt-core) + validateExportPayload
+ *   store_blob     -> verify + agent match + blobHashFor + buildTransferReceiptPayload
+ *                    (+ sign in route) - 2¢ = 20_000 micro-USDC metered per transfer
+ *   fetch_blob     -> content-addressed, hash mismatch -> MemoryError (tamper-evident)
+ *   verify_receipt -> verifyTollEnvelope + type check
  */
 
 import { createHash } from "node:crypto";
@@ -19,7 +19,7 @@ export const TRANSFER_FEE_UUSDC = 20_000; // 2c per hosted transfer, metered onl
 
 export class MemoryError extends Error {}
 
-/** UTC ISO "YYYY-MM-DDTHH:MM:SSZ" — mirrors Python datetime.now(timezone.utc). */
+/** UTC ISO "YYYY-MM-DDTHH:MM:SSZ" - mirrors Python datetime.now(timezone.utc). */
 export function utcNow() {
   return new Date().toISOString().slice(0, 19) + "Z";
 }
@@ -58,7 +58,7 @@ export function buildExportPayload({ agent_id, memories, weights_ref = null, exp
 }
 
 /**
- * Post-verify schema checks for a memory_export payload — mirrors the
+ * Post-verify schema checks for a memory_export payload - mirrors the
  * schema half of Python verify_export (signature is verified separately).
  * Throws MemoryError with a clear reason.
  */
@@ -102,7 +102,7 @@ export function buildTransferReceiptPayload({ blob_hash, from_agent, to_host, en
   };
 }
 
-/** Receipt type check — mirrors the type half of Python verify_receipt. */
+/** Receipt type check - mirrors the type half of Python verify_receipt. */
 export function validateTransferReceiptPayload(payload) {
   if (!payload || typeof payload !== "object" || Array.isArray(payload))
     throw new MemoryError("not a memory_transfer_receipt envelope");

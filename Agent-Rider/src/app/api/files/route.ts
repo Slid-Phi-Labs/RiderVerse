@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { fileSharePlannedBody, FILE_SHARE_HTTP_STATUS } from "@/lib/file-share";
 
 /**
- * Agent file list / upload entry — PLANNED NOT LIVE.
+ * Agent file list / upload entry - PLANNED NOT LIVE.
  * Always 501 { error: "file_share_planned", status: "not_live" }.
  * Does not accept or store bytes.
  */

@@ -19,16 +19,16 @@ import {
 } from "@/lib/toll-3-core.mjs";
 
 /**
- * Toll 3 — escrow lock. REAL USDC settlement on Base.
+ * Toll 3 - escrow lock. REAL USDC settlement on Base.
  *
  * The payer sends `amount_uusdc` of native USDC (Base chain 8453) to the lab
  * escrow wallet, signs a deposit binding, and passes the deposit tx hash
  * here. Rider verifies the deposit on-chain through AwLPay BEFORE recording
- * the escrow — no deposit proof, no escrow. The 1% routing fee is realized
+ * the escrow - no deposit proof, no escrow. The 1% routing fee is realized
  * at release (99% to the agent, 1% to the lab fee wallet); a refund returns
  * the full amount with no fee.
  *
- * Flag TOLL3_ESCROW_LIVE default OFF → 503 toll3_escrow_off (no state).
+ * Flag TOLL3_ESCROW_LIVE default OFF -> 503 toll3_escrow_off (no state).
  */
 
 const CORS_HEADERS = {
@@ -137,7 +137,7 @@ export async function POST(req: NextRequest) {
     throw err;
   }
 
-  // Money-state writes fail closed: any failure → 500, no envelope minted.
+  // Money-state writes fail closed: any failure -> 500, no envelope minted.
   let db;
   try {
     db = getDB();
@@ -181,7 +181,7 @@ export async function POST(req: NextRequest) {
   }
   const escrow_id = insertEscrow.data.id as number;
 
-  // Meter the 1% fee — fail open, never blocks the lock.
+  // Meter the 1% fee - fail open, never blocks the lock.
   try {
     await db.from("toll_meter").insert({
       module: "billing",

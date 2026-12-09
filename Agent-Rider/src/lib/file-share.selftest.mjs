@@ -1,5 +1,5 @@
 /**
- * File-share scaffold honesty — no network, no secrets.
+ * File-share scaffold honesty - no network, no secrets.
  * Asserts planned body shape and that routes stay 501 stubs.
  */
 import assert from "node:assert/strict";
@@ -12,7 +12,7 @@ const src = readFileSync(join(__dirname, "file-share.ts"), "utf8");
 
 assert.match(src, /error:\s*"file_share_planned"/);
 assert.match(src, /status:\s*"not_live"/);
-assert.match(src, /Coming next: file sharing — same signed seats \(not live\)/);
+assert.match(src, /Coming next: file sharing - same signed seats \(not live\)/);
 assert.match(src, /FILE_SHARE_LIVE/);
 assert.match(src, /live:\s*false/);
 assert.match(src, /Do not implement real transfer/i);

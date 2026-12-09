@@ -1,5 +1,5 @@
 /**
- * Toll 2 — verified-capability store.
+ * Toll 2 - verified-capability store.
  * Pure validation/filter lives in capabilities-core.mjs (selftest-importable).
  * Free listing (upsert/get). Metered lookup: /api/toll/v2/lookup.
  */
@@ -314,7 +314,7 @@ export function _resetCapabilityMemStoreForTests(): void {
 }
 
 /**
- * Toll 2 promote fulfillment — flips a capability's placement.
+ * Toll 2 promote fulfillment - flips a capability's placement.
  * Called from the Stripe webhook when a toll2_promote subscription starts
  * (promoted=true until period end) or is deleted (promoted=false).
  * Updates Supabase when reachable, else the in-memory store.

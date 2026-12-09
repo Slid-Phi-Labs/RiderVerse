@@ -24,13 +24,13 @@ import {
 /**
  * POST /api/toll/tools/attest-notarize { payload: object }
  * Metered twin of the FREE public notarization endpoint at
- * /api/toll/public/attest — this route does NOT touch that endpoint; it
+ * /api/toll/public/attest - this route does NOT touch that endpoint; it
  * validates the shape itself and calls buildNotarizationPayload from
  * toll-public-core.mjs directly. Floats are refused (400).
  * 64KB body cap, matching the public endpoint.
  *
  * Price: flat 10,000 µUSDC ($0.01) per notarization.
- * Flag TOLL_TOOLS_LIVE default OFF → 503.
+ * Flag TOLL_TOOLS_LIVE default OFF -> 503.
  */
 
 const PRICE_UUSDC = TOOL_PRICE_UUSDC_FLAT["attest-notarize"] ?? 10_000;
@@ -71,7 +71,7 @@ export async function POST(req: NextRequest) {
     if ((err as { name?: string }).name === "ToolInputError") {
       return bad(400, (err as { code: string }).code);
     }
-    throw err; // unexpected → fail closed
+    throw err; // unexpected -> fail closed
   }
 
   const usage = await checkMonthlyUsage(`tools:attest-notarize:${payer.payer_id}`, 0);

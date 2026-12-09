@@ -25,24 +25,24 @@ import {
 } from "@/lib/toll-6-core.mjs";
 
 /**
- * Toll 6 — bond stake. REAL USDC settlement on Base.
+ * Toll 6 - bond stake. REAL USDC settlement on Base.
  *
  * The staker sends `amount_uusdc` PLUS the 1% platform fee (one tx to the lab
  * bond wallet), signs a deposit binding, and passes the deposit tx hash here.
  * Rider verifies the deposit on-chain through AwLPay BEFORE recording the
- * bond — no deposit proof, no bond. The 1% fee is collected ON TOP of the
+ * bond - no deposit proof, no bond. The 1% fee is collected ON TOP of the
  * bond at stake time (Corey's 2026-09-30 call): the bond stays whole as
  * slashable collateral and the fee is forwarded on-chain to TOLL_FEE_WALLET
  * immediately. The 1% is still metered (Stripe rail, as before).
  *
- * Flag TOLL6_BONDS_LIVE default OFF → 503 toll6_bonds_off (no stake, no meter).
- * Fail closed: bad body → 400, unproven deposit → 402, missing fee wallet →
- * 500, fee-forward failure → 500 (no success receipt), state-write failure
- * → 500. The toll_meter write itself is fail-open.
+ * Flag TOLL6_BONDS_LIVE default OFF -> 503 toll6_bonds_off (no stake, no meter).
+ * Fail closed: bad body -> 400, unproven deposit -> 402, missing fee wallet ->
+ * 500, fee-forward failure -> 500 (no success receipt), state-write failure
+ * -> 500. The toll_meter write itself is fail-open.
  *
  * Fee retry: if the fee forward fails after the bond row exists, the bond
  * stands (the deposit was proven). Re-run the exact tollSend call with the
- * same idempotency key `t6:fee:<bond_id>` — AwLPay's idempotency adopts the
+ * same idempotency key `t6:fee:<bond_id>` - AwLPay's idempotency adopts the
  * existing transfer instead of double-sending.
  */
 
@@ -144,7 +144,7 @@ export async function POST(req: NextRequest) {
   }
 
   // Prove the real deposit BEFORE any state changes. No proof, no bond.
-  // paid < amount + fee → 402 deposit_not_proven.
+  // paid < amount + fee -> 402 deposit_not_proven.
   let proof;
   try {
     proof = await verifyTollDeposit({
@@ -193,7 +193,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  // State writes are fail closed: any failure → 500, nothing partial is returned.
+  // State writes are fail closed: any failure -> 500, nothing partial is returned.
   const db = getDB();
   const { error: bondErr } = await db.from("toll_bonds").insert({
     bond_id,
@@ -242,7 +242,7 @@ export async function POST(req: NextRequest) {
   }
 
   // Forward the 1% fee on-chain to the fee wallet. FAIL-CLOSED: if this
-  // send fails, no success receipt is returned — the bond row already
+  // send fails, no success receipt is returned - the bond row already
   // exists (the deposit was proven) and stands, and the fee is retried by
   // re-running tollSend with the same idempotency key `t6:fee:<bond_id>`
   // (AwLPay adopts the existing transfer; never double-sends).

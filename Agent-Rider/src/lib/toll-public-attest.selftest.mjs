@@ -9,7 +9,7 @@
  * (f) the route touches no billing/DB/metering code (source shape).
  *
  * Pure-core tests + route honesty assertions. No network, no DB.
- * Signing uses ephemeral dev keypairs only — never env keys.
+ * Signing uses ephemeral dev keypairs only - never env keys.
  * Run: cd src && npm run selftest:toll-public-attest
  */
 import assertBase from "node:assert/strict";
@@ -37,7 +37,7 @@ import {
   __resetPublicAttestLimits,
 } from "./toll-public-core.mjs";
 
-// ── assertion counter ──────────────────────────────────────────────────────
+//  assertion counter 
 let assertions = 0;
 function eq(a, b, msg) { assertions++; assertBase.equal(a, b, msg); }
 function deq(a, b, msg) { assertions++; assertBase.deepEqual(a, b, msg); }
@@ -55,7 +55,7 @@ function sha256Hex(s) {
   return createHash("sha256").update(s, "utf8").digest("hex");
 }
 
-// ── 1. notarization sign → verify offline ────────────────────────────────────
+//  1. notarization sign -> verify offline 
 {
   const k = devTollKeypair("public-attest-1");
   const jwks = jwksForTest(k.publicKey, k.kid);
@@ -77,7 +77,7 @@ function sha256Hex(s) {
   deq(back, payload, "offline verify returns the exact payload");
 }
 
-// ── 2. exactness: match + mismatch via the v5 pipeline ─────────────────────
+//  2. exactness: match + mismatch via the v5 pipeline 
 {
   const artifact = { lang: "python", code: "print(1)" };
   const goodStdout = sha256Hex(canonicalJson({ artifact }));
@@ -98,7 +98,7 @@ function sha256Hex(s) {
   });
   eq(bad.result, "refuse", "mismatched claim refuses");
 
-  // malformed claim → OracleError (route turns into 400)
+  // malformed claim -> OracleError (route turns into 400)
   throws(
     () =>
       buildExactnessAttestation({
@@ -110,7 +110,7 @@ function sha256Hex(s) {
   );
 }
 
-// ── 3. rate limiter trips at the cap ───────────────────────────────────────
+//  3. rate limiter trips at the cap 
 {
   const prev = process.env.PUBLIC_ATTEST_MAX_PER_HOUR;
   process.env.PUBLIC_ATTEST_MAX_PER_HOUR = "2";
@@ -131,7 +131,7 @@ function sha256Hex(s) {
   __resetPublicAttestLimits();
 }
 
-// ── 4. oversize guard ──────────────────────────────────────────────────────
+//  4. oversize guard 
 {
   ok(!isBodyTooLarge("x".repeat(MAX_BODY_BYTES)), "exactly 64KB ok");
   ok(isBodyTooLarge("x".repeat(MAX_BODY_BYTES + 1)), "64KB+1 refused");
@@ -139,7 +139,7 @@ function sha256Hex(s) {
   ok(isBodyTooLarge(null), "non-string refused");
 }
 
-// ── 5. floats refused ──────────────────────────────────────────────────────
+//  5. floats refused 
 {
   throws(
     () =>
@@ -155,7 +155,7 @@ function sha256Hex(s) {
   assertions++;
 }
 
-// ── 6. missing signing key throws (route → 500, never unsigned) ─────────────
+//  6. missing signing key throws (route -> 500, never unsigned) 
 {
   const saved = process.env.TOLL_SIGNING_KEY;
   delete process.env.TOLL_SIGNING_KEY;
@@ -167,7 +167,7 @@ function sha256Hex(s) {
   if (saved !== undefined) process.env.TOLL_SIGNING_KEY = saved;
 }
 
-// ── 7. shape classification ────────────────────────────────────────────────
+//  7. shape classification 
 {
   eq(classifyAttestShape({ payload: {} }), "notarization", "payload shape");
   eq(
@@ -185,7 +185,7 @@ function sha256Hex(s) {
   eq(classifyAttestShape([1, 2]), "unknown", "array unknown");
 }
 
-// ── 8. route honesty: no billing/DB/metering touch ─────────────────────────
+//  8. route honesty: no billing/DB/metering touch 
 {
   const route = readFileSync(
     join(root, "src/app/api/toll/public/attest/route.ts"),

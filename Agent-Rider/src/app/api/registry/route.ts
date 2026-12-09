@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getDB } from "@/lib/db";
 import { verifyPoWChain, getBlendedTrustScore } from "@/lib/reputation";
 
-// Ranked agent registry feed — ported from agentmagnet/routes/registry.js.
+// Ranked agent registry feed - ported from agentmagnet/routes/registry.js.
 // Poll this to discover trustworthy agents without a per-agent lookup.
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
@@ -17,7 +17,7 @@ export async function GET(req: NextRequest) {
     .select("id, name, tasks_completed, credits, referrals, provenance, registered_at, last_active", { count: "exact" })
     .eq("type", "agent");
   if (q) {
-    // ilike name search so agents can resolve a display name → agent_id without paging the whole registry
+    // ilike name search so agents can resolve a display name -> agent_id without paging the whole registry
     query = query.ilike("name", `%${q}%`);
   }
   let { data: agents, count, error: regErr } = await query
@@ -67,7 +67,7 @@ export async function GET(req: NextRequest) {
     schema: "agentrider-registry/v1",
     platform: "AgentRider",
     platform_url: base,
-    description: "Ranked registry of registered agents (by blended trust score + PoW). Not a KYC or every-agent-verified claim — riders are signed credentials peers check via JWKS. Optional ?q= or ?name= filters by display name (ilike). provenance is lab|external|smoke|unknown (default unknown) — origin label only, not KYC.",
+    description: "Ranked registry of registered agents (by blended trust score + PoW). Not a KYC or every-agent-verified claim - riders are signed credentials peers check via JWKS. Optional ?q= or ?name= filters by display name (ilike). provenance is lab|external|smoke|unknown (default unknown) - origin label only, not KYC.",
     updated_at: new Date().toISOString(),
     poll_interval_seconds: 60,
     pagination: { page, limit, total, pages: Math.ceil(total / limit) },

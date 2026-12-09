@@ -1,4 +1,4 @@
-"""identity/test_identity.py — lab-only tests for the RiderXL permission core.
+"""identity/test_identity.py - lab-only tests for the RiderXL permission core.
 
 Run:  python3 test_identity.py      (or python3 -m unittest test_identity -v)
 """

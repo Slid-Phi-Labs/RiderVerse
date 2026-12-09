@@ -1,5 +1,5 @@
 /**
- * Toll 4 — delegation grants (Warrant-compatible scoped authority): pure core.
+ * Toll 4 - delegation grants (Warrant-compatible scoped authority): pure core.
  *
  * Port of ~/workspace/rider-toll/tollkeeper/grants.py. A grant is a signed
  * envelope:
@@ -51,7 +51,7 @@ export class Toll4GrantError extends Error {}
  * DEVIATION from Python usdc_to_uusdc (documented): Python also accepted
  * Decimal and fractional strings (e.g. one two-hundredth of a USDC)
  * via Decimal(str(amount)).
- * The JS port refuses them — floats never touch money.
+ * The JS port refuses them - floats never touch money.
  */
 export function usdcToUusdc(amount) {
   if (typeof amount === "boolean")
@@ -80,7 +80,7 @@ function isInt(v) {
 
 /**
  * Deterministic grant id: "gr_" + first 16 hex chars of
- * sha256(canonicalJson(core)) — byte-identical to Python's
+ * sha256(canonicalJson(core)) - byte-identical to Python's
  * "gr_" + sha256(canonical(core)).hexdigest()[:16].
  */
 export function grantIdFor(core) {

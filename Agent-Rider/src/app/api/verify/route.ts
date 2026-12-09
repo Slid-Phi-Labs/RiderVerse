@@ -8,7 +8,7 @@ const ACTIVE_STATUSES = new Set(["active", "trialing"]);
 // pay for. First VERIFY_FREE_CALLS_PER_MONTH calls per merchant per
 // calendar month are included in the Merchant Gate subscription, calls
 // above that still succeed (verification is a merchant's compliance/fraud
-// surface — degrading it to save them a few cents would be the wrong
+// surface - degrading it to save them a few cents would be the wrong
 // failure mode) but get reported as billable overage via Stripe's Billing
 // Meters API, see reportVerifyOverage().
 const FREE_CALLS_PER_MONTH = Number(process.env.VERIFY_FREE_CALLS_PER_MONTH ?? 69);
@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     merchantKey = body?.merchantKey;
   } catch {
-    // fall through — handled by the missing-key check below
+    // fall through - handled by the missing-key check below
   }
 
   if (!merchantKey) {

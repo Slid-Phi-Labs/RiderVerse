@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TRUSTREAM — reference tile-pipeline implementation (first runnable build).
+"""TRUSTREAM - reference tile-pipeline implementation (first runnable build).
 
 Law: live bytes are packed in 4 KiB tiles, stream order
     ZERO -> MATH -> PHRASE -> STORE

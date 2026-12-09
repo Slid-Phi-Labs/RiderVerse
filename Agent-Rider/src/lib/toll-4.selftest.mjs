@@ -1,9 +1,9 @@
 /**
- * Toll 4 — delegation grants: pure-core logic + route/flag source-shape checks.
+ * Toll 4 - delegation grants: pure-core logic + route/flag source-shape checks.
  * Ports ~/workspace/rider-toll/tollkeeper/test_grants.py (all 9 check reasons,
  * stale revocation fail-closed, cap math, grant-id determinism, usdc
  * conversion refusals) plus route honesty assertions.
- * No network, no secrets — ephemeral dev keypairs only.
+ * No network, no secrets - ephemeral dev keypairs only.
  * Run: cd src && npm run selftest:toll-4
  */
 import assertBase from "node:assert/strict";
@@ -29,7 +29,7 @@ import {
   checkGrantPure,
 } from "./toll-4-core.mjs";
 
-// ── assertion counter ──────────────────────────────────────────────────────
+//  assertion counter 
 let assertions = 0;
 function eq(a, b, msg) { assertions++; assertBase.equal(a, b, msg); }
 function deq(a, b, msg) { assertions++; assertBase.deepEqual(a, b, msg); }
@@ -81,12 +81,12 @@ function check(env, action, amount, overrides = {}) {
   });
 }
 
-// ── toll constants: 1c = 10_000, 0.5c = 5_000 integer micro-USDC ────────────
+//  toll constants: 1c = 10_000, 0.5c = 5_000 integer micro-USDC 
 eq(ISSUE_TOLL_UUSDC, 10_000);
 eq(CHECK_TOLL_UUSDC, 5_000);
 eq(DEFAULT_REVOCATION_MAX_AGE, 300);
 
-// ── issuance: returns verifiable envelope ───────────────────────────────────
+//  issuance: returns verifiable envelope 
 {
   const built = buildGrantPayload(grantArgs());
   const env = signTollPayload(built.payload, { privateKey, kid });
@@ -106,7 +106,7 @@ eq(DEFAULT_REVOCATION_MAX_AGE, 300);
   eq(built2.payload.revocable, false);
 }
 
-// ── issuance: rejects bad inputs (fail closed) ─────────────────────────────
+//  issuance: rejects bad inputs (fail closed) 
 throws(() => buildGrantPayload(grantArgs({ scope: [] })), Toll4GrantError);
 throws(() => buildGrantPayload(grantArgs({ cap_uusdc: 0 })), Toll4GrantError);
 throws(() => buildGrantPayload(grantArgs({ cap_uusdc: 1.5 })), Toll4GrantError); // floats refused
@@ -117,7 +117,7 @@ throws(() => buildGrantPayload(grantArgs({ not_before: NOW + 0.5 })), Toll4Grant
 throws(() => buildGrantPayload(grantArgs({ scope: ["ok", 7] })), Toll4GrantError);
 throws(() => buildGrantPayload(grantArgs({ cap_uusdc: true })), Toll4GrantError);
 
-// ── grant_id determinism + cross-impl parity (verified vs Python in dev) ────
+//  grant_id determinism + cross-impl parity (verified vs Python in dev) 
 {
   const a = buildGrantPayload(grantArgs()).grant_id;
   const b = buildGrantPayload(grantArgs()).grant_id;
@@ -128,7 +128,7 @@ throws(() => buildGrantPayload(grantArgs({ cap_uusdc: true })), Toll4GrantError)
   eq(canonicalJson({ b: 1, a: [2, 3] }), '{"a":[2,3],"b":1}');
 }
 
-// ── revocation payload ─────────────────────────────────────────────────────
+//  revocation payload 
 {
   const built = buildGrantPayload(grantArgs());
   const rev = buildRevocationPayload({ grant_id: built.grant_id, revoker: "principal-1", revoked_at: NOW });
@@ -144,7 +144,7 @@ throws(() => buildGrantPayload(grantArgs({ cap_uusdc: true })), Toll4GrantError)
   throws(() => buildRevocationPayload({ grant_id: "gr_1", revoker: "" }), Toll4GrantError);
 }
 
-// ── checks ─────────────────────────────────────────────────────────────────
+//  checks 
 {
   // ok
   const env = makeEnvelope();
@@ -259,7 +259,7 @@ throws(() => buildGrantPayload(grantArgs({ cap_uusdc: true })), Toll4GrantError)
   deq(check(env, "compress", 1, { revocationCheckedAt: NOW - 400, maxAge: undefined }), { allowed: false, reason: "revocation_check_stale" });
 }
 
-// ── usdcToUusdc: int or integer string only — floats refused ────────────────
+//  usdcToUusdc: int or integer string only - floats refused 
 eq(usdcToUusdc("2"), 2_000_000);
 eq(usdcToUusdc(2), 2_000_000);
 eq(usdcToUusdc("0"), 0);
@@ -268,20 +268,20 @@ throws(() => usdcToUusdc(-1), Toll4GrantError);
 throws(() => usdcToUusdc(1.5), Toll4GrantError);
 throws(() => usdcToUusdc("1.5"), Toll4GrantError);
 // DEVIATION from Python (documented): Python accepted Decimal/fractional
-// strings like "0.005" -> 5000. JS refuses them — no floats on money.
+// strings like "0.005" -> 5000. JS refuses them - no floats on money.
 throws(() => usdcToUusdc("0.005"), Toll4GrantError);
 throws(() => usdcToUusdc("abc"), Toll4GrantError);
 throws(() => usdcToUusdc(true), Toll4GrantError);
 throws(() => usdcToUusdc(undefined), Toll4GrantError);
 
-// ── flags default OFF ──────────────────────────────────────────────────────
+//  flags default OFF 
 const flags = readFileSync(join(__dirname, "toll-flags.ts"), "utf8");
 match(flags, /isToll4GrantsLive/);
 match(flags, /toll4_grants_off/);
 match(flags, /TOLL4_GRANTS_OFF_BODY/);
 match(flags, /TOLL4_GRANTS_LIVE/);
 
-// ── issue route shape ──────────────────────────────────────────────────────
+//  issue route shape 
 const issue = readFileSync(join(__dirname, "../app/api/toll/v4/grants/issue/route.ts"), "utf8");
 match(issue, /isToll4GrantsLive/);
 match(issue, /TOLL4_GRANTS_OFF_BODY/);
@@ -298,7 +298,7 @@ match(issue, /t4i_/);
 match(issue, /price_usd:\s*PRICE_USD/);
 match(issue, /OPTIONS/);
 
-// ── check route shape ──────────────────────────────────────────────────────
+//  check route shape 
 const checkSrc = readFileSync(join(__dirname, "../app/api/toll/v4/grants/check/route.ts"), "utf8");
 match(checkSrc, /isToll4GrantsLive/);
 match(checkSrc, /TOLL4_GRANTS_OFF_BODY/);
@@ -319,7 +319,7 @@ match(checkSrc, /t4c_/);
 match(checkSrc, /price_usd:\s*PRICE_USD/);
 match(checkSrc, /OPTIONS/);
 
-// ── stripe reporters + schema tables present ───────────────────────────────
+//  stripe reporters + schema tables present 
 const stripe = readFileSync(join(__dirname, "stripe.ts"), "utf8");
 match(stripe, /reportToll4GrantIssue/);
 match(stripe, /reportToll4GrantCheck/);
@@ -330,7 +330,7 @@ match(sql, /CREATE TABLE IF NOT EXISTS toll_grant_spends/);
 match(sql, /CREATE TABLE IF NOT EXISTS toll_revocations/);
 match(sql, /CREATE TABLE IF NOT EXISTS toll_meter/);
 
-// ── no float money in the pure core ────────────────────────────────────────
+//  no float money in the pure core 
 const core = readFileSync(join(__dirname, "toll-4-core.mjs"), "utf8");
 noMatch(core, /\d+\.\d+/); // no float literals on any money path
 match(core, /micro-USDC/);

@@ -4,7 +4,7 @@ import { upsertCapability, validateCapabilityUpsert } from "@/lib/capabilities";
 
 /**
  * Free capability upsert (self-only v0).
- * Auth: X-Agent-Rider or Authorization: Bearer ar_… — agent_id must match caller.
+ * Auth: X-Agent-Rider or Authorization: Bearer ar_... - agent_id must match caller.
  * Does not meter. Discovery/registry stay free.
  */
 
@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  // Self-only v0 — cannot list for another agent_id.
+  // Self-only v0 - cannot list for another agent_id.
   if (validated.value.agent_id !== caller.participant.id) {
     return NextResponse.json(
       {

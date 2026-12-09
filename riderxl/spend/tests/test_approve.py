@@ -1,4 +1,4 @@
-"""Tests: RiderXL ProposalStore — thresholds, voting rules, grant checks."""
+"""Tests: RiderXL ProposalStore - thresholds, voting rules, grant checks."""
 
 import pytest
 

@@ -177,7 +177,7 @@ function requirement(resource: string, amountUsd: number, r: (typeof LIVE)) {
  * Build headers for facilitator POST.
  * XPay and other public facilitators: JSON only (no CDP keys required).
  * CDP facilitator: attach JWT only when CDP_API_KEY_ID + CDP_API_KEY_SECRET
- * (or CDP_ACCESS_TOKEN) are present. Missing keys never throw — settle may
+ * (or CDP_ACCESS_TOKEN) are present. Missing keys never throw - settle may
  * still call the facilitator; CDP will reject if auth is required there.
  */
 export async function facilitatorHeaders(
@@ -253,8 +253,8 @@ export async function settleX402(opts: {
         docs_url: SETTLE_SMOKE_DOCS_URL,
         payment_paths_url: PAYMENT_PATHS_DOCS_URL,
         next: [
-          "POST /api/rider/issue with Bearer ar_…",
-          "POST /api/settle without X-PAYMENT → 402 accepts",
+          "POST /api/rider/issue with Bearer ar_...",
+          "POST /api/settle without X-PAYMENT -> 402 accepts",
           "Sign transferWithAuthorization for accepts[0]",
           "POST /api/settle with X-PAYMENT",
         ],
@@ -343,7 +343,7 @@ export async function settleX402(opts: {
         detail: verifiedRes.detail,
         accepts,
         hint: timedOut
-          ? "XPay facilitator /verify timed out. Retry; check network path to facilitator.xpay.sh. AMP_SETTLE_LIVE stays OFF — hop remains XPay."
+          ? "XPay facilitator /verify timed out. Retry; check network path to facilitator.xpay.sh. AMP_SETTLE_LIVE stays OFF - hop remains XPay."
           : "XPay facilitator /verify unreachable. Retry; confirm X402_FACILITATOR and egress. Live hop stays XPay (no AMP soft-fallback).",
         docs_url: SETTLE_SMOKE_DOCS_URL,
       },

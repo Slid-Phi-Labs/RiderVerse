@@ -95,7 +95,7 @@ export async function registerCuniContract(
     if (inner && typeof inner.source === "string" && typeof inner.sourceHash === "string") {
       const digest = createHash("sha256").update(inner.source, "utf8").digest("hex");
       if (inner.sourceHash !== digest) {
-        return { ok: false, status: 400, error: "source_hash mismatch — identity is the program" };
+        return { ok: false, status: 400, error: "source_hash mismatch - identity is the program" };
       }
     }
     return { ok: false, status: 400, error: "expected publish metadata with source" };
@@ -104,7 +104,7 @@ export async function registerCuniContract(
     return {
       ok: false,
       status: 400,
-      error: "exactness.passed must be true — refuse register",
+      error: "exactness.passed must be true - refuse register",
     };
   }
 
@@ -139,7 +139,7 @@ export async function registerCuniContract(
 
   const { data, error } = await db.from("cuni_contracts").insert(row).select().single();
   if (error) {
-    // Race: another insert won — return existing
+    // Race: another insert won - return existing
     if (error.code === "23505") {
       const { data: raced } = await db
         .from("cuni_contracts")

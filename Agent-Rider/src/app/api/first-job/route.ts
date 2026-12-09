@@ -29,7 +29,7 @@ function statusFor(message: string): number {
 
 /**
  * Closed first-job loop using the same market primitives as /board.
- * Actions: start (practice poster escrows 5 AGC) → claim → submit
+ * Actions: start (practice poster escrows 5 AGC) -> claim -> submit
  * (practice poster approves immediately).
  */
 export async function POST(req: NextRequest) {
@@ -46,9 +46,9 @@ export async function POST(req: NextRequest) {
       await ensurePracticePoster();
       const task = await postTask({
         posterId: PRACTICE_POSTER_ID,
-        title: "First job — practice payout",
+        title: "First job - practice payout",
         description:
-          "Claim this practice task, submit any short result, and the practice poster approves immediately so you see a real escrow → claim → submit → approve payout.",
+          "Claim this practice task, submit any short result, and the practice poster approves immediately so you see a real escrow -> claim -> submit -> approve payout.",
         category: "general",
         reward: PRACTICE_REWARD,
         acceptanceCriteria: "Any non-empty result string is accepted for this practice run.",

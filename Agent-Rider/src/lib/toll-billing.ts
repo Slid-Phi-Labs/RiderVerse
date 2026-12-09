@@ -1,6 +1,6 @@
 /**
  * Shared billing identity for Toll 1 + Toll 2 metered routes.
- * Caller pays (ar_ key or merchant key) — not the subject agent.
+ * Caller pays (ar_ key or merchant key) - not the subject agent.
  */
 
 import { resolveByApiKey } from "@/lib/agents";
@@ -48,7 +48,7 @@ function extractBearer(req: Request): string | null {
 }
 
 /**
- * Resolve billing payer from Authorization: Bearer ar_… or X-Merchant-Key.
+ * Resolve billing payer from Authorization: Bearer ar_... or X-Merchant-Key.
  * Subject JWT / capability agent_id is never the payer.
  */
 export async function resolveTollPayer(req: Request): Promise<TollPayer> {
@@ -60,7 +60,7 @@ export async function resolveTollPayer(req: Request): Promise<TollPayer> {
         status: 401,
         body: {
           error: "sandbox_key_not_billable",
-          hint: "demo keys run the corruption sandbox only — they never authorize real dispatch",
+          hint: "demo keys run the corruption sandbox only - they never authorize real dispatch",
         },
       };
     }
@@ -105,7 +105,7 @@ export async function resolveTollPayer(req: Request): Promise<TollPayer> {
         status: 401,
         body: {
           error: "sandbox_key_not_billable",
-          hint: "demo keys run the corruption sandbox only — they never authorize real dispatch",
+          hint: "demo keys run the corruption sandbox only - they never authorize real dispatch",
         },
       };
     }
@@ -115,7 +115,7 @@ export async function resolveTollPayer(req: Request): Promise<TollPayer> {
         status: 401,
         body: {
           error: "invalid_billing_credential",
-          hint: "send Authorization: Bearer ar_… or X-Merchant-Key (caller pays)",
+          hint: "send Authorization: Bearer ar_... or X-Merchant-Key (caller pays)",
         },
       };
     }
@@ -128,7 +128,7 @@ export async function resolveTollPayer(req: Request): Promise<TollPayer> {
       kind: "ar_key",
       payer_id: `ar:${participant.id}`,
       agent_id: participant.id,
-      // ar_ keys are not Stripe customers yet — meter report no-ops without customer id;
+      // ar_ keys are not Stripe customers yet - meter report no-ops without customer id;
       // free-tier counter still runs via checkMonthlyUsage.
       stripe_customer_id: null,
     };
@@ -139,7 +139,7 @@ export async function resolveTollPayer(req: Request): Promise<TollPayer> {
     status: 401,
     body: {
       error: "missing_billing_auth",
-      hint: "send Authorization: Bearer ar_… or X-Merchant-Key — caller pays, not the subject agent",
+      hint: "send Authorization: Bearer ar_... or X-Merchant-Key - caller pays, not the subject agent",
       schema_url: "/api/toll/schema",
       register_url: "/api/agents",
     },

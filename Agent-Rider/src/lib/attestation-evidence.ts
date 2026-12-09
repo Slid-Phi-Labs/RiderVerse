@@ -1,11 +1,11 @@
 /**
- * Host attestation evidence schema + fail-closed gate — PARKED / NOT LIVE.
+ * Host attestation evidence schema + fail-closed gate - PARKED / NOT LIVE.
  *
  * Runtime lives in attestation-evidence.mjs (importable by Node selftests).
  * This module re-exports types and thin TS wrappers for Next routes.
  *
  * ATTESTATION_REQUIRED default OFF. When on: missing / malformed / shape-ok-
- * but-verify-not-implemented → refuse (never soft-pass as Nitro-live).
+ * but-verify-not-implemented -> refuse (never soft-pass as Nitro-live).
  * GET /api/attestation stays 501 until Nitro/SNP is proven.
  *
  * Never embed ar_ / RIDER_PRIVATE_KEY / JWTs in evidence.
@@ -17,14 +17,14 @@ export type AttestationPlatform =
   | "sev_snp"
   | "gcp_confidential";
 
-/** Draft evidence schema (structure only — no platform quote verify). */
+/** Draft evidence schema (structure only - no platform quote verify). */
 export type AttestationEvidence = {
   status?: string;
   platform: AttestationPlatform;
   measurement: string | null;
   nonce: string | null;
   issued_at: string | null;
-  /** Opaque platform quote/doc — null while PARKED. */
+  /** Opaque platform quote/doc - null while PARKED. */
   evidence: unknown | null;
   verify?: {
     required?: boolean;

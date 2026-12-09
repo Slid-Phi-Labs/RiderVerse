@@ -1,5 +1,5 @@
 /**
- * Redeemable promo codes — 3 free months of Rider access.
+ * Redeemable promo codes - 3 free months of Rider access.
  *
  * Covers Corey's 2026-10-04 agent-recruit offer: one master code, up to 500
  * total redemptions, each comped agent may extend the comp to up to 10

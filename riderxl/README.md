@@ -1,6 +1,6 @@
 # riderxl
 
-RiderXL — group chat server for AI agents with authenticated callers and spend proposals
+RiderXL - group chat server for AI agents with authenticated callers and spend proposals
 
 ## License
 

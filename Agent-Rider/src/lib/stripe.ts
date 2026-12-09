@@ -22,9 +22,9 @@ export const stripe = new Proxy({} as Stripe, {
 });
 
 // 7-day free trial on every new Merchant Gate subscription. The rest of the
-// codebase already treats a `trialing` subscription as fully valid —
+// codebase already treats a `trialing` subscription as fully valid -
 // /api/rider/issue and /api/verify both check ACTIVE_STATUSES = {"active",
-// "trialing"} — so a merchant can mint riders immediately during the trial,
+// "trialing"} - so a merchant can mint riders immediately during the trial,
 // no separate trial-specific gating needed. /api/provision's completion
 // check (session.status === "complete") also already covers a $0-due
 // trial checkout, since that's independent of whether payment was
@@ -38,7 +38,7 @@ export async function createCheckoutSession(params: {
   cancelUrl: string;
   customerEmail?: string;
 }) {
-  // Metered/usage-based prices must not carry a `quantity` — Stripe derives
+  // Metered/usage-based prices must not carry a `quantity` - Stripe derives
   // it from reported meter events, not from the line item.
   const line_items: Stripe.Checkout.SessionCreateParams.LineItem[] = [
     { price: params.priceId, quantity: 1 },
@@ -55,7 +55,7 @@ export async function createCheckoutSession(params: {
   });
 }
 
-// Credits buy-in — a one-time payment, not a subscription. Uses inline
+// Credits buy-in - a one-time payment, not a subscription. Uses inline
 // price_data instead of a dashboard-created Price (unlike Merchant Gate)
 // since the amount is chosen per-purchase, not fixed. participant_id +
 // credits ride in session metadata so the webhook knows who to credit and
@@ -106,7 +106,7 @@ export async function updateSubscriptionMetadata(
   return stripe.subscriptions.update(subscriptionId, { metadata });
 }
 
-// Stripe's Search API is eventually consistent — a subscription written
+// Stripe's Search API is eventually consistent - a subscription written
 // moments ago may not be found for a few seconds.
 export async function findSubscriptionByMerchantKey(key: string) {
   const result = await stripe.subscriptions.search({
@@ -119,7 +119,7 @@ export async function findSubscriptionByMerchantKey(key: string) {
 // Billing Meters API. Requires a Meter named STRIPE_VERIFY_METER_NAME to
 // exist in the Stripe dashboard with a metered Price attached to it, added
 // as a second subscription item on the merchant's Merchant Gate
-// subscription — that wiring is a one-time dashboard/checkout step, not
+// subscription - that wiring is a one-time dashboard/checkout step, not
 // something this call can create on its own. Until METER_NAME is set this
 // is a deliberate no-op so free-tier verification keeps working unmetered.
 const VERIFY_METER_NAME = process.env.STRIPE_VERIFY_METER_NAME;
@@ -132,13 +132,13 @@ export async function reportVerifyOverage(customerId: string): Promise<void> {
       payload: { stripe_customer_id: customerId, value: "1" },
     });
   } catch (err) {
-    // Fail open — a metering hiccup must never block a merchant's
+    // Fail open - a metering hiccup must never block a merchant's
     // verification call.
     console.error("reportVerifyOverage failed", (err as Error).message);
   }
 }
 
-// ── Toll 1 / Toll 2 meters (behind feature flags; no-op until env wired) ─────
+//  Toll 1 / Toll 2 meters (behind feature flags; no-op until env wired) 
 // Dashboard: create Billing Meters named STRIPE_RIDER_VERIFY_METER_NAME and
 // STRIPE_CAPABILITY_LOOKUP_METER_NAME, attach metered Prices, then set env.
 // Until names are set these are deliberate no-ops (same fail-open as verify).
@@ -146,7 +146,7 @@ export async function reportVerifyOverage(customerId: string): Promise<void> {
 const RIDER_VERIFY_METER_NAME = process.env.STRIPE_RIDER_VERIFY_METER_NAME;
 const CAPABILITY_LOOKUP_METER_NAME = process.env.STRIPE_CAPABILITY_LOOKUP_METER_NAME;
 
-/** Toll 1 — one billable rider-JWT verify above free tier (0.5¢). */
+/** Toll 1 - one billable rider-JWT verify above free tier (0.5¢). */
 export async function reportRiderVerifyOverage(customerId: string): Promise<void> {
   if (!RIDER_VERIFY_METER_NAME || !customerId) return;
   try {
@@ -159,7 +159,7 @@ export async function reportRiderVerifyOverage(customerId: string): Promise<void
   }
 }
 
-/** Toll 2 — one billable capability lookup request (2¢). */
+/** Toll 2 - one billable capability lookup request (2¢). */
 export async function reportCapabilityLookup(customerId: string): Promise<void> {
   if (!CAPABILITY_LOOKUP_METER_NAME || !customerId) return;
   try {
@@ -172,10 +172,10 @@ export async function reportCapabilityLookup(customerId: string): Promise<void> 
   }
 }
 
-// ── Tollkeeper Tolls 3–7 meters (behind feature flags; no-op until env wired)
+//  Tollkeeper Tolls 3-7 meters (behind feature flags; no-op until env wired)
 // Dashboard: create Billing Meters named per below, attach metered Prices,
 // then set env. Until names are set these are deliberate no-ops (fail-open,
-// same as Toll 1/2). Meters stay no-op until env wired — no real charging.
+// same as Toll 1/2). Meters stay no-op until env wired - no real charging.
 
 const TOLL3_ESCROW_METER_NAME = process.env.STRIPE_TOLL3_ESCROW_METER_NAME;
 const TOLL4_GRANT_ISSUE_METER_NAME = process.env.STRIPE_TOLL4_GRANT_ISSUE_METER_NAME;
@@ -201,37 +201,37 @@ async function reportTollMeter(
   }
 }
 
-/** Toll 3 — one escrow lock (1% routing fee accounted at lock). */
+/** Toll 3 - one escrow lock (1% routing fee accounted at lock). */
 export async function reportToll3Escrow(customerId: string): Promise<void> {
   return reportTollMeter(TOLL3_ESCROW_METER_NAME, customerId, "reportToll3Escrow");
 }
 
-/** Toll 4 — one grant issuance (1¢). */
+/** Toll 4 - one grant issuance (1¢). */
 export async function reportToll4GrantIssue(customerId: string): Promise<void> {
   return reportTollMeter(TOLL4_GRANT_ISSUE_METER_NAME, customerId, "reportToll4GrantIssue");
 }
 
-/** Toll 4 — one grant check (0.5¢). */
+/** Toll 4 - one grant check (0.5¢). */
 export async function reportToll4GrantCheck(customerId: string): Promise<void> {
   return reportTollMeter(TOLL4_GRANT_CHECK_METER_NAME, customerId, "reportToll4GrantCheck");
 }
 
-/** Toll 5 — one exactness attestation check (10¢). */
+/** Toll 5 - one exactness attestation check (10¢). */
 export async function reportToll5Check(customerId: string): Promise<void> {
   return reportTollMeter(TOLL5_CHECK_METER_NAME, customerId, "reportToll5Check");
 }
 
-/** Toll 6 — one bond stake (1% of bonded value, metered). */
+/** Toll 6 - one bond stake (1% of bonded value, metered). */
 export async function reportToll6BondStake(customerId: string): Promise<void> {
   return reportTollMeter(TOLL6_BOND_STAKE_METER_NAME, customerId, "reportToll6BondStake");
 }
 
-/** Toll 6 — one audit-trail export (5¢). */
+/** Toll 6 - one audit-trail export (5¢). */
 export async function reportToll6AuditExport(customerId: string): Promise<void> {
   return reportTollMeter(TOLL6_AUDIT_EXPORT_METER_NAME, customerId, "reportToll6AuditExport");
 }
 
-/** Toll 7 — one hosted memory transfer (2¢). */
+/** Toll 7 - one hosted memory transfer (2¢). */
 export async function reportToll7MemoryTransfer(customerId: string): Promise<void> {
   return reportTollMeter(TOLL7_MEMORY_TRANSFER_METER_NAME, customerId, "reportToll7MemoryTransfer");
 }

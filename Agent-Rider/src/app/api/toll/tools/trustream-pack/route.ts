@@ -19,11 +19,11 @@ import {
 } from "@/lib/toll-tools-wave3.mjs";
 
 /**
- * Tool — TRUSTREAM stream packing ($0.01 per MB in, minimum $0.001).
+ * Tool - TRUSTREAM stream packing ($0.01 per MB in, minimum $0.001).
  * POST /api/toll/tools/trustream-pack { data_base64 } (max 8MB decoded)
- * → packs via the vendored trustream.py library (python3 -c driver),
+ * -> packs via the vendored trustream.py library (python3 -c driver),
  * returns packed_base64 + a signed receipt with byte counts.
- * Flag TOLL_TOOLS_LIVE default OFF → 503 (no state).
+ * Flag TOLL_TOOLS_LIVE default OFF -> 503 (no state).
  */
 
 const TOOL = "trustream-pack" as const;
@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(TOLL_TOOLS_OFF_BODY, { status: 503, headers: TOOL_CORS_HEADERS });
   }
 
-  // Corruption sandbox: demo key runs input validation only — no sign,
+  // Corruption sandbox: demo key runs input validation only - no sign,
   // no meter, no subprocess, no side effects.
   if (isSandboxRequest(req)) {
     return sandboxTool(req, TOOL, (body: unknown): ToolValidateResult => {
@@ -106,7 +106,7 @@ export async function POST(req: NextRequest) {
       },
       payer: { kind: payer.kind, payer_id: payer.payer_id },
       result: out.result === "refuse" ? "refuse" : "pass",
-      // The packed stream itself — response body only, never the receipt.
+      // The packed stream itself - response body only, never the receipt.
       packed_base64: out.packed.toString("base64"),
       detail: out.detail,
     },

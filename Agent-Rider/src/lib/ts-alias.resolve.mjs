@@ -1,7 +1,7 @@
 /**
  * Resolve hook for TypeScript lib selftests under plain Node 24+
  * (native type-stripping). Maps the `@/lib/` path alias to this directory.
- * Loaded via ts-alias.hooks.mjs — do not import directly.
+ * Loaded via ts-alias.hooks.mjs - do not import directly.
  */
 import { fileURLToPath } from "node:url";
 import { dirname } from "node:path";

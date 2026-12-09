@@ -1,8 +1,8 @@
 /**
- * Toll 7 — portable memory: signed export + hosted transfer (tollkeeper Module F).
+ * Toll 7 - portable memory: signed export + hosted transfer (tollkeeper Module F).
  * Ports EVERY edge case from ~/workspace/rider-toll/tollkeeper/test_memory.py
  * (7/7 green there) plus flag-off honesty and route source-shape checks.
- * No network, no secrets — devTollKeypair/jwksForTest only.
+ * No network, no secrets - devTollKeypair/jwksForTest only.
  * Run: cd src && npm run selftest:toll-7
  */
 import assert from "node:assert/strict";
@@ -102,13 +102,13 @@ const key = devTollKeypair("test-lab-1");
 const jwks = jwksForTest(key.publicKey, key.kid);
 const signOpts = { privateKey: key.privateKey, kid: key.kid };
 
-// ── Consts: integer micro-USDC, schema v1 ──────────────────────────────────
+//  Consts: integer micro-USDC, schema v1 
 eq(SCHEMA_VERSION, 1, "SCHEMA_VERSION is 1");
 eq(TRANSFER_FEE_UUSDC, 20_000, "transfer fee is 2c = 20_000 micro-USDC");
 ok(Number.isInteger(TRANSFER_FEE_UUSDC), "no float arithmetic on money");
 match(utcNow(), /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/, "utcNow() is UTC ISO Z");
 
-// ── buildExportPayload ─────────────────────────────────────────────────────
+//  buildExportPayload 
 {
   const p = buildExportPayload({ agent_id: "agent:a", memories: MEMORIES, weights_ref: "sha256:abc123" });
   eq(p.type, "memory_export");
@@ -124,7 +124,7 @@ match(utcNow(), /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/, "utcNow() is UTC ISO Z
   eq(fixed.exported_at, "2026-01-02T03:04:05Z", "explicit exported_at honored");
 }
 
-// ── export refusals (every case from test_export_refusals) ─────────────────
+//  export refusals (every case from test_export_refusals) 
 throws(() => buildExportPayload({ agent_id: "", memories: MEMORIES }), MemoryError, "empty agent_id refused");
 throws(() => buildExportPayload({ agent_id: 123, memories: MEMORIES }), MemoryError, "non-string agent_id refused");
 throws(() => buildExportPayload({ agent_id: "agent:a", memories: "not-a-list" }), MemoryError, "memories not a list refused");
@@ -136,7 +136,7 @@ deepEq(Object.keys({ 1: "x" }), ["1"], "numeric keys stringify in JS");
 buildExportPayload({ agent_id: "agent:a", memories: [{ 1: "x" }] });
 throws(() => validateMemories([{ a: 1 }, null]), /memories\[1\]/, "index carried in message");
 
-// ── export + verify round trip (free: no meter rows) ───────────────────────
+//  export + verify round trip (free: no meter rows) 
 {
   const store = makeMemStore(key, jwks);
   const env = signTollPayload(buildExportPayload({ agent_id: "agent:a", memories: MEMORIES, weights_ref: "sha256:abc123" }), signOpts);
@@ -150,7 +150,7 @@ throws(() => validateMemories([{ a: 1 }, null]), /memories\[1\]/, "index carried
   eq(store.meterTotal("agent:a"), 0, "export is free: no meter rows");
 }
 
-// ── verify_export refusals (every case from test_verify_export_refusals) ───
+//  verify_export refusals (every case from test_verify_export_refusals) 
 {
   const attacker = devTollKeypair("attacker");
   const env = signTollPayload(buildExportPayload({ agent_id: "agent:a", memories: MEMORIES }), signOpts);
@@ -176,7 +176,7 @@ throws(() => validateMemories([{ a: 1 }, null]), /memories\[1\]/, "index carried
   throws(() => verifyExport(badmem, jwks), MemoryError, "bad memories refused");
 }
 
-// ── store_blob + receipt (content-address, custody, 2c meter) ──────────────
+//  store_blob + receipt (content-address, custody, 2c meter) 
 {
   const store = makeMemStore(key, jwks);
   const env = signTollPayload(buildExportPayload({ agent_id: "agent:a", memories: MEMORIES }), signOpts);
@@ -201,7 +201,7 @@ throws(() => validateMemories([{ a: 1 }, null]), /memories\[1\]/, "index carried
   deepEq(store.meter[0].ref_id, blob_hash);
 }
 
-// ── store idempotent: same content -> same address ─────────────────────────
+//  store idempotent: same content -> same address 
 {
   const store = makeMemStore(key, jwks);
   const env = signTollPayload(buildExportPayload({ agent_id: "agent:a", memories: MEMORIES }), signOpts);
@@ -211,7 +211,7 @@ throws(() => validateMemories([{ a: 1 }, null]), /memories\[1\]/, "index carried
   eq(store.rows.size, 1, "ON CONFLICT DO NOTHING keeps one row");
 }
 
-// ── store refusals ─────────────────────────────────────────────────────────
+//  store refusals 
 {
   const store = makeMemStore(key, jwks);
   const env = signTollPayload(buildExportPayload({ agent_id: "agent:a", memories: MEMORIES }), signOpts);
@@ -219,7 +219,7 @@ throws(() => validateMemories([{ a: 1 }, null]), /memories\[1\]/, "index carried
   throws(() => store.fetchBlob("0".repeat(64)), MemoryError, "unknown blob refused");
 }
 
-// ── tamper-evident fetch ───────────────────────────────────────────────────
+//  tamper-evident fetch 
 {
   const store = makeMemStore(key, jwks);
   const env = signTollPayload(buildExportPayload({ agent_id: "agent:a", memories: MEMORIES }), signOpts);
@@ -231,7 +231,7 @@ throws(() => validateMemories([{ a: 1 }, null]), /memories\[1\]/, "index carried
   throws(() => store.fetchBlob(blob_hash), MemoryError, "tampered blob refused");
 }
 
-// ── receipt verification: wrong type refused ────────────────────────────────
+//  receipt verification: wrong type refused 
 {
   const store = makeMemStore(key, jwks);
   const fake = signTollPayload({ type: "memory_export", agent_id: "agent:a", schema_version: 1, memories: [] }, signOpts);
@@ -247,7 +247,7 @@ throws(() => validateMemories([{ a: 1 }, null]), /memories\[1\]/, "index carried
     MemoryError, "empty to_host refused");
 }
 
-// ── Flags: default OFF, dark until CoS smoke ───────────────────────────────
+//  Flags: default OFF, dark until CoS smoke 
 {
   const flags = readFileSync(join(__dirname, "toll-flags.ts"), "utf8");
   match(flags, /isToll7MemoryLive/);
@@ -257,7 +257,7 @@ throws(() => validateMemories([{ a: 1 }, null]), /memories\[1\]/, "index carried
   match(flags, /Default OFF/);
 }
 
-// ── Route source shape ─────────────────────────────────────────────────────
+//  Route source shape 
 {
   const route = readFileSync(join(__dirname, "../app/api/toll/v7/memory/export/route.ts"), "utf8");
   match(route, /isToll7MemoryLive/);
@@ -286,7 +286,7 @@ throws(() => validateMemories([{ a: 1 }, null]), /memories\[1\]/, "index carried
   noMatch(route, /parseFloat|Number\(.*price/, "no float money parsing");
 }
 
-// ── stripe reporter + schema landed ────────────────────────────────────────
+//  stripe reporter + schema landed 
 {
   const stripe = readFileSync(join(__dirname, "stripe.ts"), "utf8");
   match(stripe, /reportToll7MemoryTransfer/);
@@ -298,4 +298,4 @@ throws(() => validateMemories([{ a: 1 }, null]), /memories\[1\]/, "index carried
   match(sql, /amount_uusdc BIGINT/);
 }
 
-console.log(`toll-7.selftest: ok (${ASSERTS} assertions — export/verify/store/receipt/meter + flag/route/schema shape)`);
+console.log(`toll-7.selftest: ok (${ASSERTS} assertions - export/verify/store/receipt/meter + flag/route/schema shape)`);

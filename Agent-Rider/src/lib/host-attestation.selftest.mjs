@@ -1,5 +1,5 @@
 /**
- * Host-attestation scaffold honesty — no network, no secrets.
+ * Host-attestation scaffold honesty - no network, no secrets.
  * Asserts planned body shape and that the route stays a 501 stub.
  */
 import assert from "node:assert/strict";
@@ -34,7 +34,7 @@ assert.match(doc, /fail-closed|Fail-closed/i);
 assert.match(doc, /OPERATOR_JOIN\.md/);
 assert.match(doc, /AMP_MILESTONE\.md/);
 assert.match(doc, /XPay/);
-assert.match(doc, /never call PCC the money layer|PCC ≠ money layer/i);
+assert.match(doc, /never call PCC the money layer|PCC != money layer/i);
 assert.doesNotMatch(doc, /\bar_[A-Za-z0-9]{8,}/);
 assert.doesNotMatch(doc, /attestation is live|Nitro is live|live on Fly.*Nitro/i);
 

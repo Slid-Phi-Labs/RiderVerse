@@ -1,12 +1,12 @@
 /**
- * CuNi citizen receipt store — Studio → Rider HTTP receive / bind.
+ * CuNi citizen receipt store - Studio -> Rider HTTP receive / bind.
  *
  * Persists PASS receipts pushed by CuNi Studio (or merchant/agent) so Execute
  * (contract / settle / claim) can bind by source_hash.
  *
  * Honesty:
  *   - This is the Rider RECEIVE path (Studio POSTs here). Rider does NOT call Studio.
- *   - Outbound Rider→Studio verify is env-gated in cuni-studio-pass (not this store).
+ *   - Outbound Rider->Studio verify is env-gated in cuni-studio-pass (not this store).
  *   - Fund path = Rider settle / XPay (never PCC as money layer).
  *   - Never log or embed ar_ values.
  *
@@ -37,7 +37,7 @@ export type StoredCitizenReceipt = {
   publisher: string;
   bind: CitizenReceiptBind;
   received_at: string;
-  /** How the receipt arrived — never claims Rider called Studio. */
+  /** How the receipt arrived - never claims Rider called Studio. */
   ingress: "studio_http" | "contracts_register" | "merchant" | "agent";
 };
 
@@ -58,7 +58,7 @@ export function getConfiguredStudioIngestKey(): string | null {
 }
 
 /**
- * Auth for Studio → Rider receipt ingest.
+ * Auth for Studio -> Rider receipt ingest.
  * Prefer shared CUNI_STUDIO_INGEST_KEY when set; else merchant / api_key;
  * else open only when CUNI_CITIZEN_RECEIPT_INGEST_OPEN=true.
  */
@@ -83,7 +83,7 @@ export function checkCitizenReceiptIngestAuth(input: {
     if (bearer === configured || headerKey === configured) {
       return { ok: true, mode: "ingest_key" };
     }
-    // Ingest key is configured — do not fall through to open.
+    // Ingest key is configured - do not fall through to open.
     if (input.merchantOk) return { ok: true, mode: "merchant" };
     if (input.apiKeyResolved) return { ok: true, mode: "api_key" };
     return {
@@ -194,7 +194,7 @@ async function upsertSupabase(record: StoredCitizenReceipt): Promise<void> {
       onConflict: "source_hash",
     });
     if (error) {
-      // Table may not exist yet — memory store remains source of truth for this process.
+      // Table may not exist yet - memory store remains source of truth for this process.
       console.error("cuni_citizen_receipts upsert skipped", error.message);
     }
   } catch (err) {

@@ -52,8 +52,8 @@ function check(name, fn) {
 check("honesty_amp_not_live", () => {
   assert.equal(HOST_HONESTY.amp_settle_live, false, "AMP settle must not be marked live");
   assert.equal(HOST_HONESTY.hop_default, "XPay", "hop default remains XPay");
-  assert.equal(HOST_HONESTY.signed_neq_kyc, true, "signed ≠ KYC lock");
-  assert.match(HOST_HONESTY.rider_clearance_vs_amp_assurance, /L0–L4.*L1–L3/);
+  assert.equal(HOST_HONESTY.signed_neq_kyc, true, "signed != KYC lock");
+  assert.match(HOST_HONESTY.rider_clearance_vs_amp_assurance, /L0-L4.*L1-L3/);
 });
 
 check("milestone_doc_present_and_not_live", () => {
@@ -62,7 +62,7 @@ check("milestone_doc_present_and_not_live", () => {
   const md = readFileSync(path, "utf8");
   assert.match(md, /NOT live settle/i, "milestone must say AMP is NOT live settle");
   assert.match(md, /XPay/i, "milestone must name XPay as live default");
-  assert.match(md, /signed.*KYC|signed ≠ KYC/i, "milestone must keep signed ≠ KYC");
+  assert.match(md, /signed.*KYC|signed != KYC/i, "milestone must keep signed != KYC");
   assert.doesNotMatch(md, /\bar_[A-Za-z0-9]{8,}/, "no ar_ secrets in milestone");
 });
 
@@ -153,5 +153,5 @@ if (failed > 0) {
   for (const f of failures) console.error(`  - ${f}`);
   process.exit(1);
 }
-console.log("ok amp-mandate selftest (offline L1/L2/L3 shapes — AMP settle NOT live)");
+console.log("ok amp-mandate selftest (offline L1/L2/L3 shapes - AMP settle NOT live)");
 process.exit(0);

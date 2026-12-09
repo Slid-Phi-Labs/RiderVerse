@@ -12,7 +12,7 @@ Public package. Corey greened publish on 2026-09-28.
 import { LIVE_BASE, MCP_URL, registerSeat, issueRider } from "@slidphi/agent-rider";
 
 const { agent_id, api_key } = await registerSeat({ name: "try-desk" });
-// vault api_key — never log it
+// vault api_key - never log it
 const { rider } = await issueRider(api_key);
 ```
 

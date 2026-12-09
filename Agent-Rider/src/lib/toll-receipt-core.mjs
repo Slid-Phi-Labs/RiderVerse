@@ -1,5 +1,5 @@
 /**
- * Tollkeeper signed receipts — ES256 envelopes, node:crypto only.
+ * Tollkeeper signed receipts - ES256 envelopes, node:crypto only.
  * Selftest-importable core. TypeScript re-exports via toll-receipt.ts.
  *
  * Envelope shape mirrors ~/workspace/rider-toll/tollkeeper/envelope.py:
@@ -23,7 +23,7 @@ function isPlainObject(v) {
   return typeof v === "object" && v !== null && !Array.isArray(v);
 }
 
-/** Escape every non-ASCII code point as \uXXXX (astral → surrogate pair). */
+/** Escape every non-ASCII code point as \uXXXX (astral -> surrogate pair). */
 function asciiEscape(s) {
   let out = "";
   for (const ch of s) {
@@ -87,8 +87,8 @@ function b64uDecode(s) {
 
 /**
  * The DEDICATED toll signing key (TOLL_SIGNING_KEY, ES256 P-256 PKCS8 PEM).
- * All toll receipts are signed with this key — never the Rider identity key.
- * Missing key → throw. There is deliberately NO fallback to RIDER_PRIVATE_KEY:
+ * All toll receipts are signed with this key - never the Rider identity key.
+ * Missing key -> throw. There is deliberately NO fallback to RIDER_PRIVATE_KEY:
  * a toll receipt must never be minted under the wrong key, and a missing
  * key must surface as a loud 500, not a silent substitution.
  */
@@ -115,7 +115,7 @@ function jwkThumbprintOf(keyObj) {
  * RFC 7638 JWK thumbprint of a toll signer public key.
  * With an explicit SPKI PEM, thumbprints that key (used for the Rider
  * identity key entry and previous-key entries). With no argument, derives
- * the public half from TOLL_SIGNING_KEY — the kid that signTollPayload
+ * the public half from TOLL_SIGNING_KEY - the kid that signTollPayload
  * stamps on new receipts.
  */
 export function tollSignerKid(publicKeyPem) {
@@ -127,7 +127,7 @@ export function tollSignerKid(publicKeyPem) {
 
 /**
  * Public JWK of the dedicated toll signer, derived from TOLL_SIGNING_KEY.
- * Throws when the key is missing — verification material for the CURRENT
+ * Throws when the key is missing - verification material for the CURRENT
  * signer cannot be fabricated.
  */
 export function tollPublicJwk() {
@@ -155,8 +155,8 @@ export function riderPublicJwk() {
 /**
  * Previous toll-signer public keys still trusted for verification during a
  * rotation grace period. TOLL_PREVIOUS_PUBLIC_JWKS is a JSON array of public
- * JWK objects: [{"kty":"EC","crv":"P-256","x":"…","y":"…"}]. Each entry gets
- * its RFC 7638 thumbprint as kid. Malformed entries throw — trust roots must
+ * JWK objects: [{"kty":"EC","crv":"P-256","x":"...","y":"..."}]. Each entry gets
+ * its RFC 7638 thumbprint as kid. Malformed entries throw - trust roots must
  * never be silently misread.
  */
 export function previousTollPublicJwks(raw) {
@@ -183,7 +183,7 @@ export function previousTollPublicJwks(raw) {
 
 /**
  * Parse TOLL_REVOKED_KIDS: "kid:2026-10-08T12:00:00Z,kid:2026-10-09T00:00:00Z".
- * Returns [{kid, revoked_at}]. Malformed entries throw — a revocation list
+ * Returns [{kid, revoked_at}]. Malformed entries throw - a revocation list
  * must never be silently misread. Revoked kids stay listed; they are never
  * dropped quietly.
  */
@@ -210,8 +210,8 @@ export function tollJwks() {
 }
 
 /**
- * Sign a payload dict → {payload, sig, kid, alg}.
- * Default: the DEDICATED toll signer (TOLL_SIGNING_KEY). Missing key throws —
+ * Sign a payload dict -> {payload, sig, kid, alg}.
+ * Default: the DEDICATED toll signer (TOLL_SIGNING_KEY). Missing key throws -
  * there is no fallback to the Rider identity key.
  * opts.privateKey / opts.kid override env (selftests use ephemeral keys).
  */
@@ -246,12 +246,12 @@ function revokedEntries(jwks) {
 
 /**
  * Verify an envelope against a JWKS. Returns the payload dict.
- * Throws TollReceiptError on any failure — fail closed.
+ * Throws TollReceiptError on any failure - fail closed.
  *
  * Revocation is checked FIRST, against the JWKS's own "revoked" list:
  * a revoked kid fails closed with the recognizable code "revoked_kid",
  * whether or not the key is still listed in keys[]. An unknown kid fails
- * with "unknown kid". Every failure mode is a named, recognizable code —
+ * with "unknown kid". Every failure mode is a named, recognizable code -
  * never a silent pass.
  */
 export function verifyTollEnvelope(envelope, jwks) {
@@ -320,7 +320,7 @@ export function devTollKeypair(kid = "dev-toll-1") {
   return { privateKey, publicKey, kid };
 }
 
-/** {kid: public JWK} dict for a test public key — the JWKS verify() expects. */
+/** {kid: public JWK} dict for a test public key - the JWKS verify() expects. */
 export function jwksForTest(publicKey, kid) {
   const jwk = publicKey.export({ format: "jwk" });
   return { [kid]: { ...jwk, kid } };
@@ -329,7 +329,7 @@ export function jwksForTest(publicKey, kid) {
 /**
  * The lab JWKS for verifying lab-sealed envelopes.
  *
- * keys: the Rider identity key (backwards compat — receipts minted before
+ * keys: the Rider identity key (backwards compat - receipts minted before
  * the dedicated toll signer still verify) PLUS the current toll signer key
  * PLUS any previous toll-signer keys still in their rotation grace period.
  * revoked: kids that must fail closed with "revoked_kid", listed with

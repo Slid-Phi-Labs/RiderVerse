@@ -16,11 +16,11 @@ import {
 } from "@/lib/toll-5-core.mjs";
 
 /**
- * Toll 5 — verification oracle / exactness attestations (10¢ per check).
+ * Toll 5 - verification oracle / exactness attestations (10¢ per check).
  * POST /api/toll/v5/check { artifact: dict, claim: { stdout: string, ... } }
- * → sealed exactness attestation envelope, stored + metered.
- * Flag TOLL5_CHECK_LIVE default OFF → 503 toll5_check_off (no state).
- * Metered only — no real charge. Stripe reporters stay no-op until env wired.
+ * -> sealed exactness attestation envelope, stored + metered.
+ * Flag TOLL5_CHECK_LIVE default OFF -> 503 toll5_check_off (no state).
+ * Metered only - no real charge. Stripe reporters stay no-op until env wired.
  */
 
 const PRICE_USD = 0.1;
@@ -56,7 +56,7 @@ export async function POST(req: NextRequest) {
   }
 
   // Fail closed on malformed input: artifact must be a dict, claim must be
-  // a dict with a string stdout. OracleError → 400; a "refuse" result is a
+  // a dict with a string stdout. OracleError -> 400; a "refuse" result is a
   // successful check with a negative outcome, never an error.
   const body = await req.json().catch(() => null);
   let checkResult;
@@ -81,7 +81,7 @@ export async function POST(req: NextRequest) {
     await reportToll5Check(payer.stripe_customer_id);
     metered = true;
   } else if (usage.overLimit && !payer.stripe_customer_id) {
-    // ar_ payer without Stripe customer — still check; overage logged but not billed yet.
+    // ar_ payer without Stripe customer - still check; overage logged but not billed yet.
     metered = true;
     console.warn(
       "toll5 check overage without stripe_customer_id",
@@ -100,7 +100,7 @@ export async function POST(req: NextRequest) {
     checked_at: now,
   });
   const artifact_hash = artifactHashOf(artifact);
-  // Lab-sealed envelope; throws (500) without RIDER_PRIVATE_KEY — fail closed.
+  // Lab-sealed envelope; throws (500) without RIDER_PRIVATE_KEY - fail closed.
   const envelope = signTollPayload(payload);
 
   // DB writes fail closed: no attestation leaves the route unrecorded.
@@ -124,7 +124,7 @@ export async function POST(req: NextRequest) {
     return bad(500, "attestation_store_failed");
   }
 
-  // Meter the 10¢ check — fail open, never blocks the check.
+  // Meter the 10¢ check - fail open, never blocks the check.
   try {
     const meterRow = await db.from("toll_meter").insert({
       module: "oracle",

@@ -13,10 +13,10 @@ import {
 } from "../../../../../../lib/toll-4-core.mjs";
 
 /**
- * Toll 4 — delegation-grant check @ 0.5c (5_000 micro-USDC, metered).
- * Flag TOLL4_GRANTS_LIVE default OFF → 503 toll4_grants_off (no charge).
+ * Toll 4 - delegation-grant check @ 0.5c (5_000 micro-USDC, metered).
+ * Flag TOLL4_GRANTS_LIVE default OFF -> 503 toll4_grants_off (no charge).
  *
- * Caller supplies the grantor's JWKS (REQUIRED — the route verifies the
+ * Caller supplies the grantor's JWKS (REQUIRED - the route verifies the
  * grant envelope against it; it never fetches keys on its own).
  *
  * Fail-closed revocation: the route does a live toll_revocations read per
@@ -99,7 +99,7 @@ export async function POST(req: NextRequest) {
   const db = getDB();
   const now = Math.floor(Date.now() / 1000);
 
-  // Verify first — bad_signature short-circuits before any DB read, and is
+  // Verify first - bad_signature short-circuits before any DB read, and is
   // still metered (like Python's check_grant: every call meters).
   let payload: Record<string, unknown> | null = null;
   let allowed = false;
@@ -113,7 +113,7 @@ export async function POST(req: NextRequest) {
   if (payload) {
     const grant_id = typeof payload.grant_id === "string" ? payload.grant_id : "unknown";
 
-    // Live revocation read — DB read failure fails closed as
+    // Live revocation read - DB read failure fails closed as
     // revocation_check_stale (we cannot prove the grant is unrevoked).
     const { data: revRow, error: revErr } = await db
       .from("toll_revocations")
@@ -124,7 +124,7 @@ export async function POST(req: NextRequest) {
       console.error("toll4 grant check: toll_revocations read failed", revErr.message);
       reason = "revocation_check_stale";
     } else {
-      // Spend total — a failed spend read also fails closed (cap cannot be
+      // Spend total - a failed spend read also fails closed (cap cannot be
       // proven), reported as cap_exceeded so the grant is never authorized
       // on unproven money.
       const { data: spendRows, error: spendErr } = await db

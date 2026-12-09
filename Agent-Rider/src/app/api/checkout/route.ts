@@ -5,7 +5,7 @@ import { checkCheckoutLimit, getClientIp } from "@/lib/rate-limit";
 
 const MERCHANT_GATE_PRICE_ID = "price_1TsQAOK8JsmXFzvIKmUsVDoK";
 // Metered price behind the agentrider_verify_overage meter (src/lib/stripe.ts
-// reportVerifyOverage) — added as a second subscription item on every new
+// reportVerifyOverage) - added as a second subscription item on every new
 // checkout so overage on /api/verify actually has something to bill against.
 // Existing subscriptions predate this and don't have it attached; that's a
 // separate, deliberate backfill decision, not an oversight.
@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
         email = body.email;
       }
     } catch {
-      // no body sent — fine, email is optional
+      // no body sent - fine, email is optional
     }
 
     const session = await createCheckoutSession({

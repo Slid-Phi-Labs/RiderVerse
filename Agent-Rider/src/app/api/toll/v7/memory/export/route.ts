@@ -16,16 +16,16 @@ import {
 } from "@/lib/toll-7-core.mjs";
 
 /**
- * Toll 7 — portable memory: signed export + hosted transfer.
- * Flag TOLL7_MEMORY_LIVE default OFF → 503 toll7_memory_off.
+ * Toll 7 - portable memory: signed export + hosted transfer.
+ * Flag TOLL7_MEMORY_LIVE default OFF -> 503 toll7_memory_off.
  *
  * POST body: { agent_id (non-empty string), memories (list of dicts),
  *              weights_ref?, to_host (non-empty string, required) }
  * Export is free and verifiable offline. The hosted transfer is metered
- * 2¢ (20_000 micro-USDC) per transfer to the subject agent — metered only,
+ * 2¢ (20_000 micro-USDC) per transfer to the subject agent - metered only,
  * no real charge (toll_meter row; Stripe reporter no-ops until env wired).
  * Blobs persist in toll_memory_transfers.envelope_json, content-addressed
- * by blob_hash — no filesystem writes in this route.
+ * by blob_hash - no filesystem writes in this route.
  */
 
 const PRICE_USD = 0.02;
@@ -126,7 +126,7 @@ export async function POST(req: NextRequest) {
   const receipt = signTollPayload(receiptPayload);
 
   // State write: content-addressed blob row. ON CONFLICT DO NOTHING keeps
-  // re-transfers idempotent — fail closed on DB error (no silent drop).
+  // re-transfers idempotent - fail closed on DB error (no silent drop).
   const db = getDB();
   const { error: stateErr } = await db.from("toll_memory_transfers").upsert(
     {
@@ -147,7 +147,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  // Meter: 2¢ (20_000 micro-USDC) per transfer to from_agent — fail open.
+  // Meter: 2¢ (20_000 micro-USDC) per transfer to from_agent - fail open.
   try {
     const { error: meterErr } = await db.from("toll_meter").insert({
       module: "memory",

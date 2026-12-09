@@ -21,6 +21,6 @@ export async function POST(req: NextRequest) {
     badge_expired: expired,
     live_chain_valid: liveChain.valid,
     live_blended_trust_score: liveTrustScore,
-    recommendation: trustworthy ? "TRUST — badge authentic, chain intact" : "VERIFY MANUALLY — badge invalid, expired, or chain broken",
+    recommendation: trustworthy ? "TRUST - badge authentic, chain intact" : "VERIFY MANUALLY - badge invalid, expired, or chain broken",
   });
 }

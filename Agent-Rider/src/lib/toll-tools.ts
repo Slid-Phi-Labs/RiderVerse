@@ -1,5 +1,5 @@
 /**
- * Toll Tools — the metered micro-tool shelf behind the toll gates.
+ * Toll Tools - the metered micro-tool shelf behind the toll gates.
  *
  * Ten tools, one trust model: every tool is toll-gated (caller pays via
  * ar_ key or merchant key), returns the standard signed toll-receipt
@@ -8,11 +8,11 @@
  * zero side effects.
  *
  * Routes live at /api/toll/tools/<name>. Flag: TOLL_TOOLS_LIVE (default
- * OFF → 503). Pricing is published machine-readable in /api/toll/schema.
+ * OFF -> 503). Pricing is published machine-readable in /api/toll/schema.
  *
- * Signing: signTollPayload (dedicated TOLL_SIGNING_KEY — never the Rider
- * identity key; missing key throws → 500 fail-closed).
- * Metering: toll_meter rows (module "tools", operation <tool>) — fail-open
+ * Signing: signTollPayload (dedicated TOLL_SIGNING_KEY - never the Rider
+ * identity key; missing key throws -> 500 fail-closed).
+ * Metering: toll_meter rows (module "tools", operation <tool>) - fail-open
  * like the v5 gate; the tool result never depends on the meter write.
  */
 
@@ -61,7 +61,7 @@ export const TOLL_TOOLS_OFF_BODY = {
   schema_url: "/api/toll/schema",
 };
 
-/** 400 — caller sent a bad request. Named code, no receipt. */
+/** 400 - caller sent a bad request. Named code, no receipt. */
 export class ToolInputError extends Error {
   code: string;
   constructor(code: string, message: string) {
@@ -72,7 +72,7 @@ export class ToolInputError extends Error {
 }
 
 /**
- * 500/503 — a dependency the tool needs failed (binary missing, upstream
+ * 500/503 - a dependency the tool needs failed (binary missing, upstream
  * down, key absent, timeout). Fail closed: no receipt, no partial result.
  */
 export class ToolDependencyError extends Error {
@@ -154,7 +154,7 @@ export interface ToolReceiptArgs {
   result: "pass" | "refuse";
   /** sha256 of the canonical input, for auditability. */
   input_hash: string;
-  /** Tool-specific result detail (sizes, hashes, verdicts — never secrets). */
+  /** Tool-specific result detail (sizes, hashes, verdicts - never secrets). */
   detail: Record<string, unknown>;
 }
 

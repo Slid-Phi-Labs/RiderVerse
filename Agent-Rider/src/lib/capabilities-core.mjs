@@ -1,5 +1,5 @@
 /**
- * Toll 2 — pure capability validation + lookup filter (no DB).
+ * Toll 2 - pure capability validation + lookup filter (no DB).
  * Importable by Node selftests; TypeScript re-exports via capabilities.ts.
  */
 

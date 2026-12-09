@@ -1,4 +1,4 @@
-"""Tests: RiderXL GroupSpendService — the full proposal->vote->sealed
+"""Tests: RiderXL GroupSpendService - the full proposal->vote->sealed
 receipt chain, including the ANTI-INSTINCT rule (no approval => no spend).
 """
 

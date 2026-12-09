@@ -1,11 +1,11 @@
-"""GroupSpendService — RiderXL lab-only spend governance (MOCK).
+"""GroupSpendService - RiderXL lab-only spend governance (MOCK).
 
 Full chain: propose (mock quote) -> members vote -> threshold met ->
 mock-execute via MockAwlPayClient -> Chamber-sealed mock receipt written
 to disk as JSON.
 
 ANTI-INSTINCT RULE (enforced here, tested in tests/test_service.py):
-  execute() REFUSES — raises SpendRefused — unless the proposal's status
+  execute() REFUSES - raises SpendRefused - unless the proposal's status
   is APPROVED. No threshold, no spend. No exceptions, no bypass path.
 """
 
@@ -72,7 +72,7 @@ class GroupSpendService:
         Raises SpendRefused unless status == APPROVED. Raises SpendRefused
         again on a second call (a proposal executes at most once).
 
-        Review fix 2026-10-07: the guard-check → execute → mark sequence
+        Review fix 2026-10-07: the guard-check -> execute -> mark sequence
         holds the service lock, so two concurrent callers cannot both pass
         the already-executed check.
         """
@@ -80,10 +80,10 @@ class GroupSpendService:
             p = self.store.get(proposal_id)
             if p.status != STATUS_APPROVED:
                 raise SpendRefused(
-                    "proposal %s is %s (%s) — threshold not met, no spend"
+                    "proposal %s is %s (%s) - threshold not met, no spend"
                     % (proposal_id, p.status, p.status_reason))
             if p.executed:
-                raise SpendRefused("proposal %s already executed — one spend "
+                raise SpendRefused("proposal %s already executed - one spend "
                                    "per approval" % proposal_id)
 
             mock = self.client.execute(p.quote, description=p.description)
@@ -93,7 +93,7 @@ class GroupSpendService:
             "product": "RiderXL",
             "mode": MOCK_MODE,
             "network": MOCK_NETWORK,
-            "label": "RiderXL MOCK SEALED RECEIPT — no real money moved",
+            "label": "RiderXL MOCK SEALED RECEIPT - no real money moved",
             "proposal_id": p.proposal_id,
             "group_id": p.group_id,
             "description": p.description,
@@ -115,7 +115,7 @@ class GroupSpendService:
             "product": "RiderXL",
             "mode": MOCK_MODE,
             "network": MOCK_NETWORK,
-            "label": ("RiderXL MOCK RECEIPT — sealed with a runtime lab key "
+            "label": ("RiderXL MOCK RECEIPT - sealed with a runtime lab key "
                       "(custody=lab-local-mock). No real money moved, "
                       "no chain broadcast, no production attestation."),
             "proposal": p.to_dict(),
@@ -144,10 +144,10 @@ class GroupSpendService:
 
         Two checks, both required:
           1. the envelope signature verifies under the embedded key;
-          2. the receipt body's key fields match the SEALED payload —
+          2. the receipt body's key fields match the SEALED payload -
              a body that disagrees with what was actually sealed fails,
              even if the envelope itself is authentic.
-        Never raises — False on any problem.
+        Never raises - False on any problem.
         """
         try:
             env = receipt.get("seal") or {}
@@ -158,7 +158,7 @@ class GroupSpendService:
             sealed = json.loads(env.get("payload", "{}"))
             # body-vs-sealed-payload consistency (receipt's canonical shape:
             # mock_tx_id top-level; proposal/quote/votes nested). Review fix
-            # 2026-10-07: expanded from 5 fields to the full audit trail —
+            # 2026-10-07: expanded from 5 fields to the full audit trail -
             # a body that disagrees with what was actually sealed fails,
             # even if the envelope itself is authentic.
             prop = receipt.get("proposal", {})

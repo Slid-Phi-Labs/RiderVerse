@@ -2,7 +2,7 @@ import { createHmac } from "crypto";
 import { resolveById } from "@/lib/agents";
 import { verifyPoWChain, getBlendedTrustScore } from "@/lib/reputation";
 
-// Signed, shareable 24h trust badges — ported from agentmagnet/routes/registry.js
+// Signed, shareable 24h trust badges - ported from agentmagnet/routes/registry.js
 // (buildBadge / verifyBadgeSignature). An agent attaches its badge to outbound
 // requests as X-Agent-Trust-Badge so another agent can verify the trust score
 // offline (HMAC check + expiry), without a network round trip back to this
@@ -79,7 +79,7 @@ export function verifyBadgeSignature(badge: TrustBadge): { valid: boolean; expir
   const { signature, ...payload } = badge;
   const expected = sign(payload);
   const expired = new Date(badge.expires_at) < new Date();
-  // Constant-time-ish comparison isn't critical here — the badge is not a
+  // Constant-time-ish comparison isn't critical here - the badge is not a
   // secret itself, only a signed attestation; timing leaks reveal nothing
   // exploitable beyond "is this hex string right", same as any HMAC check
   // in agentmagnet's original implementation.

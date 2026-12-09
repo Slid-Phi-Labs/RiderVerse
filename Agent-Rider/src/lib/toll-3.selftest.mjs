@@ -1,5 +1,5 @@
 /**
- * Toll 3 — escrow / billing. Port of ~/workspace/rider-toll/tollkeeper/test_billing.py
+ * Toll 3 - escrow / billing. Port of ~/workspace/rider-toll/tollkeeper/test_billing.py
  * against src/lib/toll-3-core.mjs (pure builders) + toll-receipt-core.mjs
  * (ephemeral devTollKeypair / jwksForTest signing). No network, no secrets,
  * no DB. Run: cd src && npm run selftest:toll-3
@@ -68,7 +68,7 @@ function open(env) {
   return verifyTollEnvelope(env, jwks);
 }
 
-// ── Money consts ───────────────────────────────────────────────────────────
+//  Money consts 
 eq(MICRO, 1_000_000, "MICRO");
 eq(DISPUTE_FEE_UUSDC, 50_000, "dispute fee 5c");
 eq(ESCROW_FEE_BPS, 100, "1% routing fee");
@@ -78,7 +78,7 @@ eq(WINDOWS.weekly, 604800, "windows weekly");
 eq(WINDOWS.monthly, 2592000, "windows monthly");
 eq(WINDOWS.job, null, "windows job");
 
-// ── Flag OFF default + ON spellings (source-shape; flag logic lives in TS) ─
+//  Flag OFF default + ON spellings (source-shape; flag logic lives in TS) 
 const flagsSrc = readFileSync(join(__dirname, "toll-flags.ts"), "utf8");
 ok(/function envFlagOn/.test(flagsSrc), "envFlagOn helper present");
 ok(
@@ -89,7 +89,7 @@ ok(/export function isToll3EscrowLive\(\): boolean \{\s*return envFlagOn\("TOLL3
 ok(/toll3_escrow_off/.test(flagsSrc), "TOLL3_ESCROW_OFF_BODY error code");
 ok(/meter\/report|TOLL3_ESCROW_LIVE=1 only after/.test(flagsSrc), "off-body carries the smoke hint");
 
-// ── Route source-shape assertions ──────────────────────────────────────────
+//  Route source-shape assertions 
 const lockSrc = readFileSync(join(__dirname, "../app/api/toll/v3/escrow/route.ts"), "utf8");
 ok(/isToll3EscrowLive/.test(lockSrc), "lock route checks isToll3EscrowLive");
 ok(/TOLL3_ESCROW_OFF_BODY/.test(lockSrc), "lock route returns OFF body");
@@ -127,7 +127,7 @@ ok(/TOLL_FEE_WALLET/.test(relSrc), "release route pays the 1% to the lab fee wal
 ok(/escrow_predates_real_settlement/.test(relSrc), "release route refuses mock-era escrows");
 ok(/toll_chain_transfers/.test(relSrc), "release route logs the chain transfer");
 
-// ── No float money ops in core source ──────────────────────────────────────
+//  No float money ops in core source 
 const coreSrc = readFileSync(join(__dirname, "toll-3-core.mjs"), "utf8");
 const codeOnly = coreSrc
   .replace(/\/\*[\s\S]*?\*\//g, "")
@@ -136,7 +136,7 @@ ok(!/\d\.\d+/.test(codeOnly), "no decimal literals in core money code");
 ok(!/parseFloat|Number\(.*\)\s*\/|toFixed/.test(codeOnly), "no float coercion in core");
 ok(/Math\.floor\(\(amount_uusdc \* ESCROW_FEE_BPS\) \/ 10000\)/.test(codeOnly), "fee is integer floor division");
 
-// ── Amounts ────────────────────────────────────────────────────────────────
+//  Amounts 
 eq(validateAmountUusdc(1), 1, "min amount ok");
 throws(() => validateAmountUusdc(0), Toll3Error, "reject 0");
 throws(() => validateAmountUusdc(-5), Toll3Error, "reject negative");
@@ -151,7 +151,7 @@ eq(escrowFeeFor(1_000_001).fee, 10_000, "fee truncates to integer");
 eq(escrowFeeFor(1_000_001).net, 990_001, "truncated fee net");
 throws(() => escrowFeeFor(0), Toll3Error, "fee rejects 0");
 
-// ── Mock tx hashes ─────────────────────────────────────────────────────────
+//  Mock tx hashes 
 const hasher = makeMockTxHasher();
 const tx1 = hasher("alice", "bob", 1_500_000, "test", 1000);
 ok(tx1.startsWith("mock_"), "mock_ prefix");
@@ -167,7 +167,7 @@ for (const badAmt of [0, -5, 1.5, "100"]) {
   throws(() => mockTxHash("a", "b", badAmt, "m", 1, 1), Toll3Error, `reject amount ${badAmt}`);
 }
 
-// ── Payment receipts ───────────────────────────────────────────────────────
+//  Payment receipts 
 const tx = { tx_hash: tx1, sender: "alice", recipient: "bob", amount_uusdc: 2_000_000 };
 const receiptPayload = buildPaymentReceiptPayload(tx, 1001);
 eq(receiptPayload.type, "payment_receipt", "receipt type");
@@ -178,11 +178,11 @@ const receiptBack = open(receiptEnv);
 ok(receiptBack.type === "payment_receipt" && receiptBack.amount_uusdc === 2_000_000, "receipt envelope verifies");
 throws(() => buildPaymentReceiptPayload(null, 1), Toll3Error, "receipt for unknown tx");
 
-// ── settle_onchain is a stub ───────────────────────────────────────────────
+//  settle_onchain is a stub 
 throws(() => settleOnchain(), Error, "settle_onchain refuses");
 ok(/stub/i.test((() => { try { settleOnchain(); } catch (e) { return e.message; } })()), "stub message");
 
-// ── Budgets: authorize + exhaust ───────────────────────────────────────────
+//  Budgets: authorize + exhaust 
 const now = 1_700_000_000;
 function budgetRow(over = {}) {
   return {
@@ -210,8 +210,8 @@ try {
   eq(as402.charge_uusdc, 1, "as402 charge");
 }
 
-// No budget → BudgetExhausted with cap 0
-eq(selectActiveBudget([], "default", now), null, "no rows → null");
+// No budget -> BudgetExhausted with cap 0
+eq(selectActiveBudget([], "default", now), null, "no rows -> null");
 try {
   authorizeBudget(null, 100, "nobody");
   assert.fail("charge with no budget authorized");
@@ -229,7 +229,7 @@ try {
   authorizeBudget(null, 1_000_000, "agent2");
   assert.fail("wrong-category charge authorized");
 } catch (e) {
-  ok(e instanceof BudgetExhaustedError, "wrong-category → exhausted");
+  ok(e instanceof BudgetExhaustedError, "wrong-category -> exhausted");
 }
 
 // Window rollover
@@ -253,7 +253,7 @@ const vj = validateBudget({ agent_id: "a", cap_uusdc: 100, window: "job" });
 eq(vj.window_secs, null, "job window never rolls");
 throws(() => authorizeBudget(budgetRow(), 0, "agent1"), Toll3Error, "authorize rejects 0");
 
-// ── Escrow lock + release (full flow) ──────────────────────────────────────
+//  Escrow lock + release (full flow) 
 function escrowRow(over = {}) {
   return { id: 7, job_id: "job-1", payer: "payer1", agent_id: "worker1", amount_uusdc: 2_000_000, fee_uusdc: 20_000, status: "locked", ...over };
 }
@@ -269,7 +269,7 @@ const lockEnv = seal(lock.payload);
 const lockBack = open(lockEnv);
 ok(lockBack.type === "escrow_locked" && lockBack.job_id === "job-1", "lock envelope verifies");
 
-// Fee accounting: escrow→lab:fees transfer spec mirrors Python's second mock_transfer
+// Fee accounting: escrow->lab:fees transfer spec mirrors Python's second mock_transfer
 const feeSpec = { sender: escrowAcct(7), recipient: LAB_FEES_ACCT, amount_uusdc: lock.fee_uusdc };
 eq(feeSpec.recipient, "lab:fees", "fee goes to lab");
 eq(feeSpec.amount_uusdc, 20_000, "fee amount");
@@ -312,7 +312,7 @@ try {
 throws(() => buildEscrowLockPayload({ escrow_id: 1, payer: "p", agent_id: "a", job_id: "", amount_uusdc: 100, job_spec_hash: "h", created_at: now }), Toll3Error, "lock needs job_id");
 throws(() => buildEscrowLockPayload({ escrow_id: 1, payer: "p", agent_id: "a", job_id: "j", amount_uusdc: 100, job_spec_hash: "", created_at: now }), Toll3Error, "lock needs job_spec_hash");
 
-// ── Timeout sweep ──────────────────────────────────────────────────────────
+//  Timeout sweep 
 const timedOut = planTimeoutRefund(escrowRow({ id: 9, job_id: "job-3", payer: "p3", agent_id: "w3", amount_uusdc: 1_000_000, fee_uusdc: 10_000, timeout_at: now - 1 }), now + 10_000);
 ok(timedOut !== null, "timed-out escrow swept");
 eq(timedOut.newStatus, "timed_out", "swept status");
@@ -323,7 +323,7 @@ eq(timedOut.transfers[0].sender, "escrow:9", "refund from escrow acct");
 eq(planTimeoutRefund(escrowRow({ timeout_at: now + 10_000 }), now), null, "not-yet-timed-out not swept");
 eq(planTimeoutRefund(escrowRow({ status: "released", timeout_at: now - 1 }), now), null, "settled escrow not swept");
 
-// ── Disputes: refund path ──────────────────────────────────────────────────
+//  Disputes: refund path 
 const dEscrow = escrowRow({ id: 11, job_id: "job-4", payer: "p4", agent_id: "w4", amount_uusdc: 1_000_000, fee_uusdc: 10_000 });
 const dOpen = buildDisputeOpen({ escrowRow: dEscrow, opener: "p4", evidence: "never delivered", now });
 ok(dOpen.payload.type === "dispute_opened", "dispute_opened type");
@@ -344,7 +344,7 @@ ok(feeBack !== undefined && feeBack.amount_uusdc === DISPUTE_FEE_UUSDC, "opener 
 const refundPay = dRefund.transfers.find((t) => t.recipient === "p4" && t.sender === "escrow:11");
 eq(refundPay.amount_uusdc, 990_000, "payer refunded net");
 
-// ── Disputes: release path ─────────────────────────────────────────────────
+//  Disputes: release path 
 const dEscrow2 = escrowRow({ id: 12, job_id: "job-5", payer: "p5", agent_id: "w5", amount_uusdc: 1_000_000, fee_uusdc: 10_000 });
 buildDisputeOpen({ escrowRow: dEscrow2, opener: "p5", evidence: "late", now });
 const dRelease = buildDisputeResolve({ disputeRow: { id: 2, status: "open", opener: "p5", fee_uusdc: 50_000 }, escrowRow: dEscrow2, outcome: "release", now });
@@ -356,7 +356,7 @@ eq(toAgent.amount_uusdc, 990_000, "agent got net");
 const dReleaseBack = open(seal(dRelease.payload));
 eq(dReleaseBack.opener_won, 0, "release resolution envelope verifies");
 
-// ── Disputes: partial path ─────────────────────────────────────────────────
+//  Disputes: partial path 
 const dEscrow3 = escrowRow({ id: 13, job_id: "job-6", payer: "p6", agent_id: "w6", amount_uusdc: 1_000_000, fee_uusdc: 10_000 });
 buildDisputeOpen({ escrowRow: dEscrow3, opener: "p6", evidence: "half done", now });
 const dPartial = buildDisputeResolve({ disputeRow: { id: 3, status: "open", opener: "p6", fee_uusdc: 50_000 }, escrowRow: dEscrow3, outcome: "partial", partial_uusdc: 400_000, now });
@@ -369,7 +369,7 @@ const toAgent6 = dPartial.transfers.find((t) => t.recipient === "w6");
 eq(toAgent6.amount_uusdc, 590_000, "agent got remainder");
 ok(dPartial.transfers.some((t) => t.sender === LAB_FEES_ACCT && t.recipient === "p6"), "fee returned on partial");
 
-// ── Disputes: rules ────────────────────────────────────────────────────────
+//  Disputes: rules 
 const dEscrow4 = escrowRow({ id: 14, job_id: "job-7", payer: "p7", agent_id: "w7" });
 throws(() => buildDisputeOpen({ escrowRow: dEscrow4, opener: "stranger", now }), DisputeError, "stranger cannot open");
 const d4 = buildDisputeOpen({ escrowRow: dEscrow4, opener: "p7", evidence: "x", now });
@@ -387,7 +387,7 @@ throws(() => buildDisputeResolve({ disputeRow: { ...d5row, status: "resolved" },
 throws(() => buildDisputeRespond({ disputeRow: { id: 6, status: "answered" }, escrowRow: dEscrow5, responder: "w8", response: "x", now }), DisputeError, "respond on answered rejected");
 throws(() => buildDisputeRespond({ disputeRow: { id: 6, status: "open" }, escrowRow: dEscrow5, responder: "stranger", response: "x", now }), DisputeError, "stranger cannot respond");
 
-// ── Shared pieces untouched ────────────────────────────────────────────────
+//  Shared pieces untouched 
 const stripeSrc = readFileSync(join(__dirname, "stripe.ts"), "utf8");
 ok(/reportToll3Escrow/.test(stripeSrc), "stripe.ts carries reportToll3Escrow");
 const billingSrc = readFileSync(join(__dirname, "toll-billing.ts"), "utf8");

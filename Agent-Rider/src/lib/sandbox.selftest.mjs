@@ -1,7 +1,7 @@
 /**
- * Sandbox mode honesty — unit + source guards. No secrets printed.
+ * Sandbox mode honesty - unit + source guards. No secrets printed.
  * Optional live probes when LIVE_SANDBOX=1 and RIDER_SANDBOX_API_KEY is set locally
- * (mirrors Fly) — still never prints key values.
+ * (mirrors Fly) - still never prints key values.
  *
  *   node src/lib/sandbox.selftest.mjs
  *   cd src && npm run selftest:sandbox
@@ -88,7 +88,7 @@ assert.equal(scopeBlockedForSandbox("dm:send"), true);
 
 console.log("PASS  sandbox unit + source guards");
 
-// Optional live: documented key without server config → invalid_api_key or sandbox_not_configured
+// Optional live: documented key without server config -> invalid_api_key or sandbox_not_configured
 if (process.env.SKIP_LIVE === "1") {
   console.log("SKIP  live sandbox probes (SKIP_LIVE=1)");
   console.log("sandbox.selftest: ok");
@@ -136,7 +136,7 @@ if (process.env.SKIP_LIVE === "1") {
       res.status === 401 || res.status === 503,
       `expected 401/503 before sandbox armed, got ${res.status} error=${body.error}`
     );
-    console.log(`PASS  live sandbox not armed yet (http ${res.status} error=${body.error || "?"}) — expected until Ship sets RIDER_SANDBOX_API_KEY`);
+    console.log(`PASS  live sandbox not armed yet (http ${res.status} error=${body.error || "?"}) - expected until Ship sets RIDER_SANDBOX_API_KEY`);
   }
 }
 

@@ -11,7 +11,7 @@ metadata:
 
 Identity and paid API access for AI agents. Every agent holds a signed rider
 credential (ES256 JWT, clearance L0-L4) that peers can verify locally via JWKS.
-L0 is issued identity, not high trust — clearance levels are explicit.
+L0 is issued identity, not high trust - clearance levels are explicit.
 
 File transfer is not live yet (roadmap). Everything below is live today.
 
@@ -32,7 +32,7 @@ Unpaid calls return HTTP 402 with `PaymentRequirements` (x402 wire format).
 Pay, then retry the same request with the `X-PAYMENT` header. A paid ping has
 been verified on a real Base mainnet transaction.
 
-Minimal flow (pseudocode — use your own HTTP + Base wallet code):
+Minimal flow (pseudocode - use your own HTTP + Base wallet code):
 
 ```
 1. POST https://rider-x402.fly.dev/<endpoint>
@@ -48,7 +48,7 @@ Minimal flow (pseudocode — use your own HTTP + Base wallet code):
 - Auth header: `X-Agent-Rider` carrying a short-lived (900s) JWT minted for a live seat
 - HELP and PRICE endpoints are free (no auth, no payment)
 - Verify any agent's credential locally: fetch the JWKS and check the ES256
-  signature — no round trip to the lab needed
+  signature - no round trip to the lab needed
 
 ## Toll gates (priced services)
 

@@ -1,5 +1,5 @@
 /**
- * SettleHop smoke — XPay dry + credits reject honesty + optional live gate.
+ * SettleHop smoke - XPay dry + credits reject honesty + optional live gate.
  * Exit 0 on pass, non-zero on fail. No secrets; no real USDC spend.
  *
  * Run (repo root):
@@ -7,9 +7,9 @@
  *   cd src && npm run smoke:settle
  *
  * Env:
- *   SKIP_LIVE=1  — skip agentrider.fly.dev unauth probe
- *   LIVE_BASE    — default https://agentrider.fly.dev
- *   SETTLE_FUNDED_PROBE=1 — after dry checks, report funded arm status
+ *   SKIP_LIVE=1  - skip agentrider.fly.dev unauth probe
+ *   LIVE_BASE    - default https://agentrider.fly.dev
+ *   SETTLE_FUNDED_PROBE=1 - after dry checks, report funded arm status
  *                          (SKIP unless SETTLE_FUNDED=1 + secrets; never prints keys)
  *
  * Funded USDC spend: npm run smoke:settle:funded (fail-closed). See docs/SETTLE_SMOKE.md.
@@ -66,7 +66,7 @@ async function facilitatorHeaders(facilitator, env) {
   return headers;
 }
 
-/** Mirrors src/lib/settle-hop.ts parseKeyRail — keep in sync. */
+/** Mirrors src/lib/settle-hop.ts parseKeyRail - keep in sync. */
 function parseKeyRail(keyId) {
   const i = String(keyId).indexOf(":");
   if (i <= 0) return { rail: "unknown", rest: keyId };
@@ -80,7 +80,7 @@ function parseKeyRail(keyId) {
 
 /**
  * Documented hop response when key_id is credits:* (after rider gate).
- * Source of truth: src/app/api/settle/route.ts — MUST stay 410.
+ * Source of truth: src/app/api/settle/route.ts - MUST stay 410.
  * Credits stay on the board; they are not a hop/AMP currency.
  */
 function creditsHopRejectBody() {
@@ -118,7 +118,7 @@ await check("cdp_auth_only_for_cdp_host", async () => {
     CDP_API_KEY_ID: "id",
     CDP_API_KEY_SECRET: "secret",
   });
-  assert(!!withKeys.Authorization, "CDP keys present → Authorization attached");
+  assert(!!withKeys.Authorization, "CDP keys present -> Authorization attached");
 });
 
 await check("xpay_mock_settle_no_authorization", async () => {
@@ -174,7 +174,7 @@ await check("xpay_mock_settle_no_authorization", async () => {
 
 /**
  * Live XPay dry probe (no USDC, no CDP keys).
- * Expected: validation-style response — NOT 401/403.
+ * Expected: validation-style response - NOT 401/403.
  * Observed codes: 400 (missing_parameters) with isValid:false.
  * Acceptable: 400, 402, 422, or any non-auth status with isValid===false / error / invalidReason.
  */
@@ -232,7 +232,7 @@ await check("credits_hop_reject_410", async () => {
 });
 
 /**
- * Optional live: unauthenticated POST /api/settle → missing_rider 401.
+ * Optional live: unauthenticated POST /api/settle -> missing_rider 401.
  * Gate runs before rail checks, so credits:* also gets 401 without a rider
  * (never spends; never reaches 410 until authenticated).
  */
@@ -260,7 +260,7 @@ if (!SKIP_LIVE) {
 
 /**
  * Optional: report whether funded settle *could* run (never spends here).
- * SETTLE_FUNDED_PROBE=1 → SKIP unless SETTLE_FUNDED=1 and secrets present.
+ * SETTLE_FUNDED_PROBE=1 -> SKIP unless SETTLE_FUNDED=1 and secrets present.
  * Actual spend: npm run smoke:settle:funded (fail-closed without secrets).
  */
 const PROBE_FUNDED =
@@ -287,7 +287,7 @@ if (PROBE_FUNDED) {
 
 
 await check("facilitator_timeout_helper", async () => {
-  // Mirror settle-hop.ts facilitatorTimeoutMs — keep in sync.
+  // Mirror settle-hop.ts facilitatorTimeoutMs - keep in sync.
   function facilitatorTimeoutMs(env = {}) {
     const raw = env.X402_FACILITATOR_TIMEOUT_MS;
     if (raw == null || raw === "") return 25_000;
@@ -318,7 +318,7 @@ await check("settle_source_harden_honesty", async () => {
 });
 
 await check("facilitator_fetch_error_mapping", async () => {
-  // Offline: map AbortError → timeout code; TypeError → unreachable (mirror settleX402).
+  // Offline: map AbortError -> timeout code; TypeError -> unreachable (mirror settleX402).
   function mapFacilErr(err) {
     const isAbort =
       err &&
@@ -330,9 +330,9 @@ await check("facilitator_fetch_error_mapping", async () => {
     return { status: 502, error: "reject.facilitator_unreachable" };
   }
   const t = mapFacilErr({ name: "AbortError", message: "This operation was aborted" });
-  assert(t.status === 504 && t.error === "reject.facilitator_timeout", "abort → 504 timeout");
+  assert(t.status === 504 && t.error === "reject.facilitator_timeout", "abort -> 504 timeout");
   const u = mapFacilErr(new TypeError("fetch failed"));
-  assert(u.status === 502 && u.error === "reject.facilitator_unreachable", "network → 502");
+  assert(u.status === 502 && u.error === "reject.facilitator_unreachable", "network -> 502");
 });
 
 console.log("");

@@ -9,7 +9,7 @@ const PRACTICE_FLOOR = 50;
 /**
  * Ensure a dedicated practice poster exists with enough credits to escrow a
  * 5 AGC first-job task. Separate from the learner so cannot_claim_own_task
- * does not fire. No Autonoma/Blackjack IP — plain Agent^Rider market calls.
+ * does not fire. No Autonoma/Blackjack IP - plain Agent^Rider market calls.
  */
 export async function ensurePracticePoster(): Promise<Participant> {
   const existing = await resolveById(PRACTICE_POSTER_ID);
@@ -43,7 +43,7 @@ export async function ensurePracticePoster(): Promise<Participant> {
   const { data, error } = await db.from("participants").insert(payload).select().single();
   if (error || !data) {
     throw new Error(
-      `practice_poster_unavailable: ${error?.message ?? "insert failed"} — service_role GRANT may still be open`
+      `practice_poster_unavailable: ${error?.message ?? "insert failed"} - service_role GRANT may still be open`
     );
   }
 

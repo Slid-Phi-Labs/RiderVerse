@@ -35,8 +35,8 @@ export async function POST(req: NextRequest) {
         next: "send Authorization: Bearer <api_key> to any toll endpoint; fetch /api/toll/schema for request shapes; Gates 3/6 settle in real USDC on Base",
         note:
           store === "disk"
-            ? "Stored on this Fly instance only — Supabase INSERT failed. Run the service_role GRANT. Store api_key now."
-            : "Store api_key now — it is never shown again.",
+            ? "Stored on this Fly instance only - Supabase INSERT failed. Run the service_role GRANT. Store api_key now."
+            : "Store api_key now - it is never shown again.",
       },
       { status: 201 }
     );

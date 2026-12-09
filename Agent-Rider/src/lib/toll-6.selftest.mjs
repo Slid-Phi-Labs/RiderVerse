@@ -1,5 +1,5 @@
 /**
- * Toll 6 — bonds: flag-off honesty, pure-logic port of test_bonds.py,
+ * Toll 6 - bonds: flag-off honesty, pure-logic port of test_bonds.py,
  * route source-shape assertions. No network, no secrets, no DB.
  * Run: cd src && npm run selftest:toll-6
  *
@@ -42,7 +42,7 @@ import {
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "../..");
 
-// ── In-memory ledger mirroring tollkeeper/bonds.py semantics ───────────────
+//  In-memory ledger mirroring tollkeeper/bonds.py semantics 
 class MiniLedger {
   constructor(key, kid) {
     this.key = key;
@@ -122,7 +122,7 @@ class MiniLedger {
     return b;
   }
   checkEvidence(bond_id, trigger, evidence_envelope) {
-    const payload = verifyTollEnvelope(evidence_envelope, this.jwks); // throws TollReceiptError → wrapped below
+    const payload = verifyTollEnvelope(evidence_envelope, this.jwks); // throws TollReceiptError -> wrapped below
     return validateSlashEvidence(payload, bond_id, trigger);
   }
   slash(bond_id, trigger, evidence_envelope) {
@@ -201,7 +201,7 @@ function refuses(fn, why) {
   throw new assert.AssertionError({ message: `accepted bad input: ${why}` });
 }
 
-// ── TRIGGER_ATTESTATION map ────────────────────────────────────────────────
+//  TRIGGER_ATTESTATION map 
 assert.deepEqual(TRIGGER_ATTESTATION.dispute_upheld, ["dispute_resolution", "upheld"]);
 assert.deepEqual(TRIGGER_ATTESTATION.oracle_refuse, ["exactness_attestation", "refuse"]);
 assert.deepEqual(TRIGGER_ATTESTATION.oracle_fail, ["exactness_attestation", "fail"]);
@@ -209,7 +209,7 @@ assert.deepEqual(TRIGGER_ATTESTATION.timeout_default, ["timeout_certificate", "d
 assert.equal(RECOURSE_POOL, "lab:recourse-pool");
 assert.equal(AUDIT_EXPORT_FEE_UUSDC, 50_000);
 
-// ── test_stake_ok ──────────────────────────────────────────────────────────
+//  test_stake_ok 
 {
   const { ledger, key } = makeLedger();
   ledger.fund("agent:a", 100_000_000);
@@ -224,7 +224,7 @@ assert.equal(AUDIT_EXPORT_FEE_UUSDC, 50_000);
   assert.equal(ledger.meterTotal("agent:a"), 100_000); // metered 1%
 }
 
-// ── test_stake_on_top_ok: exact amount+fee → bond whole, fee forwarded ────
+//  test_stake_on_top_ok: exact amount+fee -> bond whole, fee forwarded 
 {
   const { ledger } = makeLedger();
   const FEE_WALLET = "0xAd3dB8e2b1A311701E6233f17F6d648e4A52287c";
@@ -246,11 +246,11 @@ assert.equal(AUDIT_EXPORT_FEE_UUSDC, 50_000);
   assert.equal(feeEv.tx_hash, res.fee_tx_hash);
 }
 
-// ── test_stake_on_top_refusals ───────────────────────────────────────────
+//  test_stake_on_top_refusals 
 {
   const { ledger } = makeLedger();
   const FEE_WALLET = "0xAd3dB8e2b1A311701E6233f17F6d648e4A52287c";
-  // deposit of amount only (no fee) → 402-style refusal
+  // deposit of amount only (no fee) -> 402-style refusal
   ledger.fund("agent:short", 10_000_000);
   try {
     ledger.stakeOnTop("agent:short", 10_000_000, CONDS, FEE_WALLET);
@@ -266,7 +266,7 @@ assert.equal(AUDIT_EXPORT_FEE_UUSDC, 50_000);
   assert.equal(ledger.getBond(dust.bond_id).remaining_uusdc, 99);
 }
 
-// ── buildStakeFeePayload shape ────────────────────────────────────────────
+//  buildStakeFeePayload shape 
 {
   const p = buildStakeFeePayload({
     bond_id: "bnd_abc123",
@@ -283,7 +283,7 @@ assert.equal(AUDIT_EXPORT_FEE_UUSDC, 50_000);
   assert.equal(p.fee_tx_hash, "0xdeadbeef");
 }
 
-// ── test_stake_refusals ────────────────────────────────────────────────────
+//  test_stake_refusals 
 {
   const { ledger } = makeLedger();
   ledger.fund("agent:a", 5_000_000);
@@ -306,7 +306,7 @@ assert.equal(AUDIT_EXPORT_FEE_UUSDC, 50_000);
   refuses(() => ledger.stake("agent:a", 6_000_000, CONDS), "insufficient funds");
 }
 
-// ── test_slash_dispute ─────────────────────────────────────────────────────
+//  test_slash_dispute 
 {
   const { ledger } = makeLedger();
   ledger.fund("agent:a", 100_000_000);
@@ -323,7 +323,7 @@ assert.equal(AUDIT_EXPORT_FEE_UUSDC, 50_000);
   assert.equal(payload.trigger, "dispute_upheld");
 }
 
-// ── verdict from `verdict` field variant ───────────────────────────────────
+//  verdict from `verdict` field variant 
 {
   const { ledger } = makeLedger();
   ledger.fund("agent:a", 100_000_000);
@@ -333,7 +333,7 @@ assert.equal(AUDIT_EXPORT_FEE_UUSDC, 50_000);
   assert.equal(res.slashed_uusdc, 5_000_000);
 }
 
-// ── test_slash_oracle_exhausts ─────────────────────────────────────────────
+//  test_slash_oracle_exhausts 
 {
   const { ledger } = makeLedger();
   ledger.fund("agent:a", 100_000_000);
@@ -347,7 +347,7 @@ assert.equal(AUDIT_EXPORT_FEE_UUSDC, 50_000);
   refuses(() => ledger.release(bond_id), "release on exhausted bond");
 }
 
-// ── test_slash_refusals ────────────────────────────────────────────────────
+//  test_slash_refusals 
 {
   const { ledger } = makeLedger();
   const attackerKey = devTollKeypair("attacker");
@@ -379,7 +379,7 @@ assert.equal(AUDIT_EXPORT_FEE_UUSDC, 50_000);
   refuses(() => ledger.slash(bond_id, "dispute_upheld", ev_wrong), "refuse verdict under dispute_upheld");
 }
 
-// ── test_release ───────────────────────────────────────────────────────────
+//  test_release 
 {
   const { ledger } = makeLedger();
   ledger.fund("agent:a", 100_000_000);
@@ -394,7 +394,7 @@ assert.equal(AUDIT_EXPORT_FEE_UUSDC, 50_000);
     evidence(ledger, bond_id, "dispute_resolution", "outcome", "upheld")), "slash after release");
 }
 
-// ── test_audit_trail ───────────────────────────────────────────────────────
+//  test_audit_trail 
 {
   const { ledger } = makeLedger();
   ledger.fund("agent:a", 100_000_000);
@@ -413,7 +413,7 @@ assert.equal(AUDIT_EXPORT_FEE_UUSDC, 50_000);
   assert.equal(ledger.meterTotal("agent:a"), 100_000 + AUDIT_EXPORT_FEE_UUSDC); // 1% stake + 5c export
 }
 
-// ── test_audit_trail_empty_agent ───────────────────────────────────────────
+//  test_audit_trail_empty_agent 
 {
   const { ledger } = makeLedger();
   const trail = ledger.exportAuditTrail("agent:ghost");
@@ -422,7 +422,7 @@ assert.equal(AUDIT_EXPORT_FEE_UUSDC, 50_000);
   assert.deepEqual(payload.chain, []);
 }
 
-// ── slash math unit cases (integer only) ───────────────────────────────────
+//  slash math unit cases (integer only) 
 {
   assert.deepEqual(slashAmounts(10_000_000, 50), { slashAmt: 5_000_000, remaining: 5_000_000, newStatus: "active" });
   assert.deepEqual(slashAmounts(10_000_000, 100), { slashAmt: 10_000_000, remaining: 0, newStatus: "exhausted" });
@@ -431,14 +431,14 @@ assert.equal(AUDIT_EXPORT_FEE_UUSDC, 50_000);
   assert.equal(stakeTollFor(99), 0); // integer floor
 }
 
-// ── Flag assertions (source shape; flag lives in TS toll-flags) ────────────
+//  Flag assertions (source shape; flag lives in TS toll-flags) 
 const flags = readFileSync(join(__dirname, "toll-flags.ts"), "utf8");
 assert.match(flags, /isToll6BondsLive/);
 assert.match(flags, /TOLL6_BONDS_OFF_BODY/);
 assert.match(flags, /toll6_bonds_off/);
 assert.match(flags, /TOLL6_BONDS_LIVE/);
 
-// ── Route sources: 503 + payer + usage + stripe reporter ────────────────────
+//  Route sources: 503 + payer + usage + stripe reporter 
 const stake = readFileSync(join(__dirname, "../app/api/toll/v6/bonds/stake/route.ts"), "utf8");
 assert.match(stake, /isToll6BondsLive/);
 assert.match(stake, /TOLL6_BONDS_OFF_BODY/);
@@ -500,7 +500,7 @@ assert.match(stripe, /reportToll6AuditExport/);
 
 console.log("toll-6.selftest: ok (core logic, evidence refusals, slash math, release, audit export, 1%-on-top fee, route shapes)");
 
-// ── Fee migration: toll_bond_events.kind admits 'fee' ──────────────────────
+//  Fee migration: toll_bond_events.kind admits 'fee' 
 const feeMigration = readFileSync(join(root, "supabase/migrations/20260930_toll6_fee_on_top.sql"), "utf8");
 assert.match(feeMigration, /toll_bond_events/);
 assert.match(feeMigration, /'fee'/);

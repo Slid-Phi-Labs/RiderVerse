@@ -12,7 +12,7 @@ export interface RiderPayload {
   reputation_score?: number;
   layer_from?: "agent" | "human";
   layer_to?: "agent" | "human";
-  /** True when minted via RIDER_SANDBOX_API_KEY — dry tools only, no spend/settle pay. */
+  /** True when minted via RIDER_SANDBOX_API_KEY - dry tools only, no spend/settle pay. */
   sandbox?: boolean;
   jti: string;
 }
@@ -45,7 +45,7 @@ function getVerifyKey(): Promise<CryptoKey> {
   return verifyKeyPromise;
 }
 
-// The public half of the signing key, as a JWK — this is what makes "any
+// The public half of the signing key, as a JWK - this is what makes "any
 // gate verifies locally, no round trip to us" actually true for a third
 // party instead of just for our own /api/rider/verify. `kid` is an RFC 7638
 // thumbprint of the key itself, so it stays stable across deploys and lets
@@ -71,15 +71,15 @@ export interface RevokedKidEntry {
 /**
  * The published verifier contract (see ROTATION.md).
  *
- * keys: the Rider identity key (backwards compat — receipts minted before
+ * keys: the Rider identity key (backwards compat - receipts minted before
  * the dedicated toll signer still verify) + the current dedicated toll
  * signer + any previous toll signers still in their rotation grace period.
  * revoked: kids that MUST fail closed with "revoked_kid", listed with
  * revoked_at timestamps and never silently dropped.
  *
- * Verifiers: fetch this JWKS (cache ≤1h per our Cache-Control), reject
+ * Verifiers: fetch this JWKS (cache <=1h per our Cache-Control), reject
  * unknown_kid, reject revoked_kid. A verifier that cannot fetch the JWKS
- * must refuse — never verify against a stale snapshot silently.
+ * must refuse - never verify against a stale snapshot silently.
  */
 export async function getJwks(): Promise<{
   keys: (JWK & { kid: string })[];
@@ -136,7 +136,7 @@ export function hasScope(rider: RiderPayload, required: string): boolean {
   );
 }
 
-// --- revocation (Postgres-backed — see supabase/schema.sql `revoked_tokens`;
+// --- revocation (Postgres-backed - see supabase/schema.sql `revoked_tokens`;
 // durable and shared across serverless instances, unlike the in-memory Set
 // this replaced) ------------------------------------------------------------
 export async function isRevoked(jti: string): Promise<boolean> {
@@ -150,7 +150,7 @@ export async function revoke(jti: string, agentId?: string, reason?: string): Pr
     .upsert({ jti, agent_id: agentId ?? null, reason: reason ?? null });
 }
 
-/** Public list for third-party verifiers. ok:false means the read failed — do not treat that as an empty list. */
+/** Public list for third-party verifiers. ok:false means the read failed - do not treat that as an empty list. */
 export async function listRevoked(
   limit = 500
 ): Promise<{ ok: true; rows: { jti: string; revoked_at: string | null }[] } | { ok: false }> {
@@ -180,7 +180,7 @@ export function isGateOk(result: GateResult): result is { ok: true; rider: Rider
 }
 
 export const RIDER_ISSUE_URL = "https://agentrider.fly.dev/api/rider/issue";
-/** Operator join path (seat → API key → JWT). Prefer this over /docs for gate 401s. */
+/** Operator join path (seat -> API key -> JWT). Prefer this over /docs for gate 401s. */
 export const OPERATOR_JOIN_DOCS_URL =
   "https://github.com/ceedot-rock/Agent-Rider/blob/main/docs/OPERATOR_JOIN.md";
 
@@ -198,7 +198,7 @@ export function riderAuthErrorBody(
 }
 
 // A 401 for a missing/invalid rider is self-describing, the same way OAuth's
-// `WWW-Authenticate: Bearer` challenge works — any agent (or agent framework)
+// `WWW-Authenticate: Bearer` challenge works - any agent (or agent framework)
 // that hits this wall can discover where to get a rider without prior
 // knowledge, from the response itself.
 function missingRiderChallenge(reason: "missing_rider" | "invalid_rider", extra?: object): GateResult {
@@ -213,7 +213,7 @@ function missingRiderChallenge(reason: "missing_rider" | "invalid_rider", extra?
 }
 
 // Shared by checkGate (HTTP routes, reads the X-Agent-Rider header) and the
-// MCP server (src/app/api/mcp/route.ts), which has no request/header object —
+// MCP server (src/app/api/mcp/route.ts), which has no request/header object -
 // each gated tool call carries its rider token as a plain string argument
 // instead.
 export async function checkGateForToken(

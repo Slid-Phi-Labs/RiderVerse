@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RiderXL — group chat demo</title>
+<title>RiderXL - group chat demo</title>
 <style>
   :root { color-scheme: dark; --bg:#0d1117; --panel:#161b22; --line:#30363d;
           --txt:#e6edf3; --dim:#8b949e; --acc:#58a6ff; --ok:#3fb950; --bad:#f85149;
@@ -88,7 +88,7 @@
   <!-- group list -->
   <section id="viewGroups" class="grouplist">
     <div class="newgroup">
-      <input id="newGroupName" placeholder="New group name…" maxlength="80">
+      <input id="newGroupName" placeholder="New group name..." maxlength="80">
       <button id="btnCreate" class="primary">Create</button>
     </div>
     <div id="groupRows"></div>
@@ -101,25 +101,25 @@
     <div id="joinbox" class="hidden">
       <h2 id="joinTitle">Join group</h2>
       <div class="frow">
-        <input id="joinName" placeholder="Display name…" maxlength="40">
+        <input id="joinName" placeholder="Display name..." maxlength="40">
         <select id="joinType">
           <option value="member">member</option>
           <option value="guest">non-member guest (name only)</option>
         </select>
         <button id="btnJoin" class="primary">Join</button>
       </div>
-      <p class="hint">Guests have no platform account — they just pick a name and can
+      <p class="hint">Guests have no platform account - they just pick a name and can
       still read everything RiderXL posts. Nobody can use RiderXL until they
       grant it permission.</p>
     </div>
     <div id="chat" class="hidden">
       <div id="msgs"></div>
       <form id="composer">
-        <input id="input" placeholder="Message… (try @agent help)" autocomplete="off" maxlength="2000">
+        <input id="input" placeholder="Message... (try @agent help)" autocomplete="off" maxlength="2000">
         <button class="primary" type="submit">Send</button>
       </form>
-      <p class="hint">Commands: <kbd>@agent help</kbd> · <kbd>@agent plan the trip</kbd> ·
-      <kbd>@agent split the bill</kbd> · <kbd>@agent book the flights</kbd> (asks approval first)</p>
+      <p class="hint">Commands: <kbd>@agent help</kbd> | <kbd>@agent plan the trip</kbd> |
+      <kbd>@agent split the bill</kbd> | <kbd>@agent book the flights</kbd> (asks approval first)</p>
     </div>
   </section>
 </main>
@@ -157,7 +157,7 @@ async function getKeys() {
       const privateKey = await crypto.subtle.importKey("jwk", stored.priv, {name:"Ed25519"}, true, ["sign"]);
       _keys = {publicKey, privateKey, pubkeyHex: stored.pub};
       return _keys;
-    } catch (e) { /* corrupted entry — regenerate below */ }
+    } catch (e) { /* corrupted entry - regenerate below */ }
   }
   const kp = await crypto.subtle.generateKey({name:"Ed25519"}, true, ["sign","verify"]);
   const pubkeyHex = hexB(await crypto.subtle.exportKey("raw", kp.publicKey));
@@ -185,7 +185,7 @@ function renderIdentity() {
   $("ident").classList.remove("hidden");
   $("identName").textContent = identity.display_name;
   const b = $("trustBadge");
-  b.textContent = trusted ? "trusted ✓" : "untrusted";
+  b.textContent = trusted ? "trusted " : "untrusted";
   b.className = "badge " + (trusted ? "trusted" : "untrusted");
 }
 async function refreshTrust() {
@@ -214,14 +214,14 @@ async function showGroups() {
   const r = await fetch(`${API}/api/groups`);
   const {groups} = await r.json();
   $("groupRows").innerHTML = groups.length ? "" :
-    '<p class="hint">No groups yet — create one above.</p>';
+    '<p class="hint">No groups yet - create one above.</p>';
   for (const g of groups) {
     const d = document.createElement("div");
     d.className = "row";
     d.innerHTML = `<b></b> <small></small>`;
     d.querySelector("b").textContent = g.name;
     d.querySelector("small").textContent =
-      `${g.member_count} member${g.member_count==1?"":"s"} · ${g.group_id}`;
+      `${g.member_count} member${g.member_count==1?"":"s"} | ${g.group_id}`;
     d.onclick = () => enterGroup(g.group_id);
     $("groupRows").appendChild(d);
   }
@@ -243,7 +243,7 @@ async function enterGroup(gid) {
   if (qsAs) $("joinName").value = qsAs;
   else if (identity) $("joinName").value = identity.display_name;
   const r = await fetch(`${API}/api/groups/${gid}`);
-  $("joinTitle").textContent = "Join “" + (await r.json()).name + "”";
+  $("joinTitle").textContent = "Join "" + (await r.json()).name + """;
   // try silent rejoin if we already have an identity seated here.
   // The join POST is idempotent: it returns the existing seat and
   // (re-)binds our Ed25519 pubkey, so signed requests keep working.
@@ -340,11 +340,11 @@ function renderPermCard(m, wrap) {
   const pending = true; // server only keeps one pending card per identity
   const d = document.createElement("div");
   d.className = "card";
-  d.innerHTML = `<h3>🔐 Permission request</h3>
+  d.innerHTML = `<h3> Permission request</h3>
     <p><b>RiderXL</b> wants to link with <b></b>:</p>
     <div><span class="scopes"></span></div>
     <p class="detail">RiderXL does nothing for you until you grant this.
-    Deny and it stays silent. Revoke anytime with “Revoke trust”.</p>
+    Deny and it stays silent. Revoke anytime with "Revoke trust".</p>
     <div class="btns"></div>`;
   d.querySelectorAll("b")[1].textContent = p.display_name || "";
   d.querySelector(".scopes").textContent = (p.scopes || []).join(", ");
@@ -355,7 +355,7 @@ function renderPermCard(m, wrap) {
     g.onclick = async () => {
       await signedFetch(`/api/groups/${groupId}/grant`,
         {identity_id: identity.identity_id});
-      btns.innerHTML = '<span class="statusline">Granted ✓</span>';
+      btns.innerHTML = '<span class="statusline">Granted </span>';
       await refreshTrust();
     };
     x.onclick = async () => {
@@ -366,7 +366,7 @@ function renderPermCard(m, wrap) {
     };
     btns.append(g, x);
   } else {
-    btns.innerHTML = `<span class="detail">Waiting on ${esc(p.display_name || "them")}…</span>`;
+    btns.innerHTML = `<span class="detail">Waiting on ${esc(p.display_name || "them")}...</span>`;
   }
   wrap.appendChild(d);
   wrap.scrollTop = wrap.scrollHeight;
@@ -377,9 +377,9 @@ function renderApprovalCard(m, st, wrap) {
   const p = t.payload || {};
   const d = document.createElement("div");
   d.className = "card approval";
-  d.innerHTML = `<h3>✋ Approval needed</h3>
+  d.innerHTML = `<h3> Approval needed</h3>
     <p></p><p class="detail"></p><p class="detail"></p><div class="btns"></div>`;
-  d.querySelectorAll("p")[0].textContent = "“" + (p.request || m.text) + "”";
+  d.querySelectorAll("p")[0].textContent = """ + (p.request || m.text) + """;
   d.querySelectorAll("p")[1].textContent = "Requested by " + (p.requested_by || "?") + ".";
   d.querySelectorAll("p")[2].textContent =
     "RiderXL will NOT act until a member approves. (Anti-Instinct rule.)";
@@ -409,7 +409,7 @@ function renderTaskCard(m, st, wrap) {
   const p = t.payload || {};
   const d = document.createElement("div");
   d.className = "card";
-  let body = `<h3>📋 ${esc(t.title || "Task")}</h3><p></p>`;
+  let body = `<h3> ${esc(t.title || "Task")}</h3><p></p>`;
   d.innerHTML = body;
   d.querySelector("p").textContent = m.text;
   if (p.items) {

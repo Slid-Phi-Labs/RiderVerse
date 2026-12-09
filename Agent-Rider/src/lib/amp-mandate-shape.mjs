@@ -8,7 +8,7 @@
  *
  * This module documents Host-side shape checks only. It does NOT implement
  * live AMP settle, does NOT call Alipay+, and does NOT claim certification.
- * Live hop debit remains XPay — see docs/AMP_MILESTONE.md.
+ * Live hop debit remains XPay - see docs/AMP_MILESTONE.md.
  */
 
 import { createHash } from "node:crypto";
@@ -20,7 +20,7 @@ export const AMP_SD_JWT_TYP = "sd+jwt";
 export const AMP_ALG = "ES256";
 
 /**
- * Layer roles (assurance L1–L3). Do NOT equate with Rider clearance L0–L4.
+ * Layer roles (assurance L1-L3). Do NOT equate with Rider clearance L0-L4.
  */
 export const LAYER_ROLES = Object.freeze({
   L1: "Issued by A+ (Alipay+); binds ISP public key via cnf.jwk; no _sd",
@@ -60,7 +60,7 @@ export const MODES = Object.freeze({
 });
 
 /**
- * B64URL(SHA-256(utf8(prevSerialized))) — mirrors AMP compute_sd_hash.
+ * B64URL(SHA-256(utf8(prevSerialized))) - mirrors AMP compute_sd_hash.
  * Used only for offline fixture binding checks.
  */
 export function computeSdHash(prevSerialized) {
@@ -86,7 +86,7 @@ function requireKeys(obj, keys, label) {
 
 /**
  * Validate an offline fixture object describing one layer's *decoded* shape.
- * Does not verify cryptographic signatures (no jwcrypto) — shape only.
+ * Does not verify cryptographic signatures (no jwcrypto) - shape only.
  */
 export function assertL1Shape(payload) {
   requireKeys(payload, LAYER_VISIBLE.L1, "L1");
@@ -132,7 +132,7 @@ export function assertL3Shape(payload) {
 }
 
 /**
- * Minimal offline fixtures — synthetic payloads, not real AMP credentials.
+ * Minimal offline fixtures - synthetic payloads, not real AMP credentials.
  * Used by CI selftest only.
  */
 export function buildOfflineFixtures() {
@@ -182,11 +182,11 @@ export function buildOfflineFixtures() {
   return { l1Serialized, l1, l2Immediate, l2Serialized, l2Autonomous, l3 };
 }
 
-/** Host honesty flags — AMP settle is not live. */
+/** Host honesty flags - AMP settle is not live. */
 export const HOST_HONESTY = Object.freeze({
   amp_settle_live: false,
   hop_default: "XPay",
-  rider_clearance_vs_amp_assurance: "Rider L0–L4 ≠ AMP assurance L1–L3",
+  rider_clearance_vs_amp_assurance: "Rider L0-L4 != AMP assurance L1-L3",
   signed_neq_kyc: true,
   milestone_doc: "docs/AMP_MILESTONE.md",
   upstream: "https://github.com/ant-intl/AMP/tree/main/src/python/mandate_chain",

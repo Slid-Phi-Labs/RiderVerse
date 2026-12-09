@@ -1,8 +1,8 @@
 /**
- * CDDG Residual Fabric — public MCP surface for Agent-Rider
- * Smart Frame Certified · SFv1 · Level SF-1 · L/C/D
- * Core Compute Doctrine: start at 3 · stay small · stay simple · near-100% efficiency
- * Identity: Slid Phi Labs · Core · Cr3aToR
+ * CDDG Residual Fabric - public MCP surface for Agent-Rider
+ * Smart Frame Certified | SFv1 | Level SF-1 | L/C/D
+ * Core Compute Doctrine: start at 3 | stay small | stay simple | near-100% efficiency
+ * Identity: Slid Phi Labs | Core | Cr3aToR
  *
  * Public surface only: residual energy, dual exactness (ΔE+ΔC=0),
  * Doctrine-of-3 Smart Swarms, hierarchical frames, contract binding,
@@ -15,8 +15,8 @@ export const DOCTRINE_AGENTS = ["Observer", "Builder", "Reflector"] as const;
 export const MU = 0.45;
 export const ALPHA = 0.15;
 
-/** Golden ratio — public Cont-1088 / quasi-crystal constant */
-export const PHI = (1 + Math.sqrt(5)) / 2; // ≈ 1.618033988749895
+/** Golden ratio - public Cont-1088 / quasi-crystal constant */
+export const PHI = (1 + Math.sqrt(5)) / 2; // ~= 1.618033988749895
 
 /** Public phason proxy (Cont-1088 plane flip measure) */
 export function phason(theta: number): number {
@@ -236,7 +236,7 @@ class CDDGSystem {
       swarms: this.swarms.length,
       bindings: this.bindings.length,
       gap: round6(gapProxy(4)),
-      stamp: "Smart Frame Certified · SFv1 · Level SF-1 · L/C/D · Cont-1088 public",
+      stamp: "Smart Frame Certified | SFv1 | Level SF-1 | L/C/D | Cont-1088 public",
     };
   }
 

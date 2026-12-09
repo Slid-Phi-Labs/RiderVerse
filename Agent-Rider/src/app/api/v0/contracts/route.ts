@@ -29,7 +29,7 @@ export async function OPTIONS() {
  * Idempotent on sourceHash.
  * Citizen receipt gate: validate-when-present; strict via CUNI_CITIZEN_RECEIPT_REQUIRED.
  * When citizen_receipt (or publish-meta PASS) is present, also binds it for Execute lookup
- * (compat with Studio publish push — preferred dedicated path is POST /api/v0/citizen-receipts).
+ * (compat with Studio publish push - preferred dedicated path is POST /api/v0/citizen-receipts).
  */
 export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => null);
@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
     });
   }
 
-  // Sealed ride execute gate — off-by-default; refuse unbound/invalid when required.
+  // Sealed ride execute gate - off-by-default; refuse unbound/invalid when required.
   {
     const sealed = verifySealedRideForExecute(
       body && typeof body === "object"
@@ -115,7 +115,7 @@ export async function POST(req: NextRequest) {
           : `${base}/api/v0/citizen-receipts`,
       },
       registeredAt: c.created_at ?? c.published_at,
-      // ACK Studio push (CuNi publish → contracts) when receipt PASS was accepted.
+      // ACK Studio push (CuNi publish -> contracts) when receipt PASS was accepted.
       ...(citizenGate.receipt
         ? {
             citizen_receipt: {
@@ -132,7 +132,7 @@ export async function POST(req: NextRequest) {
           }
         : { citizen_receipt_bound: false }),
       ...(studioMarker ? { studio: studioMarker } : {}),
-      // Local receive only — this route does not HTTP-call Studio.
+      // Local receive only - this route does not HTTP-call Studio.
       studio_roundtrip: "not_applicable",
     },
     { status: result.idempotent ? 200 : 201, headers: CORS }

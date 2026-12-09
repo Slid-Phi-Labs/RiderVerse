@@ -1,5 +1,5 @@
 /**
- * Rider renewal tokens — automatic, secure renewal for the fixed 15m rider.
+ * Rider renewal tokens - automatic, secure renewal for the fixed 15m rider.
  *
  * Disk-only (no SUPABASE_* env): exercises the disk store backend.
  * Run: cd src && npm run selftest:rider-renewal

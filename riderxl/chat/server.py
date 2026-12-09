@@ -52,7 +52,7 @@ GROUPS_DIR = os.path.join(DATA_DIR, "groups")
 agent = RiderXL()
 groups: dict[str, dict] = {}
 
-# Review fix 2026-10-07: one RLock around the shared groups dict —
+# Review fix 2026-10-07: one RLock around the shared groups dict -
 # ThreadingHTTPServer serves concurrent requests, and seq/member/task
 # mutations must not interleave.
 import threading as _threading
@@ -253,7 +253,7 @@ class Handler(BaseHTTPRequestHandler):
                                "trusted": perms.is_trusted(iid, gid)})
 
         # DEBUG endpoints: gated behind RIDERXL_DEBUG=1 (default off).
-        # They leak grant/permission internals — never enable publicly.
+        # They leak grant/permission internals - never enable publicly.
         if path.startswith("/api/debug/"):
             if not _DEBUG_ENABLED:
                 return self._json({"error": "not found"}, 404)
@@ -482,7 +482,7 @@ class Handler(BaseHTTPRequestHandler):
         if task["status"] != "pending_approval":
             return self._json({"error": f"task is {task['status']}"}, 409)
         # proof of ownership: the approver/denier must sign as the member's
-        # own identity — no approving as someone else
+        # own identity - no approving as someone else
         iid = self._require_sig(path, raw)
         if iid is None:
             return None
@@ -490,7 +490,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({"error": "cannot resolve as another member"},
                               403)
         # Review fix 2026-10-07: approvals ride on a DEDICATED spend:approve
-        # scope — not chat:write (privilege conflation). And the requester
+        # scope - not chat:write (privilege conflation). And the requester
         # can never self-approve their own spend-like request.
         if (task.get("kind") == "approval"
                 and task.get("payload", {}).get("requested_by_identity")

@@ -1,9 +1,9 @@
 /**
- * Toll 6 — bonds: stake/slash/release + audit export (pure logic, dark).
+ * Toll 6 - bonds: stake/slash/release + audit export (pure logic, dark).
  * Port of ~/workspace/rider-toll/tollkeeper/bonds.py (BondLedger logic minus
  * the SQLite store; state writes happen in the route via Supabase).
  *
- * Money: integer micro-USDC ("uusdc"). NEVER floats — canonicalJson refuses
+ * Money: integer micro-USDC ("uusdc"). NEVER floats - canonicalJson refuses
  * non-integer numbers, so a float anywhere in a payload fails signing.
  *
  * Deviations from the Python spec (documented):
@@ -110,7 +110,7 @@ export function buildStakePayload({ bond_id, agent_id, amount_uusdc, conditions,
 }
 
 /**
- * buildStakeFeePayload — the signed record of the 1% platform fee collected
+ * buildStakeFeePayload - the signed record of the 1% platform fee collected
  * ON TOP of the bond at stake time (Corey's 2026-09-30 call: the bond stays
  * whole, the fee goes to TOLL_FEE_WALLET immediately). Stored as a
  * toll_bond_events row with kind 'fee'.

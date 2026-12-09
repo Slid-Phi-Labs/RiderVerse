@@ -14,7 +14,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
       usage: {
         header: "X-Agent-Trust-Badge: <base64-encoded badge JSON>",
         verify_endpoint: "/api/registry/verify-badge",
-        note: "Attach this badge to outbound requests. Expires in 24h — re-fetch to refresh.",
+        note: "Attach this badge to outbound requests. Expires in 24h - re-fetch to refresh.",
         example_header: `X-Agent-Trust-Badge: ${Buffer.from(JSON.stringify(badge)).toString("base64")}`,
       },
     },

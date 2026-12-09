@@ -25,17 +25,17 @@ import {
 /**
  * POST /api/toll/tools/pcc-compress { data_base64 }
  * Metered PCC lossless compression. Full `savant_codec2 encode_whole`
- * bake-off on the input (cap 4MB decoded, 90s hard timeout — measured
+ * bake-off on the input (cap 4MB decoded, 90s hard timeout - measured
  * 2026-10-08: ~3s for 100KB, ~48s median for 1MB adversarial random input
  * on the bundled binary; 4MB adversarial measured ~364s and would exceed
- * the kill — it fails closed 500 instead of hanging. Decode is cheap,
+ * the kill - it fails closed 500 instead of hanging. Decode is cheap,
  * ~13ms for 46KB. The codec declines incompressible input by producing
- * no output file, which returns result "refuse" with a SIGNED receipt —
+ * no output file, which returns result "refuse" with a SIGNED receipt -
  * receipts cover refuse too, mirroring the v5 gate's negative-outcome
  * contract).
  *
- * Price: perMbUusdc(bytes_in) — $0.01/MB, minimum $0.001.
- * Flag TOLL_TOOLS_LIVE default OFF → 503.
+ * Price: perMbUusdc(bytes_in) - $0.01/MB, minimum $0.001.
+ * Flag TOLL_TOOLS_LIVE default OFF -> 503.
  */
 
 export async function OPTIONS() {
@@ -78,7 +78,7 @@ export async function POST(req: NextRequest) {
     if (err instanceof ToolInputError || (err as { name?: string }).name === "ToolInputError") {
       return bad(400, (err as { code: string }).code);
     }
-    throw err; // unexpected → fail closed
+    throw err; // unexpected -> fail closed
   }
 
   const price_uusdc = perMbUusdc(input.decoded.length);
@@ -121,7 +121,7 @@ export async function POST(req: NextRequest) {
       },
       payer: { kind: payer.kind, payer_id: payer.payer_id },
       ...outcome.detail,
-      // The compressed bytes themselves (response body only — the signed
+      // The compressed bytes themselves (response body only - the signed
       // receipt carries hashes, not the blob).
       ...(outcome.blob_base64 ? { blob_base64: outcome.blob_base64 } : {}),
     },

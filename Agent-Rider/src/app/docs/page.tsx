@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { RiderMark } from "@/components/RiderMark";
 
 export const metadata = {
-  title: "Integration Docs — Agent^Rider",
+  title: "Integration Docs - Agent^Rider",
   description:
     "How to issue and verify Agent^Rider riders: self-service and merchant-gated issuance, local JWKS verification, scopes, clearance levels, and the full REST + MCP API reference.",
 };
@@ -109,7 +109,7 @@ export default function DocsPage() {
           There are two credentials in play: your <strong>merchant key</strong>{" "}
           (proves your subscription is active, used to mint riders) and a{" "}
           <strong>rider</strong> (a signed JWT you hand to an agent, and that
-          any gate can verify locally — no call back to us required).
+          any gate can verify locally - no call back to us required).
         </p>
       </div>
 
@@ -122,14 +122,14 @@ export default function DocsPage() {
           . After checkout, the success page calls{" "}
           <InlineCode>GET /api/provision?session_id=...</InlineCode> and shows
           your merchant key once (format: <InlineCode>merchant_live_...</InlineCode>). Store
-          it somewhere safe — it isn't shown again, and it's what authorizes
+          it somewhere safe - it isn't shown again, and it's what authorizes
           rider issuance below.
         </p>
       </Section>
 
       <Section title="2. Issue a rider for an agent">
         <p style={{ color: "var(--muted)", lineHeight: 1.7 }}>
-          Mint a signed rider for an agent you've cleared — issuance itself
+          Mint a signed rider for an agent you've cleared - issuance itself
           is free. Requires your merchant key in the{" "}
           <InlineCode>X-Merchant-Key</InlineCode> header, gated on your
           subscription being active; local rider verification (next section)
@@ -162,10 +162,10 @@ Content-Type: application/json
       <Section title="3. Verify a rider at your gate">
         <p style={{ color: "var(--muted)", lineHeight: 1.7 }}>
           Two ways to do this. Only the first one is actually free of a round
-          trip to us — use it if you're gating real traffic.
+          trip to us - use it if you're gating real traffic.
         </p>
         <p style={{ color: "var(--muted)", lineHeight: 1.7, fontWeight: 600 }}>
-          Option A — local verification (recommended)
+          Option A - local verification (recommended)
         </p>
         <p style={{ color: "var(--muted)", lineHeight: 1.7 }}>
           Fetch our public key once from a standard JWKS endpoint, cache it,
@@ -183,15 +183,15 @@ const { payload: rider } = await jwtVerify(riderToken, JWKS, {
 // rider.agent_id, rider.operator_id, rider.level, rider.scopes, rider.jti`}</CodeBlock>
         <p style={{ color: "var(--muted)", lineHeight: 1.7 }}>
           <InlineCode>jwtVerify</InlineCode> throws on an expired, tampered,
-          or malformed token — <InlineCode>createRemoteJWKSet</InlineCode>{" "}
+          or malformed token - <InlineCode>createRemoteJWKSet</InlineCode>{" "}
           handles fetching and caching the key set for you, in any JWT
           library that supports JWKS, not just <InlineCode>jose</InlineCode>.
         </p>
         <p style={{ color: "var(--muted)", lineHeight: 1.7, fontWeight: 600 }}>
-          Option B — our verify endpoint
+          Option B - our verify endpoint
         </p>
         <p style={{ color: "var(--muted)", lineHeight: 1.7 }}>
-          Same signature check, run on our server instead of yours — simpler
+          Same signature check, run on our server instead of yours - simpler
           to call, but it's one HTTP request to us per check, not local:
         </p>
         <CodeBlock>{`POST /api/rider/verify
@@ -221,15 +221,15 @@ Content-Type: application/json
 
       <Section title="Clearance levels">
         <p style={{ color: "var(--muted)", lineHeight: 1.7 }}>
-          Riders carry a level, <InlineCode>L0</InlineCode>–<InlineCode>L4</InlineCode>,
+          Riders carry a level, <InlineCode>L0</InlineCode>-<InlineCode>L4</InlineCode>,
           low to high stakes. Check it against the minimum your endpoint
           requires:
         </p>
         <ul style={{ color: "var(--muted)", lineHeight: 1.9, paddingLeft: 20, margin: "0 0 16px" }}>
-          <li><InlineCode>L0</InlineCode> — issued identity, not trust. A stranger starts here.</li>
-          <li><InlineCode>L1</InlineCode> — self-service ceiling. Catalog and ordinary writes.</li>
-          <li><InlineCode>L2</InlineCode> — checkout / purchases. Not self-assigned.</li>
-          <li><InlineCode>L3</InlineCode>–<InlineCode>L4</InlineCode> — account actions. Not self-assigned.</li>
+          <li><InlineCode>L0</InlineCode> - issued identity, not trust. A stranger starts here.</li>
+          <li><InlineCode>L1</InlineCode> - self-service ceiling. Catalog and ordinary writes.</li>
+          <li><InlineCode>L2</InlineCode> - checkout / purchases. Not self-assigned.</li>
+          <li><InlineCode>L3</InlineCode>-<InlineCode>L4</InlineCode> - account actions. Not self-assigned.</li>
         </ul>
         <p style={{ color: "var(--muted)", lineHeight: 1.7, marginBottom: 0 }}>
           Every level is checked against the public revocation list at{" "}
@@ -247,7 +247,7 @@ Content-Type: application/json
       <Section title="Letting agents discover a rider is required">
         <p style={{ color: "var(--muted)", lineHeight: 1.7 }}>
           An agent shouldn't need out-of-band knowledge to know it needs a
-          rider — the 401 it gets back should tell it. When our own gated
+          rider - the 401 it gets back should tell it. When our own gated
           demo routes (<InlineCode>/api/demo/*</InlineCode>) reject a request
           for a missing or invalid rider, the response is self-describing,
           the same way OAuth's <InlineCode>WWW-Authenticate: Bearer</InlineCode>{" "}
@@ -269,7 +269,7 @@ Content-Type: application/json
           body (for anything that just reads JSON) carry the same
           information. If you're building your own gate on top of{" "}
           <InlineCode>checkGate</InlineCode>-equivalent logic, return the same
-          shape — it's what turns "access denied" into "here's how to fix
+          shape - it's what turns "access denied" into "here's how to fix
           that," without the agent's operator needing to have read these docs
           in advance.
         </p>
@@ -277,10 +277,10 @@ Content-Type: application/json
 
       <Section title="Check your merchant key's status">
         <p style={{ color: "var(--muted)", lineHeight: 1.7 }}>
-          Separate from rider verification — this checks whether a merchant
+          Separate from rider verification - this checks whether a merchant
           key itself is currently backed by an active subscription (useful
           for your own dashboard, not for gating agent requests). Rider
-          issuance is free; this is what's metered — the first{" "}
+          issuance is free; this is what's metered - the first{" "}
           <InlineCode>VERIFY_FREE_CALLS_PER_MONTH</InlineCode> (69 by
           default) calls each calendar month are included in Merchant Gate,
           calls above that keep succeeding but report as billable overage:
@@ -304,7 +304,7 @@ Content-Type: application/json
           </li>
           <li>
             <InlineCode>/api/rider/verify</InlineCode> never calls out to
-            Stripe or anything else — it's a pure signature check, so it's
+            Stripe or anything else - it's a pure signature check, so it's
             safe to call on every single gated request without worrying about
             rate limits or latency.
           </li>
@@ -316,7 +316,7 @@ Content-Type: application/json
             treating a fresh key as invalid.
           </li>
           <li>
-            Both endpoints are CORS-enabled — safe to call from a browser or
+            Both endpoints are CORS-enabled - safe to call from a browser or
             server-side.
           </li>
         </ul>

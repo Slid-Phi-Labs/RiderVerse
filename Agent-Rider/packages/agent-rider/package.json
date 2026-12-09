@@ -2,7 +2,7 @@
   "name": "@slidphi/agent-rider",
   "version": "0.1.0",
   "type": "module",
-  "description": "Thin Agent-Rider client helpers — live Fly base, MCP URL, register/issue wrappers.",
+  "description": "Thin Agent-Rider client helpers - live Fly base, MCP URL, register/issue wrappers.",
   "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://agentrider.fly.dev",
   "repository": {

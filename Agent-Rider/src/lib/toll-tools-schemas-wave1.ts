@@ -5,7 +5,7 @@
 import type { TollEndpointSchema } from "./toll-schemas";
 
 const TOLL_AUTH =
-  "Authorization: Bearer ar_… (toll API key from POST /api/agents) or X-Merchant-Key (caller pays)";
+  "Authorization: Bearer ar_... (toll API key from POST /api/agents) or X-Merchant-Key (caller pays)";
 
 export const TOOL_SCHEMAS_WAVE1: TollEndpointSchema[] = [
   {
@@ -13,7 +13,7 @@ export const TOOL_SCHEMAS_WAVE1: TollEndpointSchema[] = [
     method: "POST",
     auth: TOLL_AUTH,
     price: "$0.01 per MB of input (10,000 µUSDC/MB, minimum 1,000 µUSDC)",
-    gate: "Tool — PCC compression",
+    gate: "Tool - PCC compression",
     body_schema: {
       type: "object",
       required: ["data_base64"],
@@ -31,7 +31,7 @@ export const TOOL_SCHEMAS_WAVE1: TollEndpointSchema[] = [
     method: "POST",
     auth: TOLL_AUTH,
     price: "$0.02 per verification (20,000 µUSDC)",
-    gate: "Tool — PCC round-trip verification",
+    gate: "Tool - PCC round-trip verification",
     body_schema: {
       type: "object",
       required: ["blob_base64", "orig_size", "expected_sha256"],
@@ -42,9 +42,9 @@ export const TOOL_SCHEMAS_WAVE1: TollEndpointSchema[] = [
       },
     },
     example: {
-      blob_base64: "…",
+      blob_base64: "...",
       orig_size: 47,
-      expected_sha256: "e4d…",
+      expected_sha256: "e4d...",
     },
   },
   {
@@ -52,7 +52,7 @@ export const TOOL_SCHEMAS_WAVE1: TollEndpointSchema[] = [
     method: "POST",
     auth: TOLL_AUTH,
     price: "$0.01 per notarization (10,000 µUSDC)",
-    gate: "Tool — metered notarization",
+    gate: "Tool - metered notarization",
     body_schema: {
       type: "object",
       required: ["payload"],
@@ -67,7 +67,7 @@ export const TOOL_SCHEMAS_WAVE1: TollEndpointSchema[] = [
     method: "POST",
     auth: TOLL_AUTH,
     price: "$0.05 per check (50,000 µUSDC)",
-    gate: "Tool — metered exactness check",
+    gate: "Tool - metered exactness check",
     body_schema: {
       type: "object",
       required: ["artifact", "claim"],

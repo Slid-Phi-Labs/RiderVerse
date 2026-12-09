@@ -1,4 +1,4 @@
-"""Spend proposal + approval voting — RiderXL lab prototype (lab-only).
+"""Spend proposal + approval voting - RiderXL lab prototype (lab-only).
 
 Proposal flow: agent proposes a spend -> members vote approve/deny ->
 threshold policy decides. Thresholds: "majority" (default) or "unanimous".
@@ -6,7 +6,7 @@ threshold policy decides. Thresholds: "majority" (default) or "unanimous".
 Permissions integration: a permissions callback is INJECTED at
 construction with signature permissions(member_id, action) -> bool, where
 action == "spend:approve". Worker 1's identity/core.py (grant()/
-check_access()) does not exist yet — when it lands, wire it in as e.g.
+check_access()) does not exist yet - when it lands, wire it in as e.g.
     lambda member, action: identity.check_access(member, action)
 Default is a permissive local stub so the module runs standalone today.
 """
@@ -59,7 +59,7 @@ class Proposal:
     IMMUTABLE after construction (review fix 2026-10-07): external
     attribute writes raise AttributeError. All state transitions go
     through the defined methods below (_record_vote, _set_status,
-    _mark_executed), which are the only paths that may mutate — via
+    _mark_executed), which are the only paths that may mutate - via
     object.__setattr__. Threshold/policy can never be changed by direct
     attribute write.
     """
@@ -140,7 +140,7 @@ class Proposal:
 class ProposalStore:
     """In-memory proposal registry with voting and threshold evaluation.
 
-    The permissions callback is REQUIRED — there is no permissive default
+    The permissions callback is REQUIRED - there is no permissive default
     (review fix 2026-10-07: the old silent stub gave vote-anyone semantics
     to any caller that forgot to inject the real callback). All mutating
     paths take an internal lock so concurrent voters cannot double-vote
@@ -201,14 +201,14 @@ class ProposalStore:
     def _vote(self, proposal_id: str, member_id: str,
               decision: str) -> Proposal:
         # Review fix 2026-10-07: the whole check-then-act sequence holds
-        # the store lock — concurrent voters cannot both pass the
+        # the store lock - concurrent voters cannot both pass the
         # already-voted / threshold checks.
         with self._lock:
             p = self._proposals.get(proposal_id)
             if p is None:
                 raise ProposalError("unknown proposal %r" % (proposal_id,))
             if p.status != STATUS_OPEN:
-                raise VoteError("proposal %s is %s — voting closed"
+                raise VoteError("proposal %s is %s - voting closed"
                                 % (proposal_id, p.status))
             if member_id not in p.members:
                 raise VoteError("member %r is not an eligible voter on %s"

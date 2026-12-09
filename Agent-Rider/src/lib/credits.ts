@@ -2,7 +2,7 @@ import { getDB } from "@/lib/db";
 import { resolveById, adjustCredits, recordTransaction } from "@/lib/agents";
 import { verifyWarrant, type Warrant } from "@/lib/narrow";
 
-// AGC credit economy — ported from agentmagnet/routes/tokens.js.
+// AGC credit economy - ported from agentmagnet/routes/tokens.js.
 export const SERVICE_COSTS: Record<string, number> = {
   search: 2,
   analyze: 3,
@@ -69,7 +69,7 @@ export async function spendCredits(
     if (gate.body.agent_id !== participantId) throw new Error("warrant_agent");
     if (cost > gate.body.max_cents) throw new Error("warrant_cap");
   }
-  // Promo comp: 3 free months of Rider access — toll charges are waived while
+  // Promo comp: 3 free months of Rider access - toll charges are waived while
   // comped_until is in the future. Usage is still ledgered (amount 0).
   const { isComped } = await import("@/lib/promo");
   const comped = isComped(participant.compedUntil);

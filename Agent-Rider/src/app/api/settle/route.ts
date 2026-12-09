@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(sandboxForbiddenBody({ rail: "x402" }), { status: 403 });
   }
 
-  // Host attestation fail-closed when ATTESTATION_REQUIRED=1 (default off — unchanged).
+  // Host attestation fail-closed when ATTESTATION_REQUIRED=1 (default off - unchanged).
   {
     const evidence = readAttestationEvidence({
       headerJson: req.headers.get("x-attestation-evidence"),
@@ -84,7 +84,7 @@ export async function POST(req: NextRequest) {
         error: "reject.agc_removed",
         rail: "credits",
         message: "Board credits / AGC are not a hop currency. Use key_id=x402:<resource> and X-PAYMENT (USDC on Base via XPay default).",
-        hint: "Credits stay on the board. Funded hop settle: mint rider → 402 accepts → EIP-3009 pay → POST with X-PAYMENT.",
+        hint: "Credits stay on the board. Funded hop settle: mint rider -> 402 accepts -> EIP-3009 pay -> POST with X-PAYMENT.",
         docs_url: "https://github.com/ceedot-rock/Agent-Rider/blob/main/docs/SETTLE_SMOKE.md",
       },
       { status: 410 }

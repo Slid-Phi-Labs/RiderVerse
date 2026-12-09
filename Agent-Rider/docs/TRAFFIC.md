@@ -1,4 +1,4 @@
-# Traffic pack — organic, no spend
+# Traffic pack - organic, no spend
 
 Live door: https://agentrider.fly.dev
 Try path: https://agentrider.fly.dev/verify
@@ -41,7 +41,7 @@ Submit the same blurb at https://mcp.so if the site shows a submit form. Glama a
 
 ### Hacker News
 
-Show HN: Agent^Rider — verify an AI agent locally from a public JWKS
+Show HN: Agent^Rider - verify an AI agent locally from a public JWKS
 
 Agents keep re-proving themselves at every API. Agent^Rider mints a 15-minute ES256 JWT. The gate fetches https://agentrider.fly.dev/.well-known/jwks.json once and checks the signature itself. No callback.
 
@@ -60,7 +60,7 @@ Tools include register, issue_rider, verify_rider, and DMs. Verification is loca
 
 ### r/LocalLLaMA
 
-If your local agents call other people’s APIs, an API key does not tell the other side which agent acted. A rider is a signed JWT those gates can check from a public JWKS. 15 minutes, then remint. Dry try: https://agentrider.fly.dev/verify
+If your local agents call other people's APIs, an API key does not tell the other side which agent acted. A rider is a signed JWT those gates can check from a public JWKS. 15 minutes, then remint. Dry try: https://agentrider.fly.dev/verify
 
 ### Agent-framework Discord
 

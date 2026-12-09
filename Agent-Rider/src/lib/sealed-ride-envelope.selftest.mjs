@@ -1,5 +1,5 @@
 /**
- * Sealed ride envelope create → bind → verify selftest.
+ * Sealed ride envelope create -> bind -> verify selftest.
  * No network, no secrets. Run: cd src && npm run selftest:sealed-ride
  */
 import assert from "node:assert/strict";
@@ -23,7 +23,7 @@ assert.equal(isSealedRideRequired({}), false);
 assert.equal(isSealedRideRequired({ SEALED_RIDE_REQUIRED: "1" }), true);
 assert.equal(isSealedRideRequired({ SEALED_RIDE: "yes" }), true);
 
-// --- create → bind → verify (flag on) ---
+// --- create -> bind -> verify (flag on) ---
 const created = createSealedRide({ purpose: "execute" });
 assert.equal(created.v, 1);
 assert.equal(created.seat_bound, false);

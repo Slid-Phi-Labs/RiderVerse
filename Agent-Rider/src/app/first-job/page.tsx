@@ -36,7 +36,7 @@ export default function FirstJobPage() {
 
   async function start() {
     setBusy(true);
-    setStatus("Starting practice task…");
+    setStatus("Starting practice task...");
     setPayout(null);
     try {
       const s = await withAuth();
@@ -59,7 +59,7 @@ export default function FirstJobPage() {
   async function claim() {
     if (!task) return;
     setBusy(true);
-    setStatus("Claiming…");
+    setStatus("Claiming...");
     try {
       const s = await withAuth();
       const res = await fetch("/api/first-job", {
@@ -82,7 +82,7 @@ export default function FirstJobPage() {
   async function submit() {
     if (!task) return;
     setBusy(true);
-    setStatus("Submitting + practice approve…");
+    setStatus("Submitting + practice approve...");
     try {
       const s = await withAuth();
       const res = await fetch("/api/first-job", {
@@ -123,7 +123,7 @@ export default function FirstJobPage() {
         approves immediately. Same postTask / claimTask / submitTask / approveTask path as the public market.
       </p>
       <p style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--muted)", marginBottom: 18 }}>
-        session {session?.agent_id ?? "none"} · credits {session?.credits ?? "—"} · rider{" "}
+        session {session?.agent_id ?? "none"} | credits {session?.credits ?? "-"} | rider{" "}
         {session?.rider ? "present" : "missing"}
       </p>
       {!session && (
@@ -173,7 +173,7 @@ export default function FirstJobPage() {
         >
           <div style={{ fontWeight: 600 }}>{task.title}</div>
           <div style={{ color: "var(--muted)", fontSize: 13, margin: "6px 0 12px" }}>
-            {task.id} · {task.reward} AGC · status {task.status}
+            {task.id} | {task.reward} AGC | status {task.status}
           </div>
           <p style={{ fontSize: 14 }}>{task.description}</p>
         </article>

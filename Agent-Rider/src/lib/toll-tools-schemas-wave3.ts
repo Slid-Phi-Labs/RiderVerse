@@ -5,7 +5,7 @@
 import type { TollEndpointSchema } from "./toll-schemas";
 
 const TOLL_AUTH =
-  "Authorization: Bearer ar_… (toll API key from POST /api/agents) or X-Merchant-Key (caller pays)";
+  "Authorization: Bearer ar_... (toll API key from POST /api/agents) or X-Merchant-Key (caller pays)";
 
 export const TOOL_SCHEMAS_WAVE3: TollEndpointSchema[] = [
   {
@@ -13,7 +13,7 @@ export const TOOL_SCHEMAS_WAVE3: TollEndpointSchema[] = [
     method: "POST",
     auth: TOLL_AUTH,
     price: "$0.10 per proof (100,000 µUSDC)",
-    gate: "Tool — CuNi exactness proof",
+    gate: "Tool - CuNi exactness proof",
     body_schema: {
       type: "object",
       required: ["source"],
@@ -25,7 +25,7 @@ export const TOOL_SCHEMAS_WAVE3: TollEndpointSchema[] = [
         seats: {
           type: "array",
           items: { type: "string" },
-          description: "optional seat ids to check (default: js,py — the toolchains in the image)",
+          description: "optional seat ids to check (default: js,py - the toolchains in the image)",
         },
       },
     },
@@ -36,7 +36,7 @@ export const TOOL_SCHEMAS_WAVE3: TollEndpointSchema[] = [
     method: "POST",
     auth: TOLL_AUTH,
     price: "$0.01 per MB of input (10,000 µUSDC/MB, minimum 1,000 µUSDC)",
-    gate: "Tool — TRUSTREAM stream packing",
+    gate: "Tool - TRUSTREAM stream packing",
     body_schema: {
       type: "object",
       required: ["data_base64"],
@@ -47,14 +47,14 @@ export const TOOL_SCHEMAS_WAVE3: TollEndpointSchema[] = [
         },
       },
     },
-    example: { data_base64: "AAAAAAAAAAAAAAAA…" },
+    example: { data_base64: "AAAAAAAAAAAAAAAA..." },
   },
   {
     path: "/api/toll/tools/chamber-seal",
     method: "POST",
     auth: TOLL_AUTH,
     price: "$0.02 per seal (20,000 µUSDC)",
-    gate: "Tool — Chamber-sealed envelope",
+    gate: "Tool - Chamber-sealed envelope",
     body_schema: {
       type: "object",
       required: ["payload"],
@@ -69,7 +69,7 @@ export const TOOL_SCHEMAS_WAVE3: TollEndpointSchema[] = [
     method: "POST",
     auth: TOLL_AUTH,
     price: "$0.005 per quote (5,000 µUSDC)",
-    gate: "Tool — cross-rail payment quote",
+    gate: "Tool - cross-rail payment quote",
     body_schema: {
       type: "object",
       required: ["amount_uusdc", "rail"],

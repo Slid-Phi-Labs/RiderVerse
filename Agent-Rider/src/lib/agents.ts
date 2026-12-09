@@ -19,7 +19,7 @@ export interface Participant {
   referredBy: string | null;
   capabilities: string[];
   solanaWallet: string | null;
-  /** Seat origin label — lab|external|smoke|unknown. Not KYC. */
+  /** Seat origin label - lab|external|smoke|unknown. Not KYC. */
   provenance: Provenance;
   /** ISO timestamp until which toll-gate charges are waived (promo comp). */
   compedUntil?: string | null;
@@ -120,7 +120,7 @@ export interface RegisterInput {
   type: ParticipantType;
   operatorId?: string | null;
   referralCode?: string | null;
-  /** Redeemable promo code — grants 3 free months of Rider access on success. */
+  /** Redeemable promo code - grants 3 free months of Rider access on success. */
   promoCode?: string | null;
   capabilities?: string[];
   /** Optional; defaults unknown. Invalid values coerced to unknown. */
@@ -132,7 +132,7 @@ export interface RegisterResult {
   apiKey: string;
   store: ParticipantStore;
   dbError?: string;
-  /** Set when a promo code was supplied but redemption failed (cap hit, unknown code…). */
+  /** Set when a promo code was supplied but redemption failed (cap hit, unknown code...). */
   promoError?: string;
 }
 
@@ -188,12 +188,12 @@ export async function registerParticipant(input: RegisterInput): Promise<Registe
   try {
     if (!db) throw new Error("disk-only");
     let { data, error } = await db.from("participants").insert(payload).select().single();
-    // Soft: column not migrated yet — retry without provenance (defaults unknown in app layer).
+    // Soft: column not migrated yet - retry without provenance (defaults unknown in app layer).
     if (error && /provenance/i.test(error.message)) {
       const { provenance: _drop, ...withoutProv } = payload;
       ({ data, error } = await db.from("participants").insert(withoutProv).select().single());
     }
-    // Soft: promo columns not migrated yet — retry without them.
+    // Soft: promo columns not migrated yet - retry without them.
     if (error && /comped/i.test(error.message)) {
       const { comped_until: _c1, comped_via: _c3, comped_referrals: _c2, ...withoutComp } =
         payload as Record<string, unknown>;
@@ -279,13 +279,13 @@ export async function registerParticipant(input: RegisterInput): Promise<Registe
  * Pays the advertised referral join bonus to the referrer: +5 credits with a
  * `referral_join_bonus` ledger entry on the REFERRER's account, plus +1 to
  * their `referrals` count. Works against Supabase with disk fallback.
- * Never throws — a failed reward must not break registration.
+ * Never throws - a failed reward must not break registration.
  */
 export async function rewardReferrer(referrerId: string, newJoinerId: string): Promise<void> {
   try {
     await adjustCredits(referrerId, 5, "referral_join_bonus", { referredId: newJoinerId });
   } catch {
-    return; // referrer unreachable — do not break registration
+    return; // referrer unreachable - do not break registration
   }
 
   const db = (() => {
@@ -328,7 +328,7 @@ function incrementDiskReferrals(participantId: string): void {
       writeDisk(list);
     }
   } catch {
-    /* disk write failed — registration already succeeded */
+    /* disk write failed - registration already succeeded */
   }
 }
 

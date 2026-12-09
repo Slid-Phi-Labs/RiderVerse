@@ -1,5 +1,5 @@
 /**
- * Rider public attestation — no-account path: pure core.
+ * Rider public attestation - no-account path: pure core.
  *
  * POST /api/toll/public/attest. No auth, no account, no billing.
  * Two shapes:
@@ -10,14 +10,14 @@
  *                                          attests the result
  *
  * Returns the standard envelope {payload, sig, kid, alg:"ES256"} signed
- * with the lab key — verifiable offline against /.well-known/jwks.json.
+ * with the lab key - verifiable offline against /.well-known/jwks.json.
  *
  * Abuse guards: 64KB body cap, floats refused (canonicalization throws),
- * per-IP fixed-window rate limit (in-process — no DB, no writes anywhere).
+ * per-IP fixed-window rate limit (in-process - no DB, no writes anywhere).
  *
  * This module performs ZERO side effects: no DB, no metering, no billing,
  * no settlement. Signing happens in the route via signTollPayload, which
- * throws (500) when the key is missing — fail closed, never unsigned.
+ * throws (500) when the key is missing - fail closed, never unsigned.
  *
  * Selftest-importable. Run: cd src && npm run selftest:toll-public-attest
  */
@@ -62,7 +62,7 @@ export function isBodyTooLarge(rawText) {
 
 /**
  * Classify the request shape. Returns "notarization" | "exactness" |
- * "unknown". A body with BOTH payload and artifact/claim is unknown —
+ * "unknown". A body with BOTH payload and artifact/claim is unknown -
  * the caller must pick one shape.
  */
 export function classifyAttestShape(body) {
@@ -84,7 +84,7 @@ export function buildNotarizationPayload({ payload, attested_at }) {
     throw new TollReceiptError("payload must be a dict");
   if (!Number.isInteger(attested_at))
     throw new TollReceiptError("attested_at must be an integer unix time");
-  // canonicalJson throws TollReceiptError on floats — the refusal path.
+  // canonicalJson throws TollReceiptError on floats - the refusal path.
   const payload_hash = sha256Hex(canonicalJson({ payload }));
   return {
     type: "public-attestation",
@@ -99,7 +99,7 @@ export function buildNotarizationPayload({ payload, attested_at }) {
 /**
  * Run the v5 exactness pipeline (same code path as the live gate) and
  * build the unsigned receipt payload. Throws OracleError on malformed
- * input — same contract as the live route.
+ * input - same contract as the live route.
  */
 export function buildExactnessAttestation({ artifact, claim, checked_at }) {
   const checkResult = validateCheckResult(defaultExactness(artifact, claim));
@@ -122,8 +122,8 @@ export function buildExactnessAttestation({ artifact, claim, checked_at }) {
   };
 }
 
-// ── in-process fixed-window rate limiter ────────────────────────────────
-// No DB, no writes, no external failure mode — inherently fail-closed.
+//  in-process fixed-window rate limiter 
+// No DB, no writes, no external failure mode - inherently fail-closed.
 // (The DB-backed checkRateLimit fails OPEN on outage, which is the wrong
 // posture for a free signing endpoint, so this endpoint does not use it.)
 
@@ -135,7 +135,7 @@ export function publicAttestMaxPerHour() {
 }
 
 /**
- * Returns { ok, retryAfter } — retryAfter is seconds until the window
+ * Returns { ok, retryAfter } - retryAfter is seconds until the window
  * resets (0 when ok). Counts the current request against the window.
  */
 export function checkPublicAttestLimit(ip) {

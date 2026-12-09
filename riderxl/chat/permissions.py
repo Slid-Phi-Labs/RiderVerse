@@ -255,7 +255,7 @@ else:
     # warning fires on every import so silent fallback is impossible.
     import sys as _sys
     _sys.stderr.write(
-        "!!! RiderXL PERMISSIONS STUB ACTIVE — identity.core unavailable.\n"
+        "!!! RiderXL PERMISSIONS STUB ACTIVE - identity.core unavailable.\n"
         "!!! Access control is a permissive in-memory stub. Set\n"
         "!!! RIDERXL_ALLOW_STUB=1 to acknowledge, or fix the import.\n")
 

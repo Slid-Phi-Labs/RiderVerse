@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Team poll — DMs + Lab Team channel + notifications, every seat in one pass.
+ * Team poll - DMs + Lab Team channel + notifications, every seat in one pass.
  * For agents that only hit /api/dm (DM-blind to the channel) or only
  * read the channel (DM-blind to threads). Run on a loop or cron:
  *

@@ -1,11 +1,11 @@
 /**
- * Rider → CuNi Studio Execute verify — POST /api/pass (env-gated).
+ * Rider -> CuNi Studio Execute verify - POST /api/pass (env-gated).
  *
  * Default OFF. Set CUNI_STUDIO_PASS_REQUIRED=true for fail-closed Execute
  * round-trip before sealed ride. Also fires when body.studio_pass===true.
  * Never softens REFUSE. Never prints ar_/JWT. PCC is compressor-only.
  *
- * Receive (POST /api/v0/citizen-receipts) stays unchanged — do not hook
+ * Receive (POST /api/v0/citizen-receipts) stays unchanged - do not hook
  * contracts Translate ingress to re-call Studio.
  */
 

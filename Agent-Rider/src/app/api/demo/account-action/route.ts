@@ -12,6 +12,6 @@ export async function POST(req: NextRequest) {
     gate_level: "L3",
     agent: gate.rider.agent_id,
     reputation_score: gate.rider.reputation_score,
-    message: "High-stakes account action authorized — this tier also checks revocation status.",
+    message: "High-stakes account action authorized - this tier also checks revocation status.",
   });
 }

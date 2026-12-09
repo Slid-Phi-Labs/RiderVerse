@@ -1,12 +1,12 @@
 /**
- * Sealed ride payload envelope — thin types + create/bind/verify (PARKED / not live).
+ * Sealed ride payload envelope - thin types + create/bind/verify (PARKED / not live).
  *
  * What a future sealed boundary packs for rider mint / settle-critical use.
  * RULES:
  * - Never embed or log ar_ values, RIDER_PRIVATE_KEY, JWTs, X-PAYMENT secrets.
- * - No key_material / api_key_plaintext fields on this type — ever.
+ * - No key_material / api_key_plaintext fields on this type - ever.
  * - Attestation evidence is a detached slot (shape only until verify is live).
- * - Hop fund path remains Rider settle → XPay (not PCC). Signed rider ≠ KYC.
+ * - Hop fund path remains Rider settle -> XPay (not PCC). Signed rider != KYC.
  *
  * Docs: docs/HOST_ATTESTATION.md
  */
@@ -34,7 +34,7 @@ export type SealedRiderClaims = {
 };
 
 /**
- * Detached attestation evidence slot — structure only until Nitro/SEV verify
+ * Detached attestation evidence slot - structure only until Nitro/SEV verify
  * ships. Do not put ar_ or signing keys here.
  */
 export type SealedAttestationEvidenceSlot = {
@@ -42,7 +42,7 @@ export type SealedAttestationEvidenceSlot = {
   measurement: string | null;
   nonce: string | null;
   issued_at: string | null;
-  /** Opaque platform quote bytes/doc — not live today. */
+  /** Opaque platform quote bytes/doc - not live today. */
   evidence: unknown | null;
   verify?: {
     required?: boolean;
@@ -68,9 +68,9 @@ export type SealedRideEnvelope = {
   /** Whether a seat has been bound. */
   seat_bound?: boolean;
   seat?: SealedRideSeat | null;
-  /** Public rider claims (or draft) — never the signing private key. */
+  /** Public rider claims (or draft) - never the signing private key. */
   rider_claims: SealedRiderClaims | null;
-  /** API-key hash lookup result only — never ar_ plaintext. */
+  /** API-key hash lookup result only - never ar_ plaintext. */
   api_key_hash_ok: boolean | null;
   agent_id: string | null;
   /** Detached attestation evidence slot (may be null while PARKED). */
@@ -82,7 +82,7 @@ export type SealedRideEnvelope = {
 
 export const SEALED_RIDE_ENVELOPE_DOCS = SEALED_RIDE_DOCS;
 
-/** Empty preview envelope — honesty: not live, no secrets. */
+/** Empty preview envelope - honesty: not live, no secrets. */
 export const SEALED_RIDE_ENVELOPE_PREVIEW: SealedRideEnvelope = {
   v: 1,
   purpose: "sealed_preview",

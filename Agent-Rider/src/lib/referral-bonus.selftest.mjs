@@ -1,9 +1,9 @@
 /**
- * Referral join bonus — the advertised reward belongs to the REFERRER.
+ * Referral join bonus - the advertised reward belongs to the REFERRER.
  *
  * Regression test for the 2026-10-02 defect: a valid referral credited the
  * extra 5 to the NEW JOINER and recorded `referral_join_bonus` on the joiner,
- * while the referrer's balance and `referrals` count were never touched —
+ * while the referrer's balance and `referrals` count were never touched -
  * contradicting the MCP copy ("Referring participant's API key, to earn a
  * join bonus").
  *
@@ -37,7 +37,7 @@ const joiner = await registerParticipant({
   type: "agent",
   referralCode: referrerKey,
 });
-assert.equal(joiner.participant.credits, signupBonus, "joiner gets signup bonus ONLY — no extra 5");
+assert.equal(joiner.participant.credits, signupBonus, "joiner gets signup bonus ONLY - no extra 5");
 
 // 3. Referrer earned the bonus: +5 credits, referrals 1.
 const refAfter = await resolveByApiKey(referrerKey);

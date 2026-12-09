@@ -1,4 +1,4 @@
-"""chat/auth.py — proof-of-ownership caller auth for trust-mutating endpoints.
+"""chat/auth.py - proof-of-ownership caller auth for trust-mutating endpoints.
 
 Review fix 2026-10-07 (BLOCKER): identity-scoped chat endpoints accepted a
 client-supplied identity_id / member_id with NO proof of ownership, so a
@@ -6,9 +6,9 @@ revoke-spoof (POST /revoke with someone else's identity_id) was possible.
 
 Every trust-mutating request must now carry three headers:
 
-  X-Identity-Id  — the identity_id claiming to act
-  X-Identity-Ts  — unix seconds; |now - ts| <= MAX_SKEW_S required
-  X-Identity-Sig — base64 Ed25519 signature over the canonical message
+  X-Identity-Id  - the identity_id claiming to act
+  X-Identity-Ts  - unix seconds; |now - ts| <= MAX_SKEW_S required
+  X-Identity-Sig - base64 Ed25519 signature over the canonical message
                    METHOD + "\\n" + PATH + "\\n" + RAW_BODY + "\\n" + TS
 
 verified against the Ed25519 public key the browser bound at join.
@@ -68,7 +68,7 @@ def _load() -> None:
                         and _PUBKEY_RE.fullmatch(rec.get("pubkey_hex", ""))):
                     _bound[iid] = rec
     except (OSError, ValueError):
-        pass  # no registry yet — first bind creates it
+        pass  # no registry yet - first bind creates it
     _loaded_path = path
 
 
@@ -87,7 +87,7 @@ def bind(identity_id: str, pubkey_hex: str) -> bool:
 
     Returns True when the key is now bound to this identity (fresh bind,
     or the presented key matches the stored one). Returns False on a
-    conflicting re-bind — the caller must reject the request (403).
+    conflicting re-bind - the caller must reject the request (403).
     """
     _load()
     if not _ID_RE.fullmatch(identity_id or ""):

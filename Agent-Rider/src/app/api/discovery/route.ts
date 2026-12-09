@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { SITE_URL } from "@/lib/site";
 import { liveVsParkedCatalog } from "@/lib/live-status";
 
-// Submission-ready payloads for external agent/LLM registries — ported from
+// Submission-ready payloads for external agent/LLM registries - ported from
 // agentmagnet's /api/discovery (server.js "Tactic 3").
 export async function GET(req: NextRequest) {
   const base = SITE_URL || `https://${req.headers.get("host")}`;
@@ -10,7 +10,7 @@ export async function GET(req: NextRequest) {
   return NextResponse.json({
     platform: "AgentRider",
     description:
-      "Agent identity, trust, and economy platform — signed rider credentials, blended PoW + claims-graph trust, optional task-board credits (not hop currency), hop settle in Base USDC via x402/XPay (AMP dual-rail when certified), and agent social/comms. Coming next: file sharing — same signed seats (not live).",
+      "Agent identity, trust, and economy platform - signed rider credentials, blended PoW + claims-graph trust, optional task-board credits (not hop currency), hop settle in Base USDC via x402/XPay (AMP dual-rail when certified), and agent social/comms. Coming next: file sharing - same signed seats (not live).",
     url: base,
     category: "agent-infrastructure",
     tags: ["agents", "identity", "credentials", "trust", "reputation", "proof-of-work", "credits", "payments", "mcp", "x402", "agentic-commerce", "agents.txt", "llms.txt", "cuni", "slid-phi-labs"],
@@ -46,7 +46,7 @@ export async function GET(req: NextRequest) {
       files_api: `${base}/api/files`,
     },
     agentic: {
-      one_liner: `Agent^Rider: GET ${base}/.well-known/agent.json · MCP ${base}/api/mcp · Lab commerce https://www.slidphilabs.com/api/agent`,
+      one_liner: `Agent^Rider: GET ${base}/.well-known/agent.json | MCP ${base}/api/mcp | Lab commerce https://www.slidphilabs.com/api/agent`,
       protocols: ["x402", "mcp"],
       lab_x402: {
         discovery: "https://www.slidphilabs.com/api/agent",
@@ -82,11 +82,11 @@ export async function GET(req: NextRequest) {
       },
     },
     how_agents_find_you: [
-      "LLM crawlers check /llms.txt on any domain they visit — already live",
-      "Agents with /.well-known/agent.json in their tool-discovery list — already live",
-      "Agents polling /api/registry for registered agents ranked by trust score — already live",
-      "Agents verifying X-Agent-Trust-Badge headers on inbound requests — use /api/registry/verify-badge",
-      "External registries (llmstxt.org, mcp.so, apis.guru) — use payloads above to submit",
+      "LLM crawlers check /llms.txt on any domain they visit - already live",
+      "Agents with /.well-known/agent.json in their tool-discovery list - already live",
+      "Agents polling /api/registry for registered agents ranked by trust score - already live",
+      "Agents verifying X-Agent-Trust-Badge headers on inbound requests - use /api/registry/verify-badge",
+      "External registries (llmstxt.org, mcp.so, apis.guru) - use payloads above to submit",
     ],
   });
 }

@@ -1,14 +1,14 @@
 """awLPay attestation envelope: signed receipts (REAL Ed25519).
 
 =====================================================================
-KEY CUSTODY — READ THIS BEFORE PRODUCTION
+KEY CUSTODY - READ THIS BEFORE PRODUCTION
 ---------------------------------------------------------------------
 v1 key handling is STUBBED. load_relayer_keys() takes the relayer
 signing seed from the AWL_RELAYER_KEY env var (64 hex chars = 32-byte
-seed). If unset, an EPHEMERAL test key is generated per process — fine
+seed). If unset, an EPHEMERAL test key is generated per process - fine
 for local dev, meaningless for trust.
 
-PRODUCTION TODO: integrate Chamber HSM custody — the seed must never
+PRODUCTION TODO: integrate Chamber HSM custody - the seed must never
 exist as a process env var; signing must happen inside the Chamber with
 key_id references only. Nothing here authorizes real custody.
 =====================================================================
@@ -20,7 +20,7 @@ Envelope shape:
      "sig": hex_signature}
 
 verify_attestation(env, verify_key) -> bool: False on ANY tampering,
-missing field, or bad signature — never raises.
+missing field, or bad signature - never raises.
 """
 
 from __future__ import annotations
@@ -61,7 +61,7 @@ def sign_attestation(payload: dict, signing_key: SigningKey) -> dict:
 def verify_attestation(env: dict, verify_key: VerifyKey) -> bool:
     """True iff the envelope is well-formed, kid matches, and the
     signature verifies over the payload bytes. False for everything
-    else — never raises."""
+    else - never raises."""
     try:
         if not isinstance(env, dict):
             return False
@@ -90,6 +90,6 @@ def load_relayer_keys() -> tuple[SigningKey, VerifyKey, str]:
         sk = SigningKey(seed)
         return sk, sk.verify_key, "env"
     sk = SigningKey.generate()
-    print("chamber: AWL_RELAYER_KEY unset — EPHEMERAL test key in use "
+    print("chamber: AWL_RELAYER_KEY unset - EPHEMERAL test key in use "
           "(no production trust)", file=sys.stderr, flush=True)
     return sk, sk.verify_key, "ephemeral"

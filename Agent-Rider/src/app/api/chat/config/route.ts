@@ -3,7 +3,7 @@ import { hostApiKeyConfigured, isChatUnlocked } from "@/lib/chat-gate";
 import { getHostChatRoster, getHostChatRooms } from "@/lib/host-chat-roster";
 import { ensureLabTeamChannel } from "@/lib/channels";
 
-/** After unlock: server-key flag + team roster/rooms (ids/names only — never keys). */
+/** After unlock: server-key flag + team roster/rooms (ids/names only - never keys). */
 export async function GET() {
   if (!(await isChatUnlocked())) {
     return NextResponse.json({ error: "locked" }, { status: 401 });

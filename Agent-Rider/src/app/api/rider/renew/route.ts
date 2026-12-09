@@ -16,13 +16,13 @@ export async function OPTIONS() {
   return new NextResponse(null, { status: 204, headers: CORS_HEADERS });
 }
 
-// POST /api/rider/renew — exchange a renewal token for a fresh 15-minute rider.
+// POST /api/rider/renew - exchange a renewal token for a fresh 15-minute rider.
 //
 // Rotation: every success burns the presented token (single-use) and returns a
 // new renewal token on the same chain. Presenting an already-rotated token is
 // treated as compromise: the agent's renewal chains are revoked.
 //
-// Riders stay 15 minutes fixed — there is deliberately no expiry parameter on
+// Riders stay 15 minutes fixed - there is deliberately no expiry parameter on
 // this endpoint. The renewal token (default 30d, server env only) is the
 // long-lived credential; it is independently revocable.
 export async function POST(req: NextRequest) {

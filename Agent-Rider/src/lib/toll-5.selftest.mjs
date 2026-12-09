@@ -1,5 +1,5 @@
 /**
- * Toll 5 — verification oracle / exactness attestations.
+ * Toll 5 - verification oracle / exactness attestations.
  * Ports ~/workspace/rider-toll/tollkeeper/test_oracle.py edge cases:
  * pass path, refuse path, malformed artifact/claim, result validation,
  * attestation_id determinism, envelope round-trip with devTollKeypair,
@@ -68,7 +68,7 @@ function submit(claim) {
   return { envelope: signTollPayload(payload, { privateKey: key.privateKey, kid: key.kid }), attestation_id, payload, checkResult };
 }
 
-// ── Stub exactness: pass path ────────────────────────────────────────────
+//  Stub exactness: pass path 
 {
   const { envelope, attestation_id } = submit({ stdout: goodStdout });
   const payload = verifyTollEnvelope(envelope, jwks);
@@ -85,14 +85,14 @@ function submit(claim) {
   ok(/^[0-9a-f]{64}$/.test(payload.artifact_hash), "artifact_hash is sha256 hex");
 }
 
-// ── Stub exactness: refuse path ──────────────────────────────────────────
+//  Stub exactness: refuse path 
 {
   const { envelope } = submit({ stdout: "tampered-output" });
   const payload = verifyTollEnvelope(envelope, jwks);
-  eq(payload.result, "refuse", "mismatch → refuse (not an error)");
+  eq(payload.result, "refuse", "mismatch -> refuse (not an error)");
 }
 
-// ── defaultExactness shape ───────────────────────────────────────────────
+//  defaultExactness shape 
 {
   const res = defaultExactness(artifact, { stdout: goodStdout });
   eq(res.result, "pass", "shape: pass");
@@ -105,7 +105,7 @@ function submit(claim) {
   eq(res.detail.per_seat_stdout["seat-a"], res.detail.per_seat_stdout["seat-b"], "seat id not in stdout hash");
 }
 
-// ── Malformed artifact/claim: OracleError (fail closed) ──────────────────
+//  Malformed artifact/claim: OracleError (fail closed) 
 throwsOracle(() => defaultExactness(null, { stdout: "x" }), "null artifact");
 throwsOracle(() => defaultExactness("x", { stdout: "x" }), "string artifact");
 throwsOracle(() => defaultExactness([1], { stdout: "x" }), "array artifact");
@@ -118,7 +118,7 @@ throwsOracle(() => defaultExactness(artifact, { stdout: ["x"] }), "array stdout"
 throwsOracle(() => artifactHashOf(null), "artifactHashOf rejects non-dict");
 ok(new OracleError("x") instanceof Error, "OracleError is an Error");
 
-// ── validateCheckResult: every contract breach refused ───────────────────
+//  validateCheckResult: every contract breach refused 
 throwsOracle(() => validateCheckResult(null), "non-dict result");
 throwsOracle(() => validateCheckResult("pass"), "string result");
 throwsOracle(() => validateCheckResult({ result: "maybe", seats: ["s"], detail: {} }), "'maybe' result");
@@ -132,7 +132,7 @@ throwsOracle(() => validateCheckResult({ result: "refuse", seats: ["s"] }), "mis
   eq(validateCheckResult({ result: "refuse", seats: ["gate"], detail: {} }).result, "refuse", "refuse passes validation");
 }
 
-// ── attestation_id determinism ───────────────────────────────────────────
+//  attestation_id determinism 
 {
   const a1 = buildAttestationPayload({ artifact, claim: { stdout: goodStdout }, checkResult: { result: "pass", seats: ["seat-a", "seat-b"] }, checked_at: now });
   const a2 = buildAttestationPayload({ artifact, claim: { stdout: goodStdout }, checkResult: { result: "pass", seats: ["seat-a", "seat-b"] }, checked_at: now });
@@ -145,7 +145,7 @@ throwsOracle(() => validateCheckResult({ result: "refuse", seats: ["s"] }), "mis
   throwsOracle(() => buildAttestationPayload({ artifact, claim: { stdout: "x" }, checkResult: { result: "pass", seats: ["s"] }, checked_at: 1.5 }), "non-integer checked_at");
 }
 
-// ── Envelope round-trip + tamper evidence ────────────────────────────────
+//  Envelope round-trip + tamper evidence 
 {
   const { envelope, payload } = submit({ stdout: goodStdout });
   const roundTripped = verifyTollEnvelope(envelope, jwks);
@@ -160,14 +160,14 @@ throwsOracle(() => validateCheckResult({ result: "refuse", seats: ["s"] }), "mis
   assert.throws(() => verifyTollEnvelope(evil2, jwks), (e) => e instanceof TollReceiptError, "forged claim stdout fails verify");
 }
 
-// ── Money: integer micro-USDC, no floats ────────────────────────────────
+//  Money: integer micro-USDC, no floats 
 eq(CHECK_TOLL_UUSDC, 100_000, "10c = 100_000 micro-USDC");
 ok(Number.isInteger(CHECK_TOLL_UUSDC), "toll is an integer");
 eq(JSON.stringify(DEFAULT_SEATS), JSON.stringify(["seat-a", "seat-b"]), "default seats const");
 eq(POLICY_REF, "tollkeeper.oracle.exactness/v1", "policy ref");
 eq(ORACLE_ID, "tollkeeper-oracle/v1", "oracle id");
 
-// ── Flags: source-shape (default OFF, env flips live) ────────────────────
+//  Flags: source-shape (default OFF, env flips live) 
 {
   const flags = readFileSync(join(__dirname, "toll-flags.ts"), "utf8");
   ok(/isToll5CheckLive/.test(flags), "flag fn present");
@@ -178,7 +178,7 @@ eq(ORACLE_ID, "tollkeeper-oracle/v1", "oracle id");
   ok(/POST \/api\/toll\/v5\/check/.test(flags), "off body metered path");
 }
 
-// ── Route: source-shape assertions ──────────────────────────────────────
+//  Route: source-shape assertions 
 {
   const route = readFileSync(join(__dirname, "../app/api/toll/v5/check/route.ts"), "utf8");
   ok(/isToll5CheckLive/.test(route), "route: flag gate");
@@ -196,7 +196,7 @@ eq(ORACLE_ID, "tollkeeper-oracle/v1", "oracle id");
   ok(/toll_meter/.test(route), "route: meter ledger write");
   ok(/oracle/.test(route) && /CHECK_TOLL_UUSDC/.test(route), "route: meter module oracle + toll const");
   ok(/malformed_check_request/.test(route), "route: 400 fail-closed on malformed input");
-  ok(/OracleError/.test(route), "route: OracleError → 400");
+  ok(/OracleError/.test(route), "route: OracleError -> 400");
   ok(/t5_\$\{/.test(route), "route: t5_ receipt id");
   ok(/price_usd:\s*PRICE_USD/.test(route), "route: price_usd 0.1");
   ok(/refuse/.test(route), "route: refuse outcome present");
@@ -206,4 +206,4 @@ eq(ORACLE_ID, "tollkeeper-oracle/v1", "oracle id");
   ok(/receipt_id/.test(route) && /attestation_id/.test(route) && /artifact_hash/.test(route), "route: response carries receipt/attestation/hash");
 }
 
-console.log(`toll-5.selftest: ok (${n} assertions — pass/refuse paths, malformed input, result validation, id determinism, envelope round-trip, flags, route shape)`);
+console.log(`toll-5.selftest: ok (${n} assertions - pass/refuse paths, malformed input, result validation, id determinism, envelope round-trip, flags, route shape)`);

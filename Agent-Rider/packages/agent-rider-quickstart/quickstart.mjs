@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /**
- * Agent Rider — one-file quickstart (dry path).
+ * Agent Rider - one-file quickstart (dry path).
  *
  *   cd packages/agent-rider-quickstart && npm install && node quickstart.mjs
  *
  * 1) Mint a signed rider (sandbox key OR ephemeral register)
  * 2) Verify via JWKS (ES256) + POST /api/rider/verify
- * 3) Print { ok: true, receipt… }
+ * 3) Print { ok: true, receipt... }
  *
  * No Fly login. No wallet. Funded USDC settle is optional elsewhere (SETTLE_FUNDED).
- * Cash face: https://www.slidphilabs.com/pcc — Rider is not the cash door.
+ * Cash face: https://www.slidphilabs.com/pcc - Rider is not the cash door.
  *
  * Env (optional):
  *   LIVE_BASE              default https://agentrider.fly.dev
@@ -26,7 +26,7 @@ const ISSUER = "agentrider.dev";
 function redact(s) {
   if (!s || typeof s !== "string") return "";
   if (s.length <= 12) return "(redacted)";
-  return `${s.slice(0, 8)}…(len=${s.length})`;
+  return `${s.slice(0, 8)}...(len=${s.length})`;
 }
 
 async function postJson(path, { headers = {}, body } = {}) {
@@ -110,7 +110,7 @@ async function main() {
     console.log(`  auth: sandbox (${redact(sandboxKey)})`);
   } else {
     console.log(
-      `  auth: sandbox unavailable (${sandboxTry.error || "n/a"}) — falling back to ephemeral register`
+      `  auth: sandbox unavailable (${sandboxTry.error || "n/a"}) - falling back to ephemeral register`
     );
     if (process.env.SKIP_REGISTER === "1") {
       throw new Error("sandbox_unavailable_and_SKIP_REGISTER=1");
@@ -144,7 +144,7 @@ async function main() {
     next: {
       mcp: `${LIVE_BASE}/api/mcp`,
       flip_to_paid:
-        "Vault a real ar_ from POST /api/agents (or MCP register), then POST /api/rider/issue. Optional funded hop: docs/SETTLE_SMOKE.md (SETTLE_FUNDED) — cash CTA remains /pcc.",
+        "Vault a real ar_ from POST /api/agents (or MCP register), then POST /api/rider/issue. Optional funded hop: docs/SETTLE_SMOKE.md (SETTLE_FUNDED) - cash CTA remains /pcc.",
       docs: "https://github.com/ceedot-rock/Agent-Rider/blob/main/docs/QUICKSTART.md",
     },
   };

@@ -1,5 +1,5 @@
 /**
- * CuNi citizen receipt gate — shape + honesty selftest. No network, no secrets.
+ * CuNi citizen receipt gate - shape + honesty selftest. No network, no secrets.
  * Run: cd src && npm run selftest:cuni-citizen-gate
  */
 import assert from "node:assert/strict";

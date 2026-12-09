@@ -13,7 +13,7 @@ import {
 import { OracleError } from "@/lib/toll-5-core.mjs";
 
 /**
- * Toll public attestation — the no-account path.
+ * Toll public attestation - the no-account path.
  * POST /api/toll/public/attest
  *
  * No auth. No account. No billing. No metering. No DB writes.
@@ -21,11 +21,11 @@ import { OracleError } from "@/lib/toll-5-core.mjs";
  * verifiable offline against /.well-known/jwks.json.
  *
  * Shapes:
- *   {"payload": {...}}           → notarization ("the lab saw this at time T")
- *   {"artifact": {...}, "claim"} → exactness check (same pipeline as v5)
+ *   {"payload": {...}}           -> notarization ("the lab saw this at time T")
+ *   {"artifact": {...}, "claim"} -> exactness check (same pipeline as v5)
  *
  * Guards: 64KB body cap (413), floats refused (400), per-IP
- * 60 req/hour (429 + retry_after). Missing signing key → 500, fail closed.
+ * 60 req/hour (429 + retry_after). Missing signing key -> 500, fail closed.
  */
 
 const CORS_HEADERS = {
@@ -73,7 +73,7 @@ export async function POST(req: NextRequest) {
   const shape = classifyAttestShape(body);
   if (shape === "unknown") {
     return bad(400, "unknown_shape", {
-      hint: 'send {"payload": {...}} for notarization or {"artifact": {...}, "claim": {...}} for an exactness check — not both',
+      hint: 'send {"payload": {...}} for notarization or {"artifact": {...}, "claim": {...}} for an exactness check - not both',
     });
   }
 
@@ -83,14 +83,14 @@ export async function POST(req: NextRequest) {
   let extra: Record<string, unknown> = {};
   try {
     if (shape === "notarization") {
-      // canonicalJson inside throws TollReceiptError on floats → 400.
+      // canonicalJson inside throws TollReceiptError on floats -> 400.
       receiptPayload = buildNotarizationPayload({
         payload: body.payload,
         attested_at: now,
       });
       mode = "notarization";
     } else {
-      // Same exactness pipeline as the live v5 gate. OracleError → 400.
+      // Same exactness pipeline as the live v5 gate. OracleError -> 400.
       const att = buildExactnessAttestation({
         artifact: body.artifact,
         claim: body.claim,
@@ -110,7 +110,7 @@ export async function POST(req: NextRequest) {
     throw err; // fail closed: unexpected errors never produce a receipt
   }
 
-  // Sign with the lab key. Throws (500) without RIDER_PRIVATE_KEY —
+  // Sign with the lab key. Throws (500) without RIDER_PRIVATE_KEY -
   // fail closed: an unsigned receipt is never returned.
   let envelope;
   try {
@@ -131,7 +131,7 @@ export async function POST(req: NextRequest) {
       envelope,
       verify: {
         jwks_url: "/.well-known/jwks.json",
-        note: "verify offline with any ES256/JWKS tooling — the receipt never phones home",
+        note: "verify offline with any ES256/JWKS tooling - the receipt never phones home",
       },
       ...extra,
     },

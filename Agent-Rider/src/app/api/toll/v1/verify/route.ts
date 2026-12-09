@@ -7,8 +7,8 @@ import { isTollPayerOk, resolveTollPayer } from "@/lib/toll-billing";
 import { isSandboxRequest, sandboxV1 } from "@/lib/toll-sandbox";
 
 /**
- * Toll 1 — metered rider-JWT verify (0.5¢ after 100 free/mo per ar_ key).
- * Flag TOLL1_METER_LIVE default OFF → 503 toll1_meter_off (no charge).
+ * Toll 1 - metered rider-JWT verify (0.5¢ after 100 free/mo per ar_ key).
+ * Flag TOLL1_METER_LIVE default OFF -> 503 toll1_meter_off (no charge).
  * Free forever: POST /api/rider/verify and GET /.well-known/jwks.json.
  */
 
@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
     await reportRiderVerifyOverage(payer.stripe_customer_id);
     metered = true;
   } else if (usage.overLimit && !payer.stripe_customer_id) {
-    // ar_ payer without Stripe customer — still verify; overage logged but not billed yet.
+    // ar_ payer without Stripe customer - still verify; overage logged but not billed yet.
     metered = true;
     console.warn(
       "toll1 verify overage without stripe_customer_id",

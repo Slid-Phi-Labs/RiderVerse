@@ -1,4 +1,4 @@
-# RiderXL demo — fly deploy config (kept for reference; live deploy is done via the Machines API)
+# RiderXL demo - fly deploy config (kept for reference; live deploy is done via the Machines API)
 app = "riderxl"
 primary_region = "ewr"
 

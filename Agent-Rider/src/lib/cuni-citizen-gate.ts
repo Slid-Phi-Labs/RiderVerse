@@ -1,5 +1,5 @@
 /**
- * CuNi citizen receipt gate — Translate → Fund → Execute.
+ * CuNi citizen receipt gate - Translate -> Fund -> Execute.
  *
  * Validates citizen receipt PASS fields on contract / settle / job-accept paths:
  *   - source_hash present (non-empty string; sourceHash accepted as alias)
@@ -8,13 +8,13 @@
  * Modes:
  *   1. Validate-when-present (always): if a receipt object is on the request,
  *      refuse unless PASS fields hold.
- *   2. Strict (optional): CUNI_CITIZEN_RECEIPT_REQUIRED=true → refuse when
+ *   2. Strict (optional): CUNI_CITIZEN_RECEIPT_REQUIRED=true -> refuse when
  *      receipt is missing. Default OFF.
  *
  * Honesty: local shape gate only. Does NOT call CuNi Studio.
- * Studio → Rider HTTP receive is separate (POST /api/v0/citizen-receipts).
- * Rider → Studio outbound verify is WIRED env-gated in cuni-studio-pass
- *   (CUNI_STUDIO_PASS_REQUIRED — default off; not this module).
+ * Studio -> Rider HTTP receive is separate (POST /api/v0/citizen-receipts).
+ * Rider -> Studio outbound verify is WIRED env-gated in cuni-studio-pass
+ *   (CUNI_STUDIO_PASS_REQUIRED - default off; not this module).
  * Fund path for hops = Rider settle / XPay (never PCC as money layer).
  * Never log or embed ar_ values.
  */
@@ -35,7 +35,7 @@ export type CitizenGateFailBody = {
   message: string;
   missing?: string[];
   docs_url: typeof CUNI_CITIZEN_GATE_DOCS;
-  /** Local shape only — not a live Studio call. */
+  /** Local shape only - not a live Studio call. */
   studio: "not_called";
   gate: {
     name: typeof CUNI_CITIZEN_RECEIPT_REQUIRED_ENV;
@@ -146,14 +146,14 @@ function failBody(
       name: CUNI_CITIZEN_RECEIPT_REQUIRED_ENV,
       required,
       note: required
-        ? "Strict mode ON — receipt required; fail-closed."
-        : "Validate-when-present — receipt optional unless this env is true.",
+        ? "Strict mode ON - receipt required; fail-closed."
+        : "Validate-when-present - receipt optional unless this env is true.",
     },
   };
 }
 
 /**
- * Shared Translate→Fund→Execute gate for contract / settle / job-accept bodies.
+ * Shared Translate->Fund->Execute gate for contract / settle / job-accept bodies.
  */
 export function checkCitizenReceiptGate(body: unknown): CitizenGateResult {
   const required = isCitizenReceiptRequired();

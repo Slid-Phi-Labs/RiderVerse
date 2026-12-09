@@ -1,17 +1,17 @@
 /**
- * Free sandbox mode — dry identity / verify / read tools only.
+ * Free sandbox mode - dry identity / verify / read tools only.
  * Never moves money. Live hop settle with X-PAYMENT is rejected for sandbox riders.
  *
  * Server env: RIDER_SANDBOX_API_KEY (set the same public demo value on Fly).
  * Documented client key (when server matches): ar_sandbox_demo
  * Optional header: X-Rider-Sandbox: 1
  *
- * Cash face stays https://www.slidphilabs.com/pcc — Rider is identity / settle / attest.
+ * Cash face stays https://www.slidphilabs.com/pcc - Rider is identity / settle / attest.
  */
 import { createHash, timingSafeEqual } from "crypto";
 import type { ClearanceLevel, RiderPayload } from "@/lib/rider";
 
-/** Conventional public demo key — only accepted when RIDER_SANDBOX_API_KEY equals this (or any operator-chosen value set on Fly). */
+/** Conventional public demo key - only accepted when RIDER_SANDBOX_API_KEY equals this (or any operator-chosen value set on Fly). */
 export const DOCUMENTED_SANDBOX_API_KEY = "ar_sandbox_demo";
 
 export const SANDBOX_AGENT_ID = "rider-sandbox";
@@ -107,7 +107,7 @@ export function sandboxForbiddenBody(extra?: Record<string, unknown>) {
   return {
     error: SANDBOX_FORBIDDEN_ERROR,
     message:
-      "Sandbox riders are dry-only (identity / verify / read). They cannot spend credits or complete funded settle. Flip to a real ar_ key — see OPERATOR_JOIN. Cash face stays PCC.",
+      "Sandbox riders are dry-only (identity / verify / read). They cannot spend credits or complete funded settle. Flip to a real ar_ key - see OPERATOR_JOIN. Cash face stays PCC.",
     cash_face: SANDBOX_CASH_FACE,
     docs_url: "https://github.com/ceedot-rock/Agent-Rider/blob/main/docs/QUICKSTART.md",
     ...extra,

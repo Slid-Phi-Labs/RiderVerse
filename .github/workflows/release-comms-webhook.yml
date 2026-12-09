@@ -2,7 +2,7 @@
 # The Grok Bot webhook URL and key were never stored and cannot be revealed,
 # so this job mints a short rider from RIDER_RELEASE_API_KEY and posts here.
 # Draft pack only. Nothing auto-publishes.
-name: Rider release → Lab Team
+name: Rider release -> Lab Team
 on:
   release:
     types: [published]
@@ -50,7 +50,7 @@ jobs:
           tag = (os.environ.get("TAG") or "").strip()
           body = (os.environ.get("REL_BODY") or "").strip()
           if len(body) > 1200:
-              body = body[:1200].rstrip() + "…"
+              body = body[:1200].rstrip() + "..."
           if not tag:
               lines = [
                   "@CoS Release wire check. No new GitHub release.",
@@ -72,7 +72,7 @@ jobs:
               ]
           content = "\n".join(lines).strip()
           if len(content) > 1900:
-              content = content[:1900].rstrip() + "…"
+              content = content[:1900].rstrip() + "..."
           posted = call(
               "https://agentrider.fly.dev/api/channels/lab-team/messages",
               {"content": content},

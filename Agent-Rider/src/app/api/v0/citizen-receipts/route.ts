@@ -39,7 +39,7 @@ function extractBearer(req: NextRequest): string | null {
 
 /**
  * POST /api/v0/citizen-receipts
- * Studio → Rider citizen-receipt HTTP receive (cutover).
+ * Studio -> Rider citizen-receipt HTTP receive (cutover).
  *
  * Auth (first match):
  *   1. Authorization: Bearer <CUNI_STUDIO_INGEST_KEY> or X-Cuni-Ingest-Key
@@ -47,7 +47,7 @@ function extractBearer(req: NextRequest): string | null {
  *   3. Authorization: Bearer <participant api_key>
  *   4. Open only when CUNI_CITIZEN_RECEIPT_INGEST_OPEN=true
  *
- * Honesty: Rider RECEIVE only — does not call CuNi Studio.
+ * Honesty: Rider RECEIVE only - does not call CuNi Studio.
  * Fund path = Rider settle / XPay (never PCC).
  */
 export async function POST(req: NextRequest) {
@@ -98,7 +98,7 @@ export async function POST(req: NextRequest) {
         hint: auth.hint,
         docs_url: DOCS,
         studio_roundtrip: "not_applicable",
-        note: "Rider receive path only — does not call CuNi Studio",
+        note: "Rider receive path only - does not call CuNi Studio",
       },
       { status: auth.status, headers: CORS }
     );

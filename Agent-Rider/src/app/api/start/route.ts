@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
         note:
           store === "disk"
             ? "Identity is on this Fly instance only until the service_role GRANT lands. Store api_key now."
-            : "Store api_key now — it is never shown again. Use it to refresh the rider when it expires.",
+            : "Store api_key now - it is never shown again. Use it to refresh the rider when it expires.",
       },
       { status: 201 }
     );

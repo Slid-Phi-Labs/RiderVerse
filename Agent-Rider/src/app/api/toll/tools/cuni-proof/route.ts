@@ -19,13 +19,13 @@ import {
 } from "@/lib/toll-tools-wave3.mjs";
 
 /**
- * Tool — CuNi exactness proof ($0.10 per proof, 100,000 µUSDC).
+ * Tool - CuNi exactness proof ($0.10 per proof, 100,000 µUSDC).
  * POST /api/toll/tools/cuni-proof { source, seats? }
- * → runs `cuni check <tmpfile> --only <seats> --receipt` (120s timeout).
+ * -> runs `cuni check <tmpfile> --only <seats> --receipt` (120s timeout).
  * "pass" on exactness PASS (N langs); "refuse" on exactness FAIL /
- * front-end refusal — the negative outcome still gets a signed receipt.
+ * front-end refusal - the negative outcome still gets a signed receipt.
  * Seats are allowlisted to js,py (the toolchains in the image).
- * Flag TOLL_TOOLS_LIVE default OFF → 503 (no state).
+ * Flag TOLL_TOOLS_LIVE default OFF -> 503 (no state).
  */
 
 const TOOL = "cuni-proof" as const;
@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(TOLL_TOOLS_OFF_BODY, { status: 503, headers: TOOL_CORS_HEADERS });
   }
 
-  // Corruption sandbox: demo key runs input validation only — no sign,
+  // Corruption sandbox: demo key runs input validation only - no sign,
   // no meter, no subprocess, no side effects.
   if (isSandboxRequest(req)) {
     return sandboxTool(req, TOOL, (body: unknown): ToolValidateResult => {

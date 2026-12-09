@@ -24,16 +24,16 @@ import {
 } from "@/lib/toll-tools-wave2.mjs";
 
 /**
- * Toll Tool — exactodds-resolve ($0.02 per resolution, 20,000 µUSDC).
+ * Toll Tool - exactodds-resolve ($0.02 per resolution, 20,000 µUSDC).
  * POST /api/toll/tools/exactodds-resolve { game_id, draw_id }
- * → canonical settled outcome for a provably-fair draw, obtained by
+ * -> canonical settled outcome for a provably-fair draw, obtained by
  *   re-executing the exact upstream draw call for (game_id, draw_id) against
  *   https://exactodds-api.fly.dev. Deterministic, verifiable, zero invented
  *   inputs. The upstream stake-based settle routes (baccarat_settle,
  *   settle_moneyline, settle_crash) need stake/outcome integers the tool
- *   schema does not carry, so they are intentionally NOT proxied here —
+ *   schema does not carry, so they are intentionally NOT proxied here -
  *   inventing those params would fake the upstream. Fail closed on any
- *   upstream failure. Flag TOLL_TOOLS_LIVE default OFF → 503.
+ *   upstream failure. Flag TOLL_TOOLS_LIVE default OFF -> 503.
  */
 
 const TOOL = "exactodds-resolve" as const;
@@ -64,14 +64,14 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(payer.body, { status: payer.status, headers: TOOL_CORS_HEADERS });
   }
 
-  // 4. Validate input → 400 named codes.
+  // 4. Validate input -> 400 named codes.
   const body = await req.json().catch(() => null);
   const v = validateExactoddsResolve(body);
   if (v.ok === false) {
     return bad(400, v.code, v.reason ? { reason: v.reason } : undefined);
   }
 
-  // 5. Upstream re-execution (15s timeout). Dependency errors → named 503s;
+  // 5. Upstream re-execution (15s timeout). Dependency errors -> named 503s;
   //    anything unexpected throws (fail closed).
   let out;
   try {
@@ -98,7 +98,7 @@ export async function POST(req: NextRequest) {
     detail,
   });
 
-  // 8. Sign — fail closed without the toll signing key.
+  // 8. Sign - fail closed without the toll signing key.
   let envelope;
   try {
     envelope = signTollPayload(payload);
@@ -111,7 +111,7 @@ export async function POST(req: NextRequest) {
     .digest("hex")
     .slice(0, 16)}`;
 
-  // 9. Meter — fail-open, never blocks the result.
+  // 9. Meter - fail-open, never blocks the result.
   await meterToolUse(TOOL, PRICE_UUSDC, receipt_id);
 
   // 10. Response.

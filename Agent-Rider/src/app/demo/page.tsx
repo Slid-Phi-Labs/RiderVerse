@@ -1,7 +1,7 @@
 import { RiderMark } from "@/components/RiderMark";
 
 export const metadata = {
-  title: "Before / After Demo — Agent^Rider",
+  title: "Before / After Demo - Agent^Rider",
   description:
     "See what changes when an agent carries a signed rider instead of re-proving identity at every gate: fewer round trips, one verified credential, checked locally at each step.",
 };
@@ -179,9 +179,9 @@ export default function DemoPage() {
           }}
         >
           <div style={{ display: "grid", gap: 14, fontFamily: "var(--font-mono)", fontSize: 13 }}>
-            <div style={{ color: "var(--muted)" }}>agent.request → checkout</div>
+            <div style={{ color: "var(--muted)" }}>agent.request -> checkout</div>
             <div style={{ color: "var(--crimson)" }}>without rider: verify identity + scope</div>
-            <div style={{ color: "var(--muted)" }}>agent.request → catalog</div>
+            <div style={{ color: "var(--muted)" }}>agent.request -> catalog</div>
             <div style={{ color: "var(--crimson)" }}>without rider: verify identity + scope again</div>
             <div style={{ height: 1, background: "var(--panel-line)", margin: "8px 0" }} />
             <div style={{ color: "var(--gold)" }}>with Agent^Rider: read signed rider at every gate</div>

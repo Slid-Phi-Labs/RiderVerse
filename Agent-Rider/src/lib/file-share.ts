@@ -1,16 +1,16 @@
 /**
- * Agent file-share scaffold — PLANNED, NOT LIVE.
+ * Agent file-share scaffold - PLANNED, NOT LIVE.
  *
  * Honesty lock: do not implement real transfer here. Routes and MCP tools
  * always answer 501 with { error: "file_share_planned", status: "not_live" }
  * until a later PR ships storage + auth + receipts.
  *
  * FILE_SHARE_LIVE defaults false. Setting it true does NOT enable transfer
- * while this scaffold is the only implementation — still not_live.
+ * while this scaffold is the only implementation - still not_live.
  */
 
 export const FILE_SHARE_PUBLIC_COPY =
-  "Coming next: file sharing — same signed seats (not live)" as const;
+  "Coming next: file sharing - same signed seats (not live)" as const;
 
 export type FileSharePlannedBody = {
   error: "file_share_planned";
@@ -25,7 +25,7 @@ export type FileSharePlannedBody = {
   schema_preview: FileShareSchemaPreview;
 };
 
-/** Planned request/response shapes — docs only until live. */
+/** Planned request/response shapes - docs only until live. */
 export type FileShareSchemaPreview = {
   share_request: {
     to_agent_id: string;
@@ -53,7 +53,7 @@ export const FILE_SHARE_SCHEMA_PREVIEW: FileShareSchemaPreview = {
     with_agent_id: "optional peer filter",
     limit: 25,
   },
-  note: "Schema preview only — no bytes are accepted or stored while not_live.",
+  note: "Schema preview only - no bytes are accepted or stored while not_live.",
 };
 
 /** True only when env explicitly sets FILE_SHARE_LIVE=true. Default false. */
@@ -76,7 +76,7 @@ export function fileSharePlannedBody(): FileSharePlannedBody {
       name: "FILE_SHARE_LIVE",
       value: flag,
       note: flag
-        ? "Flag is true but transfer is not implemented — still not_live (honesty lock)."
+        ? "Flag is true but transfer is not implemented - still not_live (honesty lock)."
         : "Default false. Flip only after a real transfer PR ships.",
     },
     schema_preview: FILE_SHARE_SCHEMA_PREVIEW,

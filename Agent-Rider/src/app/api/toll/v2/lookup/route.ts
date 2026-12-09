@@ -11,14 +11,14 @@ import {
 } from "@/lib/capabilities";
 
 /**
- * Toll 2 — metered verified-capability lookup @ $0.02 / request.
- * Flag TOLL2_LOOKUP_LIVE default OFF → 503 toll2_lookup_off (no charge).
+ * Toll 2 - metered verified-capability lookup @ $0.02 / request.
+ * Flag TOLL2_LOOKUP_LIVE default OFF -> 503 toll2_lookup_off (no charge).
  * Paid results: L1+ verified badge; L0 excluded from verified_only matches.
  * Does NOT meter /api/discovery or /api/registry.
  */
 
 const PRICE_USD = 0.02;
-// Optional free tier for lookup (default 0 — every live call is billable after flag ON).
+// Optional free tier for lookup (default 0 - every live call is billable after flag ON).
 const FREE_CALLS_PER_MONTH = Number(process.env.TOLL2_LOOKUP_FREE_CALLS_PER_MONTH ?? 0);
 
 const CORS_HEADERS = {

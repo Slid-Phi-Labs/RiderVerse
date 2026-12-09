@@ -1,5 +1,5 @@
 /**
- * Thin Agent-Rider client — constants + register/issue helpers.
+ * Thin Agent-Rider client - constants + register/issue helpers.
  * Never logs api_key / rider JWT. Live host is Fly only.
  */
 
@@ -67,7 +67,7 @@ export async function issueRider(apiKey, opts = {}) {
   return body;
 }
 
-/** Machine try_path from live discovery (free → paid pointers). */
+/** Machine try_path from live discovery (free -> paid pointers). */
 export { verifyRiderCredential, ISSUER } from "./verify.mjs";
 
 export async function fetchTryPath(base = LIVE_BASE) {
@@ -79,7 +79,7 @@ export async function fetchTryPath(base = LIVE_BASE) {
 export const tryPath = {
   free: {
     register: "POST /api/agents or MCP tool register",
-    issue: "POST /api/rider/issue (Authorization: Bearer ar_…)",
+    issue: "POST /api/rider/issue (Authorization: Bearer ar_...)",
     mcp: MCP_URL,
   },
   paid: {

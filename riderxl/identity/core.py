@@ -1,4 +1,4 @@
-"""identity/core.py — RiderXL identity + permission core (lab-only).
+"""identity/core.py - RiderXL identity + permission core (lab-only).
 
 RiderXL is the lab's group agent: its OWN Rider-style identity,
 permission-first linking, and revocation that actually cuts access. This
@@ -14,7 +14,7 @@ Primitive layer (from the lab, reused not reinvented):
 Chamber-seal substitution (documented): production seals with the real key
 at ~/.config/slidphi-chamber/signing.key via chamber.load_signing_key().
 This lab prototype seals with an IN-MEMORY ephemeral key
-(custody="ephemeral" — chamber's own documented test mode), so no real key
+(custody="ephemeral" - chamber's own documented test mode), so no real key
 material is touched and no test keys are persisted. One line to swap for
 the production path; search for PROD_SWAP below.
 
@@ -45,7 +45,7 @@ from nacl.exceptions import BadSignatureError
 # Chamber envelope primitives (reused from the lab's sealed module)
 # ---------------------------------------------------------------------------
 
-# Vendored from the lab's public awlpay repo (server/chamber.py) — pure
+# Vendored from the lab's public awlpay repo (server/chamber.py) - pure
 # envelope primitives (canonical_json / sign_attestation / verify_attestation).
 # No keys, no custody: RiderXL mints its own ephemeral in-process seal key.
 # If upstream changes the envelope format, re-vendor and re-run the suite.
@@ -125,7 +125,7 @@ def _seal_payload(payload: dict) -> dict:
     """Chamber-seal a grant payload (envelope over canonical JSON).
 
     NOTE 2026-10-07: upstream chamber.sign_attestation() no longer takes a
-    custody kwarg — custody is stamped onto the envelope after signing.
+    custody kwarg - custody is stamped onto the envelope after signing.
     verify_attestation() ignores extra envelope keys, so this stays valid.
     """
     sk = _chamber_signing_key()
@@ -165,7 +165,7 @@ class Seat:
         return bytes(self.signing_key.verify_key).hex()
 
     def public(self) -> dict:
-        """The publishable seat record — public key only, never the seed."""
+        """The publishable seat record - public key only, never the seed."""
         return {
             "agent_id": self.agent_id,
             "kind": self.kind,
@@ -358,7 +358,7 @@ def grant(grantor_seat: Seat, grantee_agent_id: str, scope: str,
     """Issue a signed, Chamber-sealed permission grant.
 
     grantor_seat : the PERSONAL seat signing (user's private key used here,
-                   never stored or logged — only the signature leaves).
+                   never stored or logged - only the signature leaves).
     grantee_agent_id : the group agent's seat id.
     scope : one of SCOPES, e.g. "chat:read".
     ttl_seconds : grant lifetime. Negative allowed ONLY when the
@@ -520,7 +520,7 @@ def is_trusted(user_id: str, group_id: str) -> bool:
 
 
 def link_personal_agent(group_id: str, user_seat: Seat) -> bool:
-    """Link a user's personal agent to RiderXL's group — only if trusted.
+    """Link a user's personal agent to RiderXL's group - only if trusted.
 
     RiderXL calls this before it ever touches the user's data.
     Returns True and records the link; False refuses (untrusted).
@@ -540,7 +540,7 @@ def link_personal_agent(group_id: str, user_seat: Seat) -> bool:
 # ---------------------------------------------------------------------------
 
 def check_access(group_agent_id: str, user_id: str, action: str, scope: str) -> bool:
-    """Silo gate — the single check RiderXL runs before touching personal data.
+    """Silo gate - the single check RiderXL runs before touching personal data.
 
     True ONLY if a valid, unexpired, unrevoked grant covers
     (user_id, action, scope) for this RiderXL agent.

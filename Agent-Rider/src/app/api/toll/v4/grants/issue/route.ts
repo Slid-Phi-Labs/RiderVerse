@@ -12,8 +12,8 @@ import {
 } from "../../../../../../lib/toll-4-core.mjs";
 
 /**
- * Toll 4 — delegation-grant issuance @ 1c (10_000 micro-USDC, metered).
- * Flag TOLL4_GRANTS_LIVE default OFF → 503 toll4_grants_off (no charge).
+ * Toll 4 - delegation-grant issuance @ 1c (10_000 micro-USDC, metered).
+ * Flag TOLL4_GRANTS_LIVE default OFF -> 503 toll4_grants_off (no charge).
  * The lab signs as issuer. Money-state writes (toll_grants) fail closed;
  * the meter row is best-effort (fail-open).
  */
@@ -49,7 +49,7 @@ export async function POST(req: NextRequest) {
 
   const body = await req.json().catch(() => ({}));
 
-  // Fail closed on malformed input — never mint a grant we can't describe.
+  // Fail closed on malformed input - never mint a grant we can't describe.
   const grantor = body.grantor;
   const agent_id = body.agent_id;
   const scope = body.scope;
@@ -95,7 +95,7 @@ export async function POST(req: NextRequest) {
 
   const db = getDB();
 
-  // Money-state write: fail closed — no grant row, no issuance.
+  // Money-state write: fail closed - no grant row, no issuance.
   const { error: grantErr } = await db.from("toll_grants").insert({
     grant_id,
     envelope_json: envelope,
@@ -111,7 +111,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "grant_store_failed" }, { status: 500, headers: CORS_HEADERS });
   }
 
-  // Meter row: fail-open — a meter outage must not take down issuance.
+  // Meter row: fail-open - a meter outage must not take down issuance.
   const { error: meterErr } = await db.from("toll_meter").insert({
     module: "grants",
     operation: "issue",

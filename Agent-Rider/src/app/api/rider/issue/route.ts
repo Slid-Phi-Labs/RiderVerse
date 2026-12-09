@@ -56,15 +56,15 @@ function rateLimited(retryAfter: number) {
 // Two ways to mint a rider, previously only one existed:
 //
 // 1. Merchant-gated (original): a paying merchant (X-Merchant-Key, active
-//    Stripe subscription) mints a token for *any* agent_id at *any* level —
+//    Stripe subscription) mints a token for *any* agent_id at *any* level -
 //    the original Merchant Gate "verification as a service" product.
 // 2. Self-service (new): a registered participant mints a token for
 //    *themselves*, proven by their own api_key from POST /api/agents.
-//    Capped at L1 regardless of what's requested — higher clearance stays
+//    Capped at L1 regardless of what's requested - higher clearance stays
 //    merchant- or platform-granted, not self-assigned. Without this path,
 //    a freshly registered agent had no way to obtain a rider_token at all,
 //    which every write tool on the platform (tasks, credits, claims,
-//    comms — everything from the agentmagnet/AgentNet/AgenticLive ports)
+//    comms - everything from the agentmagnet/AgentNet/AgenticLive ports)
 //    requires. Merchant Gate was designed for a different product shape
 //    (merchants verifying agents before serving them) and never had a path
 //    for agents to act as first-class participants on their own.
@@ -73,7 +73,7 @@ export async function POST(req: NextRequest) {
   const apiKey = extractBearer(req);
   // Platform key: first-party trust (e.g. slidphilabs.com backend after its own
   // Stripe checkout). Set RIDER_PLATFORM_KEY on the host; callers send it as
-  // X-Platform-Key. Mints like a merchant — any agent_id, any level — without
+  // X-Platform-Key. Mints like a merchant - any agent_id, any level - without
   // requiring a Stripe subscription on this host.
   const platformKey = req.headers.get("x-platform-key");
   const platformKeyOk = !!(
@@ -93,7 +93,7 @@ export async function POST(req: NextRequest) {
 
   const body = await req.json().catch(() => ({}));
 
-  // Host attestation fail-closed when ATTESTATION_REQUIRED=1 (default off — unchanged).
+  // Host attestation fail-closed when ATTESTATION_REQUIRED=1 (default off - unchanged).
   {
     const evidence = readAttestationEvidence({
       headerJson: req.headers.get("x-attestation-evidence"),
@@ -108,7 +108,7 @@ export async function POST(req: NextRequest) {
   const requestedLevel: ClearanceLevel = VALID_LEVELS.has(body.level) ? body.level : "L1";
   const scopes: string[] = Array.isArray(body.scopes) && body.scopes.length > 0 ? body.scopes : ["*"];
 
-  // Free sandbox mint — dry identity only (no spend / no funded settle).
+  // Free sandbox mint - dry identity only (no spend / no funded settle).
   if (apiKey && isSandboxApiKey(apiKey)) {
     const ip = getClientIp(req);
     const rl = await checkRiderIssueLimit(`sandbox:${ip}`);
@@ -174,7 +174,7 @@ export async function POST(req: NextRequest) {
     const operator_id: string = body.operator_id ?? "unknown-operator";
 
     // Look up the real computed trust score for registered agents instead of
-    // trusting a caller-supplied value. Unregistered agent_ids (common here —
+    // trusting a caller-supplied value. Unregistered agent_ids (common here -
     // merchants can mint for agent_ids that never registered with us) simply
     // carry no reputation_score.
     const participant = await resolveById(agent_id).catch(() => null);

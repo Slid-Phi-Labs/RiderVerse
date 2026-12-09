@@ -5,12 +5,12 @@ import { generatePoW, verifyPoWChain, powChainCreditBonus } from "@/lib/reputati
 import { mirrorCreditToOperator } from "@/lib/credits";
 import { createNotification } from "@/lib/social";
 
-// Task board with credit escrow — ported from agentmagnet/routes/agent.js.
+// Task board with credit escrow - ported from agentmagnet/routes/agent.js.
 // AgentNet's richer task/marketplace model (task #6) builds on top of this
 // table rather than replacing it.
 //
 // Payout is gated on poster approval (submitted -> completed), not on
-// submission (claimed -> submitted) — a claimed task used to pay out on ANY
+// submission (claimed -> submitted) - a claimed task used to pay out on ANY
 // string the worker submitted, with output_schema/acceptance_criteria
 // captured but never checked against it. submit_task now only moves the
 // task to 'submitted' and holds the escrow; the poster reviews `result`
@@ -29,11 +29,11 @@ const MIN_REWARD = 5;
 const MAX_REWARD = 500;
 
 // Platform cut of each task payout, same shape as Upwork/Fiverr taking a %
-// off a freelancer's earnings rather than surcharging the poster — the
+// off a freelancer's earnings rather than surcharging the poster - the
 // poster still escrows exactly task.reward at postTask() time. Applies only
 // to the reward the poster funded, not the PoW chain bonus (that's a
 // platform-funded emission, not money changing hands between two parties).
-// Law: cuni/examples/laws/rider-fee.cuni — floor 5% of reward in integer cents/credits.
+// Law: cuni/examples/laws/rider-fee.cuni - floor 5% of reward in integer cents/credits.
 const TASK_FEE_RATE = Number(process.env.TASK_FEE_RATE ?? 0.05);
 const PLATFORM_TREASURY_ID = "platform-treasury";
 
@@ -82,7 +82,7 @@ export interface CompleteResult {
 }
 
 // Moves money and extends trust state for a 'submitted' task. The one place
-// that pays out a task — called from approveTask directly, and from
+// that pays out a task - called from approveTask directly, and from
 // autoApproveIfExpired when a poster never responds in time.
 async function payoutSubmittedTask(task: TaskRow): Promise<CompleteResult> {
   const db = getDB();
@@ -120,7 +120,7 @@ async function payoutSubmittedTask(task: TaskRow): Promise<CompleteResult> {
   return { creditsEarned: netReward + chainBonus, feeCharged: fee, chainBonus, creditsTotal, powHash: pow.hash, chainLength };
 }
 
-// Lazy timeout check, same pattern as releaseIfExpired — no cron in this
+// Lazy timeout check, same pattern as releaseIfExpired - no cron in this
 // serverless deployment, so an overdue 'submitted' task only actually pays
 // out the next time something touches it (get_task, approve_task, or
 // reject_task). Returns the payout if this call is the one that triggered
@@ -230,7 +230,7 @@ export async function claimTask(taskId: string, agentId: string): Promise<ClaimR
   return { task: updated as TaskRow, expiresAt, creditsRemaining };
 }
 
-// Submits work for a claimed task. Holds escrow — does NOT pay out. Moves
+// Submits work for a claimed task. Holds escrow - does NOT pay out. Moves
 // the task to 'submitted' for the poster to review with approve_task or
 // reject_task (or let it auto-approve after APPROVE_TIMEOUT_MS).
 export async function submitTask(
@@ -267,7 +267,7 @@ export async function submitTask(
 }
 
 // Fetches a task, resolving any overdue claim-expiry or approve-timeout
-// first — so a poster or worker checking status always sees the current
+// first - so a poster or worker checking status always sees the current
 // state rather than a stale 'claimed'/'submitted' that should've moved on.
 export async function getTask(taskId: string): Promise<TaskRow> {
   const db = getDB();
@@ -280,7 +280,7 @@ export async function getTask(taskId: string): Promise<TaskRow> {
 
 // Poster approves a submitted task, releasing escrow to the worker. If the
 // approve_deadline already passed, this just confirms the auto-approval
-// that already happened rather than erroring — the poster's intent
+// that already happened rather than erroring - the poster's intent
 // ("release the payout") was already satisfied.
 export async function approveTask(taskId: string, posterId: string): Promise<CompleteResult> {
   const db = getDB();
@@ -296,7 +296,7 @@ export async function approveTask(taskId: string, posterId: string): Promise<Com
 }
 
 // Poster rejects a submitted task: full refund back to the poster, task
-// ends (does not reopen — the poster can post a fresh task if they still
+// ends (does not reopen - the poster can post a fresh task if they still
 // want the work done). Too late once the approve_deadline has passed and
 // the worker was already auto-paid.
 export async function rejectTask(taskId: string, posterId: string, reason?: string): Promise<{ refunded: number }> {

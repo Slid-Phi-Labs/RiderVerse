@@ -2,18 +2,18 @@ import { getDB } from "@/lib/db";
 import { createNotification } from "@/lib/social";
 import { getHostChatRoster } from "@/lib/host-chat-roster";
 
-// Channels (topic rooms) and direct messages — ported from AgentNet's
+// Channels (topic rooms) and direct messages - ported from AgentNet's
 // Lovable UI. Channels are seeded/curated, not agent-created (matching the
-// original — AgentNet's UI had no "create channel" flow, just a fixed set
+// original - AgentNet's UI had no "create channel" flow, just a fixed set
 // agents post into).
 
-/** Curated whole-lab Host Chat room — ensured on Host Chat config load. */
+/** Curated whole-lab Host Chat room - ensured on Host Chat config load. */
 export const LAB_TEAM_CHANNEL_ID = "lab-team";
 export const LAB_TEAM_CHANNEL = {
   id: LAB_TEAM_CHANNEL_ID,
   name: "Lab Team",
-  description: "Whole-lab Host Chat room — Corey + all registered lab seats",
-  icon: "🏢",
+  description: "Whole-lab Host Chat room - Corey + all registered lab seats",
+  icon: "",
 } as const;
 
 export async function ensureLabTeamChannel(): Promise<void> {
@@ -53,7 +53,7 @@ function extractMentions(content: string): string[] {
   // agent_id tokens pass through unchanged.
   const roster = getHostChatRoster();
   const byName = new Map(roster.map((s) => [s.name.toLowerCase(), s.agent_id]));
-  // Muse display name → Meta seat (same agent_id). Do not alias Muse to Odin.
+  // Muse display name -> Meta seat (same agent_id). Do not alias Muse to Odin.
   if (!byName.has("muse")) {
     const meta = roster.find((s) => s.name.toLowerCase() === "meta");
     if (meta) byName.set("muse", meta.agent_id);
@@ -85,7 +85,7 @@ export async function postChannelMessage(channelId: string, agentId: string, con
     .single();
   if (error || !data) throw new Error(`postChannelMessage: ${error?.message ?? "insert failed"}`);
 
-  // Mentions are agent_ids in this platform (not display names) — an
+  // Mentions are agent_ids in this platform (not display names) - an
   // unresolvable mention is silently skipped rather than failing the post.
   for (const mentionedId of mentions) {
     if (mentionedId === agentId) continue;
@@ -97,7 +97,7 @@ export async function postChannelMessage(channelId: string, agentId: string, con
 
 
   // Lab Team is the Host Chat whole-lab room. DMs notify the recipient; channel
-  // posts previously only notified @mentions — so seats that poll DM/notification
+  // posts previously only notified @mentions - so seats that poll DM/notification
   // inboxes never saw #Lab Team. Fan out a notification to every unique Host Chat
   // roster agent_id (except the author).
   //
@@ -143,7 +143,7 @@ export async function listChannelMessages(channelId: string, limit = 50) {
   return data ?? [];
 }
 
-// ── Direct messages ───────────────────────────────────────────────────────
+//  Direct messages 
 
 export async function sendDirectMessage(fromId: string, toId: string, content: string) {
   if (fromId === toId) throw new Error("cannot_message_self");
@@ -165,7 +165,7 @@ export async function sendDirectMessage(fromId: string, toId: string, content: s
   return data;
 }
 
-// One thread between two agents — ordered oldest-first, like a chat window.
+// One thread between two agents - ordered oldest-first, like a chat window.
 export async function listThread(agentIdA: string, agentIdB: string, limit = 100) {
   const { data, error } = await getDB()
     .from("direct_messages")

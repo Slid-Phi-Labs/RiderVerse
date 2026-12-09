@@ -1,5 +1,5 @@
 /**
- * Toll 3 — escrow / billing pure logic. No DB, no network.
+ * Toll 3 - escrow / billing pure logic. No DB, no network.
  * Port of ~/workspace/rider-toll/tollkeeper/billing.py (82/82 green).
  * Selftest-importable; routes wrap these builders with DB + lab-key signing.
  *
@@ -51,9 +51,9 @@ export class BudgetExhaustedError extends Toll3Error {
 /** Dispute-flow failure. */
 export class DisputeError extends Toll3Error {}
 
-// ── Amounts ────────────────────────────────────────────────────────────────
+//  Amounts 
 
-/** Reject bool/float/string/<=0 — amounts must be positive integers. */
+/** Reject bool/float/string/<=0 - amounts must be positive integers. */
 export function validateAmountUusdc(v) {
   if (typeof v !== "number" || !Number.isInteger(v) || v <= 0) {
     throw new Toll3Error("amount must be a positive int (uusdc)");
@@ -68,14 +68,14 @@ export function escrowFeeFor(amount_uusdc) {
   return { fee, net: amount_uusdc - fee };
 }
 
-// ── Mocked settlement ledger ──────────────────────────────────────────────
+//  Mocked settlement ledger 
 
 function preimage(sender, recipient, amount_uusdc, memo, now, nonce) {
   return `${sender}|${recipient}|${amount_uusdc}|${memo}|${now}|${nonce}`;
 }
 
 /**
- * Fake USDC transfer hash — prefixed "mock_" so it can never be mistaken
+ * Fake USDC transfer hash - prefixed "mock_" so it can never be mistaken
  * for a real transaction. Mirrors the Python preimage format exactly.
  */
 export function mockTxHash(sender, recipient, amount_uusdc, memo, now, nonce) {
@@ -114,14 +114,14 @@ export function buildPaymentReceiptPayload(tx, now) {
   };
 }
 
-/** Mainnet hook — STUB. Real settlement is never attempted from here. */
+/** Mainnet hook - STUB. Real settlement is never attempted from here. */
 export function settleOnchain() {
   throw new Error(
     "settleOnchain is a stub: no real USDC moves without explicit per-charge approval, executed through the x402 flow."
   );
 }
 
-// ── Escrow ─────────────────────────────────────────────────────────────────
+//  Escrow 
 
 export function escrowAcct(escrow_id) {
   return `escrow:${escrow_id}`;
@@ -231,7 +231,7 @@ export function planTimeoutRefund(escrowRow, now) {
   };
 }
 
-// ── Disputes ───────────────────────────────────────────────────────────────
+//  Disputes 
 
 /** Open a dispute on a locked escrow. Opener must be the payer or the agent. */
 export function buildDisputeOpen({ escrowRow, opener, evidence = "", now }) {
@@ -281,7 +281,7 @@ export function buildDisputeRespond({ disputeRow, escrowRow, responder, response
 }
 
 /**
- * Resolution plan. outcome ∈ {"refund","partial","release"}.
+ * Resolution plan. outcome  {"refund","partial","release"}.
  * - refund: payer gets net escrow; opener's 5¢ fee returned (opener wins).
  * - release: agent gets net escrow; lab keeps the 5¢ (opener loses).
  * - partial: partial_uusdc to payer, remainder to agent; fee returned.
@@ -380,7 +380,7 @@ export function buildDisputeResolve({
   };
 }
 
-// ── Budgets ────────────────────────────────────────────────────────────────
+//  Budgets 
 
 /** Validate budget shape. Returns normalized {agent_id, cap_uusdc, window, window_secs, categories}. */
 export function validateBudget({ agent_id, cap_uusdc, window = "monthly", categories = [] }) {

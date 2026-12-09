@@ -1,5 +1,5 @@
 /**
- * Rider renewal tokens — automatic, secure renewal for the fixed 15-minute rider.
+ * Rider renewal tokens - automatic, secure renewal for the fixed 15-minute rider.
  *
  * Riders stay 15 minutes, always. There is no expiry knob on this path, by
  * design: a short rider bounds the revocation window, and renewal tokens
@@ -8,12 +8,12 @@
  *
  * Model:
  * - On rider issue, the server also mints an opaque renewal token
- *   (`rrt_` + 192 bits). Only its SHA-256 hash is stored — never the token.
+ *   (`rrt_` + 192 bits). Only its SHA-256 hash is stored - never the token.
  * - POST /api/rider/renew exchanges a renewal token for a fresh 15m rider.
  * - Rotation: every successful renew burns the presented token (status=used)
  *   and issues a new one on the same chain_id.
  * - Reuse detection: presenting an already-rotated token is treated as
- *   compromise — every renewal chain for that agent_id is revoked and the
+ *   compromise - every renewal chain for that agent_id is revoked and the
  *   event is logged (hashes/ids only, never token values).
  * - Revocation: POST /api/rider/renew/revoke kills a token's whole chain.
  *   Outstanding riders die at their own 15m expiry; revocation only stops
@@ -31,7 +31,7 @@ import { getDB } from "@/lib/db";
 import { issueRider, type RiderPayload } from "@/lib/rider";
 
 export const RENEWAL_TOKEN_PREFIX = "rrt_";
-/** Default renewal-token lifetime: 30 days. Server-side env only (RIDER_RENEWAL_TTL_SECONDS) — never user-facing. */
+/** Default renewal-token lifetime: 30 days. Server-side env only (RIDER_RENEWAL_TTL_SECONDS) - never user-facing. */
 export const DEFAULT_RENEWAL_TTL_SECONDS = 30 * 24 * 3600;
 const TABLE = "rider_renewal_tokens";
 
@@ -42,7 +42,7 @@ export interface RenewalRow {
   agent_id: string;
   chain_id: string;
   status: RenewalStatus;
-  /** JSON of Omit<RiderPayload, "jti"> — the claims re-minted on every renew. */
+  /** JSON of Omit<RiderPayload, "jti"> - the claims re-minted on every renew. */
   rider_claims: string;
   issued_at: string;
   expires_at: string;
@@ -125,7 +125,7 @@ async function findRow(tokenHash: string): Promise<RenewalRow | null> {
     try {
       if (timingSafeEqual(Buffer.from(row.token_hash, "utf8"), want)) return row;
     } catch {
-      // length mismatch — not a match
+      // length mismatch - not a match
     }
   }
   return null;
@@ -145,7 +145,7 @@ async function insertRow(row: RenewalRow): Promise<void> {
 /**
  * Single-use consume: marks the token `used` iff it is still `active`.
  * Returns the row on success, null if it was already consumed/revoked/missing.
- * The Postgres path is one atomic UPDATE … WHERE status='active'.
+ * The Postgres path is one atomic UPDATE ... WHERE status='active'.
  */
 async function consumeRow(tokenHash: string): Promise<RenewalRow | null> {
   const usedAt = new Date().toISOString();
@@ -224,7 +224,7 @@ export async function revokeAgentRenewalTokens(agentId: string, reason: string):
 
 /**
  * Mint a renewal token bound to an agent. The rider claims are stored alongside
- * so renew re-issues the *same* credential (level, scopes, operator) — a fresh
+ * so renew re-issues the *same* credential (level, scopes, operator) - a fresh
  * 15m window, not a fresh grant. Pass chainId to continue a rotation chain.
  */
 export async function mintRenewalToken(
@@ -273,7 +273,7 @@ export async function tryMintRenewalToken(
 export interface RenewResult {
   rider: string;
   jti: string;
-  /** Always 900 — riders stay 15 minutes fixed on this path. */
+  /** Always 900 - riders stay 15 minutes fixed on this path. */
   expires_in: number;
   renewal_token: string;
   renewal_expires_in: number;
@@ -297,16 +297,16 @@ export async function redeemRenewalToken(
 
   if (row.status === "used") {
     // Reuse of a rotated token = compromise signal: burn the agent's chains.
-    // Outstanding riders are untouched — they die at their 15m expiry anyway.
+    // Outstanding riders are untouched - they die at their 15m expiry anyway.
     await revokeAgentRenewalTokens(row.agent_id, "reuse_detected");
-    console.error("[rider-renewal] reuse detected — agent renewal chains revoked", {
+    console.error("[rider-renewal] reuse detected - agent renewal chains revoked", {
       agent_id: row.agent_id,
       chain_id: row.chain_id,
     });
     throw new RenewalError(
       "token_reused",
       403,
-      "renewal token already consumed — chain revoked as a compromise precaution"
+      "renewal token already consumed - chain revoked as a compromise precaution"
     );
   }
   if (row.status === "revoked") throw new RenewalError("token_revoked", 403);
@@ -317,10 +317,10 @@ export async function redeemRenewalToken(
 
   const consumed = await consumeRow(tokenHash);
   if (!consumed) {
-    // Lost a consume race — the token is now `used`, so treat the presenter
+    // Lost a consume race - the token is now `used`, so treat the presenter
     // exactly like a reuse: conservative, per the theft-signal contract.
     await revokeAgentRenewalTokens(row.agent_id, "reuse_detected");
-    console.error("[rider-renewal] concurrent reuse detected — agent renewal chains revoked", {
+    console.error("[rider-renewal] concurrent reuse detected - agent renewal chains revoked", {
       agent_id: row.agent_id,
       chain_id: row.chain_id,
     });
@@ -334,7 +334,7 @@ export async function redeemRenewalToken(
     throw new RenewalError("renew_failed", 500, "stored rider claims unreadable");
   }
 
-  // Fixed 15m rider — issueRider's default; no expiry parameter exists here.
+  // Fixed 15m rider - issueRider's default; no expiry parameter exists here.
   const issued = await issueRider(claims);
   const next = await mintRenewalToken(consumed.agent_id, claims, consumed.chain_id);
   return {

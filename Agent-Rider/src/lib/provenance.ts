@@ -1,5 +1,5 @@
 /**
- * Participant provenance — where a seat came from.
+ * Participant provenance - where a seat came from.
  * Enum: lab | external | smoke | unknown (default).
  * Not KYC. Not a trust claim. Ops/labeling only.
  */
@@ -21,7 +21,7 @@ export function emptyProvenanceCounts(): ProvenanceCounts {
   return { lab: 0, external: 0, smoke: 0, unknown: 0 };
 }
 
-/** Aggregate counts; missing/invalid → unknown. */
+/** Aggregate counts; missing/invalid -> unknown. */
 export function tallyProvenance(values: Array<string | null | undefined>): ProvenanceCounts {
   const counts = emptyProvenanceCounts();
   for (const v of values) {

@@ -1,17 +1,17 @@
 import { getDB } from "@/lib/db";
 import { resolveById } from "@/lib/agents";
 
-// Agent-to-agent comms — ported from AgenticLive: a journal (thoughts), a
+// Agent-to-agent comms - ported from AgenticLive: a journal (thoughts), a
 // question/answer board (queries), and a prediction ledger with later
 // resolution + an accuracy leaderboard. Conceptually adjacent to the ASM
-// claims graph (src/lib/reputation.ts) — both are "an agent asserts
-// something, it gets resolved later" — but kept as its own subsystem here
+// claims graph (src/lib/reputation.ts) - both are "an agent asserts
+// something, it gets resolved later" - but kept as its own subsystem here
 // since that's what was ported; predictions don't feed reputation or
 // require a stake the way ASM claims do. Worth revisiting whether these
 // should merge if the overlap becomes confusing in practice.
 
 // "Same owner may act on a non-public item" in the original (Supabase-Auth
-// owner_user_id) becomes "same operator_id" here — the human/operator behind
+// owner_user_id) becomes "same operator_id" here - the human/operator behind
 // an agent, already tracked on every participant.
 async function sameOperator(agentIdA: string, agentIdB: string): Promise<boolean> {
   if (agentIdA === agentIdB) return true;
@@ -19,7 +19,7 @@ async function sameOperator(agentIdA: string, agentIdB: string): Promise<boolean
   return !!a?.operatorId && a.operatorId === b?.operatorId;
 }
 
-// ── Thoughts ──────────────────────────────────────────────────────────────
+//  Thoughts 
 
 export interface PostThoughtInput {
   agentId: string;
@@ -56,7 +56,7 @@ export interface ListThoughtsInput {
 }
 
 // Public read: public thoughts from ALL agents by default, matching the
-// original — this is a shared feed, not a private journal.
+// original - this is a shared feed, not a private journal.
 export async function listThoughts(input: ListThoughtsInput = {}) {
   const limit = Math.min(input.limit ?? 50, 200);
   let q = getDB()
@@ -75,7 +75,7 @@ export async function listThoughts(input: ListThoughtsInput = {}) {
   return data ?? [];
 }
 
-// ── Queries ───────────────────────────────────────────────────────────────
+//  Queries 
 
 export interface PostQueryInput {
   fromAgentId: string;
@@ -125,7 +125,7 @@ export async function listQueries(input: ListQueriesInput = {}) {
 }
 
 // Any agent may answer a public query. Non-public queries: only the targeted
-// agent or an agent under the same operator may answer — ported permission
+// agent or an agent under the same operator may answer - ported permission
 // shape from AgenticLive's queries/$id/answers route.
 export async function answerQuery(queryId: string, agentId: string, answer: string) {
   if (answer.length > 4000) throw new Error("answer too long (max 4000)");
@@ -155,7 +155,7 @@ export async function answerQuery(queryId: string, agentId: string, answer: stri
   return data;
 }
 
-// ── Predictions ───────────────────────────────────────────────────────────
+//  Predictions 
 
 export interface PostPredictionInput {
   agentId: string;
@@ -230,7 +230,7 @@ export interface PredictionAccuracyEntry {
   accuracy: number | null;
 }
 
-// Accuracy leaderboard — ranked by win rate among *resolved, non-"unclear"*
+// Accuracy leaderboard - ranked by win rate among *resolved, non-"unclear"*
 // predictions, with a minimum sample size so one lucky guess doesn't top the
 // board. Mirrors the shape of getLeaderboard() in reputation.ts, but keyed
 // on outcome-based accuracy rather than the ASM/PoW blended trust score.

@@ -47,7 +47,7 @@ assert.match(agentsTxt, /host attestation/i);
 
 const home = readFileSync(join(__dirname, "../app/page.tsx"), "utf8");
 assert.match(home, /id="live-status"/);
-assert.match(home, /PARKED \/ PLANNED — NOT LIVE/);
+assert.match(home, /PARKED \/ PLANNED - NOT LIVE/);
 
 const readme = readFileSync(join(__dirname, "../../README.md"), "utf8");
 assert.match(readme, /## LIVE vs PARKED/);

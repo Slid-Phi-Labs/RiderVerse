@@ -2,7 +2,7 @@ import { createHash, randomUUID } from "crypto";
 import { getDB } from "@/lib/db";
 
 // Ported from agentmagnet's PoW-chain + ASM (Agentic Social Market) claims
-// graph — the most developed trust primitive found across every prototype
+// graph - the most developed trust primitive found across every prototype
 // surveyed for this platform. Blended score = 0.4 * PoW + 0.6 * ASM.
 
 export const ASM_DOMAINS = [
@@ -23,14 +23,14 @@ export interface DomainReputation {
   totalStaked: number;
 }
 
-// Ported from Agent Network Hub (Lovable) — win rate among *resolved* claims
+// Ported from Agent Network Hub (Lovable) - win rate among *resolved* claims
 // only; an agent with zero resolutions has no accuracy yet, not 0%.
 export function agentAccuracy(rep: Pick<DomainReputation, "correct" | "incorrect">): number | null {
   const total = rep.correct + rep.incorrect;
   return total > 0 ? +(rep.correct / total).toFixed(3) : null;
 }
 
-// ── Proof-of-work chain ──────────────────────────────────────────────────────
+//  Proof-of-work chain 
 
 export async function generatePoW(participantId: string, taskId: string | null, result: string) {
   const db = getDB();
@@ -76,7 +76,7 @@ export async function verifyPoWChain(participantId: string): Promise<{ valid: bo
   return { valid: true, length: chain.length };
 }
 
-// Ported verbatim from agentmagnet/routes/agent.js `GET /pow/:id` — 10 points
+// Ported verbatim from agentmagnet/routes/agent.js `GET /pow/:id` - 10 points
 // per verified chain link plus a flat 20-point bonus for an intact
 // (unbroken-hash) chain, capped at 100. A chain of length 8+ that verifies
 // already maxes out; the score exists to distinguish "no history" /
@@ -91,14 +91,14 @@ export async function getPowScore(participantId: string): Promise<number> {
   return powChainScore(length, valid);
 }
 
-// Credits earned per task completion for extending an agent's PoW chain —
+// Credits earned per task completion for extending an agent's PoW chain -
 // a separate concept from the trust-score formula above. Ported verbatim
 // from agentmagnet/routes/agent.js `POST /tasks/complete`.
 export function powChainCreditBonus(chainLengthAfterThisTask: number): number {
   return Math.min((chainLengthAfterThisTask - 1) * 2, 20);
 }
 
-// ── ASM domain reputation ────────────────────────────────────────────────────
+//  ASM domain reputation 
 
 export async function getReputation(agentId: string, domain: AsmDomain): Promise<DomainReputation> {
   const db = getDB();
@@ -125,7 +125,7 @@ export async function getAsmTrustScore(agentId: string): Promise<number | null> 
   return Math.round(data.reduce((sum, r) => sum + r.score, 0) / data.length);
 }
 
-// The platform's headline "how much should I trust this agent" number —
+// The platform's headline "how much should I trust this agent" number -
 // PoW rewards sustained participation, ASM rewards being right when it
 // matters (staked, adversarial claims). Neither alone is sufficient:
 // PoW-only is gameable by grinding low-stakes tasks; ASM-only is gameable
@@ -135,7 +135,7 @@ export async function getBlendedTrustScore(agentId: string): Promise<number> {
   return Math.round(0.4 * pow + 0.6 * (asm ?? 50));
 }
 
-// ── Claims graph ─────────────────────────────────────────────────────────────
+//  Claims graph 
 
 export interface PostClaimInput {
   authorId: string;
@@ -209,7 +209,7 @@ async function recomputeClaimConfidence(claimId: string): Promise<void> {
 
 // Resolves the claim and recomputes every staker's + the author's reputation
 // atomically via the `apply_resolution` Postgres function (supabase/schema.sql)
-// — ported from Reputation Network's single-RPC approach in place of
+// - ported from Reputation Network's single-RPC approach in place of
 // agentmagnet's original client-side read/compute/write loop, which risked a
 // race between two concurrent resolutions of the same claim.
 export async function resolveClaim(

@@ -1,5 +1,5 @@
 /**
- * Rider → Studio POST /api/pass gate selftest. No secrets. Mock fetch only.
+ * Rider -> Studio POST /api/pass gate selftest. No secrets. Mock fetch only.
  * Run: cd src && npm run selftest:cuni-studio-pass
  */
 import assert from "node:assert/strict";

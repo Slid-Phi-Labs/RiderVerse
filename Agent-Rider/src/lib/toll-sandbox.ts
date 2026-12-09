@@ -1,8 +1,8 @@
 /**
- * Toll-gate corruption sandbox — Next.js adapter.
+ * Toll-gate corruption sandbox - Next.js adapter.
  *
  * Public demo credential: TOLL_SANDBOX_DEMO_KEY (default "sk_sandbox_demo",
- * documented in SANDBOX.md). Presenting it as `Authorization: Bearer …` or
+ * documented in SANDBOX.md). Presenting it as `Authorization: Bearer ...` or
  * `X-Merchant-Key` routes the request into the sandbox handlers below, which
  * run the FULL validation pipeline with ZERO side effects:
  *   - no DB writes (no attestation rows, no meter rows)
@@ -54,7 +54,7 @@ function sandboxJson(out: { http_status?: number; [k: string]: unknown }) {
   );
 }
 
-// ── v1: rider-JWT verify ────────────────────────────────────────────────
+//  v1: rider-JWT verify 
 
 export async function sandboxV1(req: NextRequest) {
   const body = await req.json().catch(() => ({}));
@@ -72,13 +72,13 @@ export async function sandboxV1(req: NextRequest) {
   return sandboxJson(out);
 }
 
-// ── v4: delegation-grant check ──────────────────────────────────────────
+//  v4: delegation-grant check 
 
 export async function sandboxV4(req: NextRequest) {
   const body = await req.json().catch(() => ({}));
   const now = Math.floor(Date.now() / 1000);
 
-  // Phase 1 — pure: input shape + envelope signature.
+  // Phase 1 - pure: input shape + envelope signature.
   const pre = sandboxV4Verify({
     grant_envelope: body.grant_envelope,
     jwks: body.jwks,
@@ -93,7 +93,7 @@ export async function sandboxV4(req: NextRequest) {
   const payload = pre.payload as { grant_id?: unknown };
   const grant_id = typeof payload.grant_id === "string" ? payload.grant_id : "unknown";
 
-  // Phase 2 — read-only DB lookups, fail closed exactly like the live route.
+  // Phase 2 - read-only DB lookups, fail closed exactly like the live route.
   // No writes happen anywhere in this handler.
   let db;
   try {
@@ -149,7 +149,7 @@ export async function sandboxV4(req: NextRequest) {
     });
   }
 
-  // Phase 3 — pure grant policy.
+  // Phase 3 - pure grant policy.
   const out = sandboxV4Policy({
     payload: pre.payload as Record<string, unknown>,
     action: body.action,
@@ -164,17 +164,17 @@ export async function sandboxV4(req: NextRequest) {
   return sandboxJson(out);
 }
 
-// ── v5: exactness check ─────────────────────────────────────────────────
+//  v5: exactness check 
 
 export async function sandboxV5(req: NextRequest) {
   const body = await req.json().catch(() => null);
-  // Fully pure — the live pipeline has no DB reads either. No attestation
+  // Fully pure - the live pipeline has no DB reads either. No attestation
   // is signed or stored here; the decision is the whole product.
   const out = sandboxV5Decide({ artifact: body?.artifact, claim: body?.claim });
   return sandboxJson(out);
 }
 
-// ── Toll Tools: generic sandbox branch ──────────────────────────────────
+//  Toll Tools: generic sandbox branch 
 // Each tool route calls sandboxTool(req, "<tool-name>", validateFn) when the
 // request carries the demo key. The validator is the SAME function the live
 // route uses (imported from the wave's core module), so sandbox and live
@@ -202,7 +202,7 @@ export async function sandboxTool(
       http_status: 400,
     });
   }
-  // NOTE: explicit `=== false` — the project tsconfig has strict:false,
+  // NOTE: explicit `=== false` - the project tsconfig has strict:false,
   // under which `!v.ok` does not narrow the discriminated union.
   if (v.ok === false) {
     return sandboxJson({

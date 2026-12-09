@@ -1,5 +1,5 @@
 /**
- * Toll 1 + Toll 2 feature flags — default OFF.
+ * Toll 1 + Toll 2 feature flags - default OFF.
  * Live only when env is explicitly "1" or "true" (case-insensitive).
  * Do not flip LIVE in this PR; CoS greens a separate smoke before ops sets these.
  */
@@ -46,36 +46,36 @@ export const TOLL2_LOOKUP_OFF_BODY = {
 export const TOLL2_PROMOTE_OFF_BODY = {
   error: "toll2_promote_off" as const,
   live: false as const,
-  hint: "TOLL2_PROMOTE_LIVE is off (default). When on, needs STRIPE_CAPABILITY_PROMOTE_PRICE_ID — returns Stripe Checkout $9/mo per capability.",
+  hint: "TOLL2_PROMOTE_LIVE is off (default). When on, needs STRIPE_CAPABILITY_PROMOTE_PRICE_ID - returns Stripe Checkout $9/mo per capability.",
   metered_path: "POST /api/toll/v2/promote",
   price_usd_mo_when_live: 9,
 };
 
-// ── Tollkeeper Tolls 3–7 (dark; default OFF) ────────────────────────────────
+//  Tollkeeper Tolls 3-7 (dark; default OFF) 
 // Same convention: env "1"/"true" flips live. Do not flip LIVE in this PR;
 // CoS greens a separate smoke before ops sets these.
 
-/** Toll 3 — escrow lock/release. Default OFF. */
+/** Toll 3 - escrow lock/release. Default OFF. */
 export function isToll3EscrowLive(): boolean {
   return envFlagOn("TOLL3_ESCROW_LIVE");
 }
 
-/** Toll 4 — Warrant-compatible grant issue/check. Default OFF. */
+/** Toll 4 - Warrant-compatible grant issue/check. Default OFF. */
 export function isToll4GrantsLive(): boolean {
   return envFlagOn("TOLL4_GRANTS_LIVE");
 }
 
-/** Toll 5 — exactness attestation check. Default OFF. */
+/** Toll 5 - exactness attestation check. Default OFF. */
 export function isToll5CheckLive(): boolean {
   return envFlagOn("TOLL5_CHECK_LIVE");
 }
 
-/** Toll 6 — bond stake/slash. Default OFF. */
+/** Toll 6 - bond stake/slash. Default OFF. */
 export function isToll6BondsLive(): boolean {
   return envFlagOn("TOLL6_BONDS_LIVE");
 }
 
-/** Toll 7 — portable-memory hosted transfer. Default OFF. */
+/** Toll 7 - portable-memory hosted transfer. Default OFF. */
 export function isToll7MemoryLive(): boolean {
   return envFlagOn("TOLL7_MEMORY_LIVE");
 }

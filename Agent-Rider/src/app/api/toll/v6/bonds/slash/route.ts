@@ -26,24 +26,24 @@ import {
 } from "@/lib/toll-6-core.mjs";
 
 /**
- * Toll 6 — bond slash. REAL USDC settlement on Base.
+ * Toll 6 - bond slash. REAL USDC settlement on Base.
  *
  * Body: {bond_id, trigger, evidence_envelope}.
  * The evidence envelope must be a lab-signed attestation whose type/verdict
  * matches the trigger (see TRIGGER_ATTESTATION in toll-6-core.mjs) and which
  * references this bond. On success the bond wallet sends the slashed amount
  * in real Base USDC to the evidence pay_to address (or the lab recourse
- * wallet) via AwLPay — idempotent, so retries and crash recovery can never
+ * wallet) via AwLPay - idempotent, so retries and crash recovery can never
  * double-slash.
  *
  * Safety rules:
  * - Bonds staked before real settlement (no deposit_tx_hash) can NEVER move
- *   real money → 409 bond_predates_real_settlement.
+ *   real money -> 409 bond_predates_real_settlement.
  * - The slash recipient must be a real Base address: evidence pay_to, else
  *   TOLL_RECOURSE_WALLET (fail closed when neither is payable).
  *
- * Flag TOLL6_BONDS_LIVE default OFF → 503 toll6_bonds_off.
- * Slashes are not metered — only the stake (1%) and the audit export (5¢) are.
+ * Flag TOLL6_BONDS_LIVE default OFF -> 503 toll6_bonds_off.
+ * Slashes are not metered - only the stake (1%) and the audit export (5¢) are.
  * Fail closed throughout: bad evidence or a non-active bond is refused.
  */
 
@@ -122,7 +122,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  // Mock-era bonds never received real deposits — real money must never
+  // Mock-era bonds never received real deposits - real money must never
   // move against them.
   if (!bond.deposit_tx_hash) {
     return NextResponse.json(
@@ -164,7 +164,7 @@ export async function POST(req: NextRequest) {
   }
 
   // Recipient must be a real Base address: evidence pay_to when payable,
-  // else the lab recourse wallet. Fail closed — slashed funds must land
+  // else the lab recourse wallet. Fail closed - slashed funds must land
   // somewhere real, never nowhere.
   let recipient: string;
   const payTo = evidencePayload.pay_to;
@@ -243,7 +243,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  // Append-only chain transfer log — fail open; the chain tx is the truth.
+  // Append-only chain transfer log - fail open; the chain tx is the truth.
   try {
     await db.from("toll_chain_transfers").insert({
       kind: "slash",

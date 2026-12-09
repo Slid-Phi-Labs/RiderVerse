@@ -1,4 +1,4 @@
-# RiderXL — Identity + Permission Core: API Summary
+# RiderXL - Identity + Permission Core: API Summary
 
 For workers 2 and 3. Import from the single module:
 
@@ -8,15 +8,15 @@ sys.path.insert(0, "/home/hatch/workspace/group-agent/identity")  # adjust to yo
 import core
 ```
 
-Product name (LOCKED): **RiderXL** — `core.PRODUCT_NAME`. The RiderXL group
+Product name (LOCKED): **RiderXL** - `core.PRODUCT_NAME`. The RiderXL group
 agent acts only under its own group seat.
 
 ## Functions
 
 | Function | Signature | Returns |
 |---|---|---|
-| `issue_group_seat` | `(label="RiderXL", group_id="riderxl") -> Seat` | RiderXL group seat (own keypair, `kind="group"`, id `g-…`) |
-| `issue_personal_seat` | `(label) -> Seat` | personal seat stand-in (test users: `"corey"`, `"guest1"`, `"guest2"`); `kind="personal"`, id `p-…` |
+| `issue_group_seat` | `(label="RiderXL", group_id="riderxl") -> Seat` | RiderXL group seat (own keypair, `kind="group"`, id `g-...`) |
+| `issue_personal_seat` | `(label) -> Seat` | personal seat stand-in (test users: `"corey"`, `"guest1"`, `"guest2"`); `kind="personal"`, id `p-...` |
 | `get_seat` | `(agent_id) -> Seat \| None` | seat lookup |
 | `grant` | `(grantor_seat, grantee_agent_id, scope, ttl_seconds=3600) -> dict` | signed + Chamber-sealed grant (deep copy). Raises `ValueError` on unknown scope / unknown grantee / non-personal grantor / non-group grantee |
 | `verify_grant` | `(grant) -> bool` | True iff authentic + sealed + fresh + unrevoked; **never raises** |
@@ -24,7 +24,7 @@ agent acts only under its own group seat.
 | `set_trust` | `(user_id, group_id, trusted) -> None` | record per-user per-group trust (default False) |
 | `is_trusted` | `(user_id, group_id) -> bool` | explicit-trust check |
 | `link_personal_agent` | `(group_id, user_seat) -> bool` | True only if trusted; RiderXL calls this before touching user data |
-| `check_access` | `(group_agent_id, user_id, action, scope) -> bool` | **the silo gate** — True only if a valid, unexpired, unrevoked grant covers `(user_id, action, scope)` |
+| `check_access` | `(group_agent_id, user_id, action, scope) -> bool` | **the silo gate** - True only if a valid, unexpired, unrevoked grant covers `(user_id, action, scope)` |
 | `known_scopes` | `() -> list` | sorted list of scopes |
 | `reset` | `() -> None` | clear all registries (tests) |
 
@@ -36,7 +36,7 @@ the human label. `group_agent_id` is the RiderXL seat's `agent_id`.
 `{"chat:read", "chat:write", "spend:propose", "spend:approve"}`
 
 `check_access(group_agent_id, user_id, action, scope)` builds the required
-permission as `f"{scope}:{action}"` — e.g. `check_access(g, u, "read", "chat")`
+permission as `f"{scope}:{action}"` - e.g. `check_access(g, u, "read", "chat")`
 requires a grant with scope `"chat:read"`. Match is exact; unknown scopes are
 refused. Trust (`is_trusted`) is checked inside `check_access` too.
 
@@ -77,7 +77,7 @@ refused. Trust (`is_trusted`) is checked inside `check_access` too.
 
 ## Trust record
 
-`{user_id: {group_id: bool}}` — unset means False. Managed via
+`{user_id: {group_id: bool}}` - unset means False. Managed via
 `set_trust()` / `is_trusted()`.
 
 ## Worked example
@@ -96,7 +96,7 @@ assert core.link_personal_agent("riderxl", corey)
 # 3. Permission grant (Corey's key signs; never stored/logged)
 g = core.grant(corey, riderxl.agent_id, "chat:read", ttl_seconds=3600)
 
-# 4. Silo gate — the only check before touching Corey's data
+# 4. Silo gate - the only check before touching Corey's data
 assert core.check_access(riderxl.agent_id, corey.agent_id, "read", "chat")
 assert not core.check_access(riderxl.agent_id, corey.agent_id, "write", "chat")
 
@@ -111,4 +111,4 @@ assert not core.check_access(riderxl.agent_id, corey.agent_id, "read", "chat")
 `core.audit(event, detail)` appends JSONL to `identity/audit.jsonl`.
 Events: `seat.issued`, `grant.issued`, `grant.revoked`, `revoke.failed`,
 `trust.set`, `link.ok`, `link.refused`, `access.allowed`, `access.denied`.
-Public ids and timestamps only — no private material.
+Public ids and timestamps only - no private material.

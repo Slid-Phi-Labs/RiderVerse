@@ -1,5 +1,5 @@
 /**
- * Toll 1 + Toll 2 — flag-off honesty, capability schema, L0 excluded from verified lookup.
+ * Toll 1 + Toll 2 - flag-off honesty, capability schema, L0 excluded from verified lookup.
  * No network, no secrets. Run: cd src && npm run selftest:toll-1-2
  */
 import assert from "node:assert/strict";
@@ -19,7 +19,7 @@ import {
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "../..");
 
-// ── Flags default OFF ──────────────────────────────────────────────────────
+//  Flags default OFF 
 assert.equal(isToll1MeterLive({}), false);
 assert.equal(isToll1MeterLive({ TOLL1_METER_LIVE: "" }), false);
 assert.equal(isToll1MeterLive({ TOLL1_METER_LIVE: "0" }), false);
@@ -30,7 +30,7 @@ assert.equal(isToll2LookupLive({}), false);
 assert.equal(isToll2PromoteLive({}), false);
 assert.equal(isToll2PromoteLive({ TOLL2_PROMOTE_LIVE: "true" }), true);
 
-// ── Route sources: 503 + error codes when flag off ─────────────────────────
+//  Route sources: 503 + error codes when flag off 
 const toll1 = readFileSync(join(__dirname, "../app/api/toll/v1/verify/route.ts"), "utf8");
 assert.match(toll1, /isToll1MeterLive/);
 assert.match(toll1, /toll1_meter_off|TOLL1_OFF_BODY/);
@@ -67,7 +67,7 @@ assert.match(freeVerify, /verifyRider/);
 const discovery = readFileSync(join(__dirname, "../app/api/discovery/route.ts"), "utf8");
 assert.doesNotMatch(discovery, /TOLL2_LOOKUP|reportCapabilityLookup/);
 
-// ── Schema validation ──────────────────────────────────────────────────────
+//  Schema validation 
 assert.equal(validateCapabilityUpsert(null).ok, false);
 assert.equal(validateCapabilityUpsert({}).ok, false);
 assert.equal(validateCapabilityUpsert({ agent_id: "a1" }).ok, false);
@@ -113,7 +113,7 @@ const mismatch = validateCapabilityUpsert({
 assert.equal(mismatch.ok, false);
 assert.equal(mismatch.error, "evidence_mismatch");
 
-// ── Evidence filter: L0 excluded from verified_only results ────────────────
+//  Evidence filter: L0 excluded from verified_only results 
 const caps = [
   {
     capability_id: "cap_l0",
@@ -174,7 +174,7 @@ const withL0 = filterAndRankCapabilities(caps, {
 });
 assert.ok(withL0.some((m) => m.capability_id === "cap_l0" && m.verified === false));
 
-// ── JSON schema + SQL + docs present ───────────────────────────────────────
+//  JSON schema + SQL + docs present 
 const schema = JSON.parse(readFileSync(join(root, "schemas/capability.schema.json"), "utf8"));
 assert.deepEqual(schema.properties.trust.properties.evidence_level.enum, [
   "L0_self",

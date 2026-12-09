@@ -1,4 +1,4 @@
-"""RiderXL mock AwLPay client — lab-only spend rail for the group-agent prototype.
+"""RiderXL mock AwLPay client - lab-only spend rail for the group-agent prototype.
 
 MOCK ONLY. Zero real money. This module never touches the network, never
 signs a real transaction, and every dict it returns carries "mode": "MOCK"
@@ -7,7 +7,7 @@ and "network": "none".
 Fee math mirrors the real FeeManager tiers exactly: it imports
 ~/workspace/awlpay/server/fees.py and uses its calculate_fees() verbatim.
 If that file is ever unavailable, it falls back to the locked Free-tier
-formula (amount_cents // 100 + 25) — Corey's 2026-09-27 lock: Free = 1.0%
+formula (amount_cents // 100 + 25) - Corey's 2026-09-27 lock: Free = 1.0%
 + $0.25/tx, integer cents, no floats.
 """
 
@@ -37,7 +37,7 @@ except (ImportError, ModuleNotFoundError, FileNotFoundError) as _e:
     # signature change) in fees.py and drift fee math without a trace.
     import sys as _sys
     _sys.stderr.write(
-        "mock_awlpay: real fees.py unavailable (%s) — using hardcoded "
+        "mock_awlpay: real fees.py unavailable (%s) - using hardcoded "
         "fallback fee formula. Fee math MUST be re-verified against the "
         "real module before any non-mock use.\n" % _e)
     FREE, PRO, L33T = 0, 1, 2
@@ -73,7 +73,7 @@ class QuoteRefused(Exception):
 
 
 def usd_to_cents(amount_usd) -> int:
-    """Exact Decimal conversion — no float cents ambiguity."""
+    """Exact Decimal conversion - no float cents ambiguity."""
     d = Decimal(str(amount_usd)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
     return int(d * 100)
 
@@ -108,7 +108,7 @@ class MockAwlPayClient:
             "product": PRODUCT,
             "mode": MOCK_MODE,
             "network": MOCK_NETWORK,
-            "label": "RiderXL MOCK QUOTE — no real money, no chain interaction",
+            "label": "RiderXL MOCK QUOTE - no real money, no chain interaction",
             "amount_cents": amount_cents,
             "amount_usd": "%.2f" % (amount_cents / 100),
             "rail": rail_norm,
@@ -131,7 +131,7 @@ class MockAwlPayClient:
             "product": PRODUCT,
             "mode": MOCK_MODE,
             "network": MOCK_NETWORK,
-            "label": "RiderXL MOCK RECEIPT — no real money moved, "
+            "label": "RiderXL MOCK RECEIPT - no real money moved, "
                      "no chain broadcast",
             "mock_tx_id": tx_id,
             "description": description,

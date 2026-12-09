@@ -1,12 +1,12 @@
 /**
- * Narrow warrant — spend may only shrink.
+ * Narrow warrant - spend may only shrink.
  *
  * Lab-owned. Biscuit's idea (offline attenuation, never widen), our token.
  * Authority names an agent and a cap in integer cents. Each hop must lower
  * max_cents and not extend until. Delegatee presents the full chain; stripping
  * to an earlier hop would impersonate that hop's agent_id, which they are not.
  *
- * Law: cuni/examples/laws/spend-control.cuni — amount <= cap.
+ * Law: cuni/examples/laws/spend-control.cuni - amount <= cap.
  */
 
 export type WarrantBody = {
@@ -97,7 +97,7 @@ export function verifyWarrant(
   }
 }
 
-/** Remaining cap in integer cents — spend-control.cuni. */
+/** Remaining cap in integer cents - spend-control.cuni. */
 export function remainingCents(w: Warrant): number {
   const v = verifyWarrant(w);
   return v.ok ? v.body.max_cents : 0;

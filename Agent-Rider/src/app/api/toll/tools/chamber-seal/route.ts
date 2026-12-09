@@ -18,17 +18,17 @@ import {
 } from "@/lib/toll-tools-wave3.mjs";
 
 /**
- * Tool — Chamber-sealed envelope ($0.02 per seal, 20,000 µUSDC).
+ * Tool - Chamber-sealed envelope ($0.02 per seal, 20,000 µUSDC).
  * POST /api/toll/tools/chamber-seal { payload: object }
- * → seals sha256(canonical JSON of payload) in a Chamber envelope signed
+ * -> seals sha256(canonical JSON of payload) in a Chamber envelope signed
  * with CHAMBER_SIGNING_KEY (ES256 P-256 PKCS8 PEM). The envelope is
  * returned AND wrapped in the standard toll receipt (detail.chamber_envelope).
  *
  * FAILS CLOSED: without CHAMBER_SIGNING_KEY installed this tool returns
- * 503 chamber_key_unavailable — expected in production until Corey
+ * 503 chamber_key_unavailable - expected in production until Corey
  * approves installing the chamber key as a Fly secret. It never fakes
  * a seal. Key material is never logged.
- * Flag TOLL_TOOLS_LIVE default OFF → 503 (no state).
+ * Flag TOLL_TOOLS_LIVE default OFF -> 503 (no state).
  */
 
 const TOOL = "chamber-seal" as const;
@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(TOLL_TOOLS_OFF_BODY, { status: 503, headers: TOOL_CORS_HEADERS });
   }
 
-  // Corruption sandbox: demo key runs input validation only — no sign,
+  // Corruption sandbox: demo key runs input validation only - no sign,
   // no meter, no key access, no side effects.
   if (isSandboxRequest(req)) {
     return sandboxTool(req, TOOL, (body: unknown): ToolValidateResult => {

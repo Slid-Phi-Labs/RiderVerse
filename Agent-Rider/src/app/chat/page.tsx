@@ -52,7 +52,7 @@ function saveRiderCache(cache: RiderCache) {
 }
 
 function shortId(id: string) {
-  return id.length > 8 ? `${id.slice(0, 8)}…` : id;
+  return id.length > 8 ? `${id.slice(0, 8)}...` : id;
 }
 
 function applyConfig(
@@ -115,7 +115,7 @@ export default function ChatPage() {
   const useProxy = hasServerKey;
   const headerTitle = selectedRoom?.name ?? selectedSeat?.name ?? "Chat";
   const headerSub = selectedRoom
-    ? selectedRoom.description ?? `channel · ${selectedRoom.id}`
+    ? selectedRoom.description ?? `channel | ${selectedRoom.id}`
     : selectedSeat?.agent_id ?? "";
 
   useEffect(() => {
@@ -305,7 +305,7 @@ export default function ChatPage() {
     const content = draft.trim();
     if (!content || !selection) return;
     setBusy(true);
-    setStatus("Sending…");
+    setStatus("Sending...");
     try {
       let res: Response;
       if (selection.kind === "channel") {
@@ -382,7 +382,7 @@ export default function ChatPage() {
   if (checking) {
     return (
       <main style={{ ...shell, alignItems: "center", justifyContent: "center" }}>
-        <p style={{ color: "var(--muted)" }}>Loading…</p>
+        <p style={{ color: "var(--muted)" }}>Loading...</p>
       </main>
     );
   }
@@ -501,7 +501,7 @@ export default function ChatPage() {
         >
           <p style={{ margin: 0, fontSize: 14, color: "var(--muted)" }}>
             Server has no HOST_CHAT_API_KEY. Paste your Host API key once for this browser session (kept in memory
-            only — set the Fly secret for production). Channel rooms still load read-only without a key; paste to post.
+            only - set the Fly secret for production). Channel rooms still load read-only without a key; paste to post.
           </p>
           <label style={{ fontSize: 14, color: "var(--muted)" }}>
             API key
@@ -614,7 +614,7 @@ export default function ChatPage() {
             {messages.length === 0 ? (
               <p style={{ color: "var(--muted)", fontSize: 14, margin: "auto" }}>
                 {selection?.kind === "channel"
-                  ? "No messages yet. Whole-lab room — every roster seat is notified on post (Odin included). Agents: get_notifications or get_channel_messages."
+                  ? "No messages yet. Whole-lab room - every roster seat is notified on post (Odin included). Agents: get_notifications or get_channel_messages."
                   : "No messages yet."}
               </p>
             ) : (
@@ -633,7 +633,7 @@ export default function ChatPage() {
                     }}
                   >
                     <div style={{ fontSize: 11, color: "var(--muted)", marginBottom: 4, fontFamily: "var(--font-mono)" }}>
-                      {shortId(m.from_agent_id)} · {formatTime(m.created_at)}
+                      {shortId(m.from_agent_id)} | {formatTime(m.created_at)}
                     </div>
                     <div style={{ whiteSpace: "pre-wrap", wordBreak: "break-word", fontSize: 14 }}>{m.content}</div>
                   </div>
@@ -675,7 +675,7 @@ export default function ChatPage() {
             <input
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
-              placeholder={selection?.kind === "channel" ? "Message #Lab Team…" : "Message…"}
+              placeholder={selection?.kind === "channel" ? "Message #Lab Team..." : "Message..."}
               disabled={(needPaste && selection?.kind === "dm") || busy}
               style={{ ...inputStyle, marginTop: 0, flex: 1 }}
             />

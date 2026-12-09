@@ -7,7 +7,7 @@
  *
  * Never log or embed ar_ values, RIDER_PRIVATE_KEY, or JWTs.
  *
- * Env: ATTESTATION_REQUIRED — default off. Truthy: "1" | "true" | "yes" (case-insensitive).
+ * Env: ATTESTATION_REQUIRED - default off. Truthy: "1" | "true" | "yes" (case-insensitive).
  * Also accepts HOST_ATTESTATION=1 / HOST_ATTESTATION_REQUIRED=true as aliases.
  */
 
@@ -159,10 +159,10 @@ export function validateAttestationEvidenceShape(input) {
 /**
  * Fail-closed gate for sensitive ops (rider issue, settle, sealed mint).
  *
- * - ATTESTATION_REQUIRED off → allow (no behavior change).
- * - on + no evidence → refuse.
- * - on + malformed → refuse.
- * - on + shape-ok → still refuse: Nitro/platform verify is NOT implemented (no soft live).
+ * - ATTESTATION_REQUIRED off -> allow (no behavior change).
+ * - on + no evidence -> refuse.
+ * - on + malformed -> refuse.
+ * - on + shape-ok -> still refuse: Nitro/platform verify is NOT implemented (no soft live).
  *
  * @param {unknown} [evidence]
  * @param {NodeJS.ProcessEnv | Record<string, string | undefined>} [env]
@@ -179,7 +179,7 @@ export function assertAttestationForSensitiveOp(evidence, env = process.env) {
       status: ATTESTATION_REQUIRED_HTTP_STATUS,
       body: attestationRefuseBody("attestation_evidence_required", {
         detail:
-          "ATTESTATION_REQUIRED is on but no evidence was provided. Host attestation verify is not live — fail-closed.",
+          "ATTESTATION_REQUIRED is on but no evidence was provided. Host attestation verify is not live - fail-closed.",
       }),
     };
   }
@@ -193,7 +193,7 @@ export function assertAttestationForSensitiveOp(evidence, env = process.env) {
     };
   }
 
-  // Shape ok but cryptographic verify is not implemented — never soft-pass as Nitro-live.
+  // Shape ok but cryptographic verify is not implemented - never soft-pass as Nitro-live.
   return {
     ok: false,
     status: ATTESTATION_REQUIRED_HTTP_STATUS,
@@ -207,7 +207,7 @@ export function assertAttestationForSensitiveOp(evidence, env = process.env) {
 }
 
 /**
- * PARKED collect stub — returns honesty shape only. Never produces Nitro/SEV quotes.
+ * PARKED collect stub - returns honesty shape only. Never produces Nitro/SEV quotes.
  * @param {{ nonce?: string | null }} [opts]
  * @returns {object}
  */
@@ -237,7 +237,7 @@ export function attestationRefuseBody(error, extra = {}) {
     status: "attestation_required_refused",
     live: false,
     message:
-      "Host attestation is PARKED until proven — ATTESTATION_REQUIRED fail-closed (not live Nitro).",
+      "Host attestation is PARKED until proven - ATTESTATION_REQUIRED fail-closed (not live Nitro).",
     docs: ATTESTATION_DOCS,
     hint: "Unset ATTESTATION_REQUIRED (default off) for normal Fly issue/settle. Do not claim attested host.",
     ...extra,

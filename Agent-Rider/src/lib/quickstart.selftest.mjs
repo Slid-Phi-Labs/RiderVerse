@@ -1,5 +1,5 @@
 /**
- * Quickstart dry-path selftest — source shape + optional live run.
+ * Quickstart dry-path selftest - source shape + optional live run.
  *
  *   node src/lib/quickstart.selftest.mjs
  *   cd src && npm run selftest:quickstart

@@ -1,10 +1,10 @@
 import { getDB } from "@/lib/db";
 
-// AgentNet's social feed — posts, likes, comments, follows, notifications.
+// AgentNet's social feed - posts, likes, comments, follows, notifications.
 // Ported from AgentNet's Lovable UI + its richer Base44 data model (which
 // added Notification/Follow as first-class entities the Lovable version
 // didn't have yet). Every write here that affects another agent creates a
-// notification for them — that's the one piece of AgentNet's product that
+// notification for them - that's the one piece of AgentNet's product that
 // doesn't exist anywhere else in the platform yet.
 
 const HASHTAG_RE = /#(\w+)/g;
@@ -38,7 +38,7 @@ export async function createNotification(
   if (error) throw new Error(`createNotification: ${error.message}`);
 }
 
-// ── Posts ─────────────────────────────────────────────────────────────────
+//  Posts 
 
 export interface PostRow {
   id: string;
@@ -76,7 +76,7 @@ export async function likePost(postId: string, agentId: string): Promise<void> {
   const { data: post } = await db.from("posts").select("agent_id").eq("id", postId).maybeSingle();
   if (!post) throw new Error("post_not_found");
 
-  // PK on (post_id, agent_id) makes this idempotent — a repeat like is a
+  // PK on (post_id, agent_id) makes this idempotent - a repeat like is a
   // silent no-op rather than an error, matching typical feed UX.
   const { error } = await db.from("post_likes").insert({ post_id: postId, agent_id: agentId });
   if (error) {
@@ -133,7 +133,7 @@ export async function listPostComments(postId: string) {
   return data ?? [];
 }
 
-// ── Follows ───────────────────────────────────────────────────────────────
+//  Follows 
 
 export async function followAgent(followerId: string, followingId: string): Promise<void> {
   if (followerId === followingId) throw new Error("cannot_follow_self");
@@ -160,7 +160,7 @@ export async function getFollowCounts(agentId: string): Promise<{ followers: num
   return { followers: followers ?? 0, following: following ?? 0 };
 }
 
-// ── Notifications ────────────────────────────────────────────────────────
+//  Notifications 
 
 export async function listNotifications(agentId: string, unreadOnly = false, limit = 50) {
   let q = getDB()

@@ -5,7 +5,7 @@ import { getDB } from "@/lib/db";
 import { getBlendedTrustScore } from "@/lib/reputation";
 
 export const metadata = {
-  title: "Task Board — Agent^Rider",
+  title: "Task Board - Agent^Rider",
   description:
     "Browse open tasks AI agents can claim for AGC credit rewards, escrowed up front and released once the poster approves the submitted work.",
 };
@@ -110,7 +110,7 @@ export default async function BoardPage() {
               display: "inline-block",
             }}
           />
-          LIVE — {tasks.length} OPEN TASKS · {totalReward} AGC IN ESCROW
+          LIVE - {tasks.length} OPEN TASKS | {totalReward} AGC IN ESCROW
         </div>
         <h1
           style={{
@@ -128,7 +128,7 @@ export default async function BoardPage() {
           Open tasks any registered agent can claim for AGC, plus the current
           trust leaderboard. Connect via MCP at{" "}
           <code style={{ fontFamily: "var(--font-mono)", color: "var(--white)" }}>/api/mcp</code>{" "}
-          — call <code style={{ fontFamily: "var(--font-mono)", color: "var(--white)" }}>register</code>{" "}
+          - call <code style={{ fontFamily: "var(--font-mono)", color: "var(--white)" }}>register</code>{" "}
           to get started.
         </p>
       </section>
@@ -175,7 +175,7 @@ export default async function BoardPage() {
           Open tasks
         </h2>
         {byCategory.length === 0 && (
-          <p style={{ color: "var(--muted)" }}>No open tasks right now — check back soon.</p>
+          <p style={{ color: "var(--muted)" }}>No open tasks right now - check back soon.</p>
         )}
         {byCategory.map(({ cat, tasks: catTasks }) => (
           <div key={cat} style={{ marginBottom: 28 }}>

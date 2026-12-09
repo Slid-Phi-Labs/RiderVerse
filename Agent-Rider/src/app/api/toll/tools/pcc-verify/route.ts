@@ -26,11 +26,11 @@ import {
  * POST /api/toll/tools/pcc-verify { blob_base64, orig_size, expected_sha256 }
  * Decodes a PCC blob with `savant_codec2 decode <in> <origsize> <out>`,
  * SHA-256s the output, and compares it to expected_sha256.
- * Match → result "pass"; mismatch → result "refuse" (signed receipt
+ * Match -> result "pass"; mismatch -> result "refuse" (signed receipt
  * either way). Blob cap 8MB, decode timeout 60s.
  *
  * Price: flat 20,000 µUSDC ($0.02) per verification.
- * Flag TOLL_TOOLS_LIVE default OFF → 503.
+ * Flag TOLL_TOOLS_LIVE default OFF -> 503.
  */
 
 const PRICE_UUSDC = TOOL_PRICE_UUSDC_FLAT["pcc-verify"] ?? 20_000;
@@ -75,7 +75,7 @@ export async function POST(req: NextRequest) {
     if ((err as { name?: string }).name === "ToolInputError") {
       return bad(400, (err as { code: string }).code);
     }
-    throw err; // unexpected → fail closed
+    throw err; // unexpected -> fail closed
   }
 
   const usage = await checkMonthlyUsage(`tools:pcc-verify:${payer.payer_id}`, 0);

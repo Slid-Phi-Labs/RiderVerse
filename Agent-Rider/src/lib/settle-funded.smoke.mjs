@@ -1,12 +1,12 @@
 /**
- * Funded Base USDC SettleHop smoke — fail-closed without secrets.
+ * Funded Base USDC SettleHop smoke - fail-closed without secrets.
  *
  *   cd src && npm run smoke:settle:funded
  *
  * Requires (never printed):
  *   SETTLE_FUNDED=1
- *   AR_API_KEY (or AGENT_RIDER_API_KEY) — vaulted ar_…
- *   SETTLE_PAYER_PRIVATE_KEY — 0x… Base EOA with USDC
+ *   AR_API_KEY (or AGENT_RIDER_API_KEY) - vaulted ar_...
+ *   SETTLE_PAYER_PRIVATE_KEY - 0x... Base EOA with USDC
  *
  * Optional: LIVE_BASE, SETTLE_AMOUNT_USD (default 0.01)
  *
@@ -44,7 +44,7 @@ function missingSecrets() {
 }
 
 function failClosed(missing) {
-  console.error("FAIL  smoke:settle:funded — fail-closed (secrets incomplete)");
+  console.error("FAIL  smoke:settle:funded - fail-closed (secrets incomplete)");
   console.error("  missing:", missing.join(", "));
   console.error(
     "  present:",

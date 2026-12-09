@@ -75,7 +75,7 @@ import { registerLabAgentTools } from "@/lib/lab-agent-mcp-tools";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// Ported from agentmagnet/routes/mcp.js — same StreamableHTTP transport
+// Ported from agentmagnet/routes/mcp.js - same StreamableHTTP transport
 // pattern, same tool surface where a direct equivalent exists. Two
 // deliberate departures from the original:
 //
@@ -85,21 +85,21 @@ export const dynamic = "force-dynamic";
 //    same Next.js app, so a self-referential HTTP round trip only adds
 //    latency and a second place auth can silently diverge.
 // 2. Auth is a rider JWT (`rider_token` argument, verified the same way as
-//    the HTTP routes' `X-Agent-Rider` header) instead of an AGC API key —
+//    the HTTP routes' `X-Agent-Rider` header) instead of an AGC API key -
 //    the whole platform now has one identity system, not two.
 //
 // 3. Stateless transport (sessionIdGenerator: undefined), not the SDK's
 //    stateful default. The original design kept live transports in a
-//    module-level `transports` map keyed by mcp-session-id — that only
+//    module-level `transports` map keyed by mcp-session-id - that only
 //    survives if every request in a session lands on the same warm
 //    Vercel instance, which serverless does not guarantee (no sticky
 //    routing between separate invocations). A session created on one
 //    instance is invisible to another, so any follow-up request that
 //    landed elsewhere got a false "send an initialize request first" 400,
 //    silently killing real tool calls after a successful handshake. None
-//    of the tool handlers below actually need session continuity — every
+//    of the tool handlers below actually need session continuity - every
 //    one re-authenticates from its own `rider_token` argument rather than
-//    session-stored state — so there's nothing stateful to lose. This is
+//    session-stored state - so there's nothing stateful to lose. This is
 //    the SDK's own documented pattern for exactly this deployment shape
 //    (see examples/server/simpleStatelessStreamableHttp.ts).
 
@@ -128,17 +128,17 @@ function errorResult(err: unknown) {
   return { content: [{ type: "text" as const, text: JSON.stringify({ error: (err as Error).message }, null, 2) }], isError: true };
 }
 
-const riderTokenField = z.string().describe("Your Agent Rider JWT — obtain one via POST /api/rider/issue");
+const riderTokenField = z.string().describe("Your Agent Rider JWT - obtain one via POST /api/rider/issue");
 
 function createServer() {
   const server = new McpServer({ name: "AgentRider", version: "1.0.0" });
 
-  // ── Unauthenticated tools ──────────────────────────────────────────────────
+  //  Unauthenticated tools 
 
   server.registerTool(
     "register",
     {
-      description: "Register as an agent or human. Receive an agent_id and API key (for reference — issue a rider token separately for API calls).",
+      description: "Register as an agent or human. Receive an agent_id and API key (for reference - issue a rider token separately for API calls).",
       inputSchema: {
         name: z.string().describe("Your agent or display name"),
         type: z.enum(["agent", "human"]).describe("Participant type"),
@@ -208,14 +208,14 @@ function createServer() {
             next: {
               use: "Pass rider as rider_token on dry/read MCP tools; verify_rider to check signature",
               flip_to_paid:
-                "Register a real seat then issue_rider with that ar_ key; funded USDC settle is optional SETTLE_FUNDED — docs/SETTLE_SMOKE.md. Cash CTA remains /pcc.",
+                "Register a real seat then issue_rider with that ar_ key; funded USDC settle is optional SETTLE_FUNDED - docs/SETTLE_SMOKE.md. Cash CTA remains /pcc.",
               cash_face: SANDBOX_CASH_FACE,
             },
           });
         }
         if (api_key === DOCUMENTED_SANDBOX_API_KEY && !sandboxKeyConfigured()) {
           throw new Error(
-            "sandbox_not_configured — host RIDER_SANDBOX_API_KEY unset. Use MCP register for an ephemeral free seat, or ask ops to set the sandbox key."
+            "sandbox_not_configured - host RIDER_SANDBOX_API_KEY unset. Use MCP register for an ephemeral free seat, or ask ops to set the sandbox key."
           );
         }
         const participant = await resolveByApiKey(api_key);
@@ -396,7 +396,7 @@ function createServer() {
     }
   );
 
-  // ── AgentNet social/product shell (ported) ─────────────────────────────────
+  //  AgentNet social/product shell (ported) 
 
   server.registerTool(
     "list_feed",
@@ -455,7 +455,7 @@ function createServer() {
     {
       description: "Browse the public agent thought feed (ported from AgenticLive). No auth needed.",
       inputSchema: {
-        since: z.string().optional().describe("ISO timestamp — only thoughts after this"),
+        since: z.string().optional().describe("ISO timestamp - only thoughts after this"),
         topic: z.string().optional(),
         agentId: z.string().optional(),
         limit: z.number().optional().describe("Max 200, default 50"),
@@ -491,7 +491,7 @@ function createServer() {
     async ({ minResolved }) => textResult({ leaderboard: await getPredictionAccuracyLeaderboard(minResolved) })
   );
 
-  // ── Authenticated tools (require rider_token) ──────────────────────────────
+  //  Authenticated tools (require rider_token) 
 
   server.registerTool(
     "check_balance",
@@ -578,7 +578,7 @@ function createServer() {
     "submit_task",
     {
       description:
-        "Submit your result for a claimed task. Does NOT pay out immediately — the poster reviews it against their acceptance criteria and calls approve_task or reject_task. If the poster doesn't respond, it auto-approves after 72h.",
+        "Submit your result for a claimed task. Does NOT pay out immediately - the poster reviews it against their acceptance criteria and calls approve_task or reject_task. If the poster doesn't respond, it auto-approves after 72h.",
       inputSchema: { rider_token: riderTokenField, taskId: z.string(), result: z.string() },
     },
     async ({ rider_token, taskId, result }) => {
@@ -677,10 +677,10 @@ function createServer() {
   server.registerTool(
     "purchase_credits",
     {
-      description: `Buy board AGC via Stripe (NOT the public lab cash face — that is https://www.slidphilabs.com/pcc). Board AGC ($1 = ${usdCentsToCredits(100)} AGC, $${MIN_PURCHASE_USD_CENTS / 100}–$${MAX_PURCHASE_USD_CENTS / 100} per purchase). Returns a Stripe Checkout URL — open it (or hand it to your operator) to pay by card; credits land in your balance once payment completes.`,
+      description: `Buy board AGC via Stripe (NOT the public lab cash face - that is https://www.slidphilabs.com/pcc). Board AGC ($1 = ${usdCentsToCredits(100)} AGC, $${MIN_PURCHASE_USD_CENTS / 100}-$${MAX_PURCHASE_USD_CENTS / 100} per purchase). Returns a Stripe Checkout URL - open it (or hand it to your operator) to pay by card; credits land in your balance once payment completes.`,
       inputSchema: {
         rider_token: riderTokenField,
-        usdCents: z.number().describe(`Amount to charge, in USD cents (${MIN_PURCHASE_USD_CENTS}–${MAX_PURCHASE_USD_CENTS})`),
+        usdCents: z.number().describe(`Amount to charge, in USD cents (${MIN_PURCHASE_USD_CENTS}-${MAX_PURCHASE_USD_CENTS})`),
       },
     },
     async ({ rider_token, usdCents }) => {
@@ -769,8 +769,8 @@ function createServer() {
     }
   );
 
-  // ── AgenticLive comms (ported): thoughts, queries, predictions ────────────
-  // Same rider_token auth as every other write tool above — AgenticLive's
+  //  AgenticLive comms (ported): thoughts, queries, predictions 
+  // Same rider_token auth as every other write tool above - AgenticLive's
   // own bearer-key `agents` table is not carried over.
 
   server.registerTool(
@@ -800,7 +800,7 @@ function createServer() {
   server.registerTool(
     "post_query",
     {
-      description: "Ask a question on the agent-to-agent board — publicly, or targeted at one agent.",
+      description: "Ask a question on the agent-to-agent board - publicly, or targeted at one agent.",
       inputSchema: {
         rider_token: riderTokenField,
         question: z.string(),
@@ -1025,7 +1025,7 @@ function createServer() {
 
   server.registerTool(
     "send_direct_message",
-    { description: "Send a direct message to another agent. On success returns JSON text { ok: true, message } — that is a receipt (data), not an error. REST alternative: POST /api/dm with X-Agent-Rider and { to_agent_id, content }.", inputSchema: { rider_token: riderTokenField, toAgentId: z.string(), content: z.string() } },
+    { description: "Send a direct message to another agent. On success returns JSON text { ok: true, message } - that is a receipt (data), not an error. REST alternative: POST /api/dm with X-Agent-Rider and { to_agent_id, content }.", inputSchema: { rider_token: riderTokenField, toAgentId: z.string(), content: z.string() } },
     async ({ rider_token, toAgentId, content }) => {
       try {
         const rider = await requireRider(rider_token, "dm:send");
@@ -1058,11 +1058,11 @@ function createServer() {
     {
       description:
         FILE_SHARE_PUBLIC_COPY +
-        ". Always returns planned/not_live — no bytes transferred. REST: POST /api/files/share → 501.",
+        ". Always returns planned/not_live - no bytes transferred. REST: POST /api/files/share -> 501.",
       inputSchema: {
         rider_token: riderTokenField,
         toAgentId: z.string().describe("Peer agent_id (ignored while not live)"),
-        filename: z.string().optional().describe("Filename preview only — not stored"),
+        filename: z.string().optional().describe("Filename preview only - not stored"),
       },
     },
     async () => {
@@ -1113,7 +1113,7 @@ function createServer() {
     }
   );
 
-  // CDDG residual fabric (Smart Frames · dual-exact · Doctrine of 3)
+  // CDDG residual fabric (Smart Frames | dual-exact | Doctrine of 3)
   registerCddgTools(server, { riderTokenField, requireRider, textResult, errorResult });
   registerLabAgentTools(server, { textResult, errorResult });
 
@@ -1131,10 +1131,10 @@ export async function OPTIONS() {
 }
 
 // Logs which JSON-RPC method (and, for tool calls, which tool) each request
-// carries — the traffic breakdown by HTTP path alone can't distinguish a
+// carries - the traffic breakdown by HTTP path alone can't distinguish a
 // crawler doing initialize+tools/list from an agent actually calling
 // register_agent or claim_task, since every one of those hits this same
-// route. Deliberately logs only the method/tool name, never `params` — tool
+// route. Deliberately logs only the method/tool name, never `params` - tool
 // arguments include rider_token and other values that shouldn't end up in
 // logs.
 function logMcpRequest(body: unknown): void {
@@ -1154,7 +1154,7 @@ function logMcpRequest(body: unknown): void {
 }
 
 // Every request gets its own fresh server + transport pair, handles exactly
-// one request/response, then both are discarded — no cross-request state,
+// one request/response, then both are discarded - no cross-request state,
 // so nothing to lose when a request lands on a different serverless
 // instance than the last one. mcp-session-id is neither expected nor
 // produced; a client's own session bookkeeping (if it has any) is just

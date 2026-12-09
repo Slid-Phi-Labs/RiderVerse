@@ -1,17 +1,17 @@
 /**
- * toll-settle.ts — Rider's client for AwLPay's real-USDC toll settlement.
+ * toll-settle.ts - Rider's client for AwLPay's real-USDC toll settlement.
  *
  * Gate 3 (escrow) and Gate 6 (bonds) settle in native USDC on Base
  * (chain 8453). AwLPay owns the keys and the broadcast law; Rider owns
  * the deal policy (who pays whom how much) and calls these two functions:
  *
- *   verifyTollDeposit(...) — read-only. Proves a payer's real on-chain
+ *   verifyTollDeposit(...) - read-only. Proves a payer's real on-chain
  *     USDC deposit into the escrow/bond wallet before Rider records it.
- *   tollSend(...) — MOVES REAL MONEY. Signs + broadcasts one USDC
+ *   tollSend(...) - MOVES REAL MONEY. Signs + broadcasts one USDC
  *     transfer from the slot wallet. Guarded by caps + idempotency.
  *
  * Config: AWLPAY_BASE_URL (default https://awlpay.fly.dev),
- * TOLL_SERVICE_SECRET (shared secret, server-only — never ship to client).
+ * TOLL_SERVICE_SECRET (shared secret, server-only - never ship to client).
  */
 
 const AWLPAY_BASE =
@@ -115,7 +115,7 @@ export async function verifyTollDeposit(args: {
 
 /**
  * Send real USDC from the slot wallet. MOVES REAL MONEY.
- * Idempotency: the same idempotency_key never sends twice — a retry
+ * Idempotency: the same idempotency_key never sends twice - a retry
  * returns the original tx hash.
  *
  * network="sepolia" selects the Base Sepolia testnet path (test funds

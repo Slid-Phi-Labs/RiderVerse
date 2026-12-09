@@ -1,7 +1,7 @@
 /**
  * Toll Tools wave 3 selftest: cuni-proof, trustream-pack, chamber-seal,
  * awlpay-quote. Node builtins + the real cuni binary + real python3 only.
- * No secrets: chamber tests mint an ephemeral dev key with node:crypto —
+ * No secrets: chamber tests mint an ephemeral dev key with node:crypto -
  * ~/.config/slidphi-chamber is never touched.
  * Run: cd src && npm run selftest:toll-tools-3
  */
@@ -59,7 +59,7 @@ function assertReceiptSafe(out, label) {
   n++;
 }
 
-// ── 1. cuni-proof validators ────────────────────────────────────────────
+//  1. cuni-proof validators 
 {
   const good = validateCuniProof({ source: "main() { print(1 + 2) }" });
   ok(good.ok, "cuni: valid source accepted");
@@ -67,18 +67,18 @@ function assertReceiptSafe(out, label) {
   const explicit = validateCuniProof({ source: "main() { print(1 + 2) }", seats: ["js"] });
   ok(explicit.ok && explicit.value.seats.length === 1, "cuni: explicit seats kept");
   const badSeat = validateCuniProof({ source: "main() { print(1) }", seats: ["wasm"] });
-  ok(!badSeat.ok && badSeat.code === "seat_unavailable", "cuni: unknown seat → seat_unavailable");
+  ok(!badSeat.ok && badSeat.code === "seat_unavailable", "cuni: unknown seat -> seat_unavailable");
   const emptySeat = validateCuniProof({ source: "main() { print(1) }", seats: [] });
   ok(!emptySeat.ok, "cuni: empty seats rejected");
   const noSrc = validateCuniProof({});
-  ok(!noSrc.ok && noSrc.code === "bad_source", "cuni: missing source → bad_source");
+  ok(!noSrc.ok && noSrc.code === "bad_source", "cuni: missing source -> bad_source");
   const tooBig = validateCuniProof({ source: "x".repeat(CUNI_SOURCE_MAX_BYTES + 1) });
-  ok(!tooBig.ok && tooBig.code === "source_too_large", "cuni: >64KB source → source_too_large");
+  ok(!tooBig.ok && tooBig.code === "source_too_large", "cuni: >64KB source -> source_too_large");
   const notObj = validateCuniProof(null);
   ok(!notObj.ok, "cuni: non-object body rejected");
 }
 
-// ── 2. cuni-proof runs (real binary) ────────────────────────────────────
+//  2. cuni-proof runs (real binary) 
 {
   const budgetSrc = readFileSync(
     "/home/hatch/workspace/cuni-repo/examples/agent/budget.cuni",
@@ -96,7 +96,7 @@ function assertReceiptSafe(out, label) {
   const bad = validateCuniProof({ source: "this is not cuni {" });
   ok(bad.ok, "cuni: bad syntax passes validation (refuse is a runtime verdict)");
   const outBad = await runCuniProof(bad.value, { binPath: CUNI_BIN });
-  ok(outBad.result === "refuse", "cuni: front-end refusal → refuse, not throw");
+  ok(outBad.result === "refuse", "cuni: front-end refusal -> refuse, not throw");
   ok(outBad.detail.langs === 0, "cuni: refuse reports langs 0");
   ok(outBad.detail.cuni_output_tail.includes("FAIL"), "cuni: refuse detail carries cuni's message");
   assertReceiptSafe(outBad, "cuni refuse");
@@ -105,28 +105,28 @@ function assertReceiptSafe(out, label) {
   try {
     await runCuniProof({ source: "main() { print(1) }", seats: ["js"] }, { binPath: "/nonexistent/cuni" });
   } catch (e) { missing = e; }
-  ok(missing instanceof ToolRunError && missing.code === "cuni_unavailable" && missing.status === 503, "cuni: missing binary → 503 cuni_unavailable");
+  ok(missing instanceof ToolRunError && missing.code === "cuni_unavailable" && missing.status === 503, "cuni: missing binary -> 503 cuni_unavailable");
 
   let timed = null;
   try {
     await runCuniProof({ source: budgetSrc, seats: ["js", "py"] }, { binPath: CUNI_BIN, timeoutMs: 1 });
   } catch (e) { timed = e; }
-  ok(timed instanceof ToolRunError && timed.code === "cuni_timeout" && timed.status === 503, "cuni: timeout → 503 cuni_timeout");
+  ok(timed instanceof ToolRunError && timed.code === "cuni_timeout" && timed.status === 503, "cuni: timeout -> 503 cuni_timeout");
 }
 
-// ── 3. trustream-pack validators ────────────────────────────────────────
+//  3. trustream-pack validators 
 {
   const good = validateTristreamPack({ data_base64: Buffer.from("hello trustream").toString("base64") });
   ok(good.ok && good.value.data.toString() === "hello trustream", "trustream: valid base64 accepted");
   const bad64 = validateTristreamPack({ data_base64: "!!!not-base64!!!" });
-  ok(!bad64.ok && bad64.code === "bad_data_base64", "trustream: bad base64 → bad_data_base64");
+  ok(!bad64.ok && bad64.code === "bad_data_base64", "trustream: bad base64 -> bad_data_base64");
   const missing2 = validateTristreamPack({});
   ok(!missing2.ok, "trustream: missing data_base64 rejected");
   const nonObj = validateTristreamPack("nope");
   ok(!nonObj.ok, "trustream: non-object body rejected");
 }
 
-// ── 4. trustream-pack runs (real python3) + roundtrip ───────────────────
+//  4. trustream-pack runs (real python3) + roundtrip 
 function trustreamDecode(packed) {
   const driver = [
     "import sys, importlib.util",
@@ -166,27 +166,27 @@ function trustreamDecode(packed) {
   try {
     await runTristreamPack({ data: Buffer.from("x") }, { pythonPath: "/nonexistent/python3" });
   } catch (e) { missing = e; }
-  ok(missing instanceof ToolRunError && missing.code === "trustream_unavailable" && missing.status === 500, "trustream: missing python3 → 500 trustream_unavailable");
+  ok(missing instanceof ToolRunError && missing.code === "trustream_unavailable" && missing.status === 500, "trustream: missing python3 -> 500 trustream_unavailable");
 
   let timed = null;
   try {
     await runTristreamPack({ data: Buffer.alloc(1024) }, { trustreamPyPath: TRUSTREAM_PY, timeoutMs: 1 });
   } catch (e) { timed = e; }
-  ok(timed instanceof ToolRunError && timed.code === "trustream_timeout" && timed.status === 503, "trustream: timeout → 503 trustream_timeout");
+  ok(timed instanceof ToolRunError && timed.code === "trustream_timeout" && timed.status === 503, "trustream: timeout -> 503 trustream_timeout");
 
-  ok(perMbUusdc(0) === 1000, "perMbUusdc: 0 bytes → 1,000 minimum");
-  ok(perMbUusdc(1_000_000) === 10_000, "perMbUusdc: 1MB → 10,000");
-  ok(perMbUusdc(1_000_001) === 20_000, "perMbUusdc: 1MB+1 → 20,000");
+  ok(perMbUusdc(0) === 1000, "perMbUusdc: 0 bytes -> 1,000 minimum");
+  ok(perMbUusdc(1_000_000) === 10_000, "perMbUusdc: 1MB -> 10,000");
+  ok(perMbUusdc(1_000_001) === 20_000, "perMbUusdc: 1MB+1 -> 20,000");
 }
 
-// ── 5. chamber-seal validators + ephemeral-key run + fail-closed ────────
+//  5. chamber-seal validators + ephemeral-key run + fail-closed 
 {
   const good = validateChamberSeal({ payload: { custody: "transfer", item: "doc-9" } });
   ok(good.ok, "chamber: valid payload accepted");
   ok(!validateChamberSeal({ payload: [1, 2] }).ok, "chamber: array payload rejected");
   ok(!validateChamberSeal({}).ok, "chamber: missing payload rejected");
 
-  // ephemeral dev key — never touches real key material
+  // ephemeral dev key - never touches real key material
   const { privateKey, publicKey } = devTollKeypair();
   const pem = privateKey.export({ format: "pem", type: "pkcs8" }).toString();
   const spkiPem = publicKey.export({ format: "pem", type: "spki" }).toString();
@@ -224,19 +224,19 @@ function trustreamDecode(packed) {
     await runChamberSeal({ payload: { a: 1 } });
   } catch (e) { closed = e; }
   finally { if (saved2 !== undefined) process.env.CHAMBER_SIGNING_KEY = saved2; }
-  ok(closed instanceof ToolRunError && closed.code === "chamber_key_unavailable" && closed.status === 503, "chamber: absent key → 503 chamber_key_unavailable, never a fake seal");
+  ok(closed instanceof ToolRunError && closed.code === "chamber_key_unavailable" && closed.status === 503, "chamber: absent key -> 503 chamber_key_unavailable, never a fake seal");
 }
 
-// ── 6. awlpay-quote validators + integer math ───────────────────────────
+//  6. awlpay-quote validators + integer math 
 {
   ok(validateAwlpayQuote({ amount_uusdc: 1_000_000, rail: "tron" }).ok, "awlpay: valid quote accepted");
-  ok(!validateAwlpayQuote({ amount_uusdc: 0, rail: "tron" }).ok, "awlpay: zero amount → bad_amount");
-  ok(!validateAwlpayQuote({ amount_uusdc: 1.5, rail: "tron" }).ok, "awlpay: fractional amount → bad_amount");
-  ok(!validateAwlpayQuote({ amount_uusdc: 100, rail: "eth" }).ok, "awlpay: bad rail → bad_rail");
+  ok(!validateAwlpayQuote({ amount_uusdc: 0, rail: "tron" }).ok, "awlpay: zero amount -> bad_amount");
+  ok(!validateAwlpayQuote({ amount_uusdc: 1.5, rail: "tron" }).ok, "awlpay: fractional amount -> bad_amount");
+  ok(!validateAwlpayQuote({ amount_uusdc: 100, rail: "eth" }).ok, "awlpay: bad rail -> bad_rail");
   ok(AWL_RAILS.length === 6 && AWL_RAILS.includes("bitcoin"), "awlpay: six rails");
 
-  ok(awlpayFeeUusdc(1_000_000) === 5_000, "awlpay: 1_000_000 → fee 5_000 (0.5%)");
-  ok(awlpayFeeUusdc(1) === 1, "awlpay: 1 → fee 1 (ceil)");
+  ok(awlpayFeeUusdc(1_000_000) === 5_000, "awlpay: 1_000_000 -> fee 5_000 (0.5%)");
+  ok(awlpayFeeUusdc(1) === 1, "awlpay: 1 -> fee 1 (ceil)");
   // ceil proof without floats: fee*1000 >= amount*5 and (fee-1)*1000 < amount*5
   for (const amt of [1, 2, 333, 999, 1000, 123456789]) {
     const fee = awlpayFeeUusdc(amt);
@@ -250,10 +250,10 @@ function trustreamDecode(packed) {
   assertReceiptSafe(out, "awlpay");
 
   const tiny = runAwlpayQuote({ amount_uusdc: 1, rail: "base" });
-  ok(tiny.detail.fee_uusdc === 1 && tiny.detail.net_uusdc === 0, "awlpay: 1 → fee 1, net 0");
+  ok(tiny.detail.fee_uusdc === 1 && tiny.detail.net_uusdc === 0, "awlpay: 1 -> fee 1, net 0");
 }
 
-// ── 7. prices ───────────────────────────────────────────────────────────
+//  7. prices 
 {
   ok(CUNI_PROOF_PRICE_UUSDC === 100_000, "price: cuni-proof 100_000");
   ok(CHAMBER_SEAL_PRICE_UUSDC === 20_000, "price: chamber-seal 20_000");

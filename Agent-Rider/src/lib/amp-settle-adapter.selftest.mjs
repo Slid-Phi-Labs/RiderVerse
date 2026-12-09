@@ -1,12 +1,12 @@
 /**
- * AMP settle adapter stub honesty — offline.
+ * AMP settle adapter stub honesty - offline.
  * Run: cd src && npm run selftest:amp-settle-adapter
  *
  * Covers:
- * - flag OFF (default) → fail-closed 501 amp_settle_not_live
- * - flag ON → still fail-closed (not fake success)
+ * - flag OFF (default) -> fail-closed 501 amp_settle_not_live
+ * - flag ON -> still fail-closed (not fake success)
  * - POST /api/settle does not call attemptAmpSettle (XPay untouched)
- * - credits: → 410 still present on settle route
+ * - credits: -> 410 still present on settle route
  * - recipe + docs honesty
  */
 import assert from "node:assert/strict";
@@ -32,7 +32,7 @@ function check(name, fn) {
   }
 }
 
-/** Runtime mirror of amp-settle-adapter.ts — must stay in sync with source text. */
+/** Runtime mirror of amp-settle-adapter.ts - must stay in sync with source text. */
 const AMP_SETTLE_LIVE_ENV = "AMP_SETTLE_LIVE";
 const AMP_SETTLE_DOCS =
   "https://github.com/ceedot-rock/Agent-Rider/blob/main/docs/AMP_SANDBOX.md";
@@ -57,7 +57,7 @@ function attemptAmpSettle(env = {}) {
       live: false,
       hop_default: "xpay",
       message: liveFlag
-        ? "AMP_SETTLE_LIVE is set but the AMP adapter is still a stub — hop debit stays XPay until a proven adapter lands."
+        ? "AMP_SETTLE_LIVE is set but the AMP adapter is still a stub - hop debit stays XPay until a proven adapter lands."
         : "AMP settle is PARKED. Default live hop is XPay (Base USDC / x402). See AMP sandbox recipe.",
       docs_url: AMP_SETTLE_DOCS,
       milestone_url: AMP_MILESTONE_DOCS,
@@ -161,7 +161,7 @@ check("env_example_flag_default_false", () => {
 });
 
 // XPay dry + credits 410 path remains green (spawn settle selftest subset is heavy;
-// invoke full smoke — it is offline-safe aside from optional live 401 probe).
+// invoke full smoke - it is offline-safe aside from optional live 401 probe).
 check("xpay_settle_smoke_still_green", () => {
   const run = () => spawnSync(process.execPath, [join(__dirname, "settle-hop.selftest.mjs")], {
     cwd: join(__dirname, ".."),

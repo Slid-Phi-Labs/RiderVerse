@@ -1,5 +1,5 @@
 /**
- * Toll Tools wave 3 — pure core for cuni-proof, trustream-pack,
+ * Toll Tools wave 3 - pure core for cuni-proof, trustream-pack,
  * chamber-seal, awlpay-quote. Selftest-importable, node:crypto only
  * (+ cuni / python3 subprocesses for the two subprocess tools).
  *
@@ -11,7 +11,7 @@
  *
  * Pricing (micro-USDC integers; 1 USDC = 1,000,000):
  *   cuni-proof      100_000 flat
- *   trustream-pack  perMbUusdc(bytes_in) — same one-liner as toll-tools.ts
+ *   trustream-pack  perMbUusdc(bytes_in) - same one-liner as toll-tools.ts
  *   chamber-seal     20_000 flat
  *   awlpay-quote      5_000 flat
  */
@@ -33,9 +33,9 @@ import {
   tollSignerKid,
 } from "./toll-receipt-core.mjs";
 
-// ── Errors ──────────────────────────────────────────────────────────────
+//  Errors 
 
-/** Named tool failure: { code, status } — 400s are validator results,
+/** Named tool failure: { code, status } - 400s are validator results,
  *  runners throw 500/503 ToolRunErrors for dependency failures. */
 export class ToolRunError extends Error {
   constructor(code, message, status = 500) {
@@ -46,18 +46,18 @@ export class ToolRunError extends Error {
   }
 }
 
-// ── Pricing ─────────────────────────────────────────────────────────────
+//  Pricing 
 
 export const CUNI_PROOF_PRICE_UUSDC = 100_000;
 export const CHAMBER_SEAL_PRICE_UUSDC = 20_000;
 export const AWL_PAY_QUOTE_PRICE_UUSDC = 5_000;
 
-/** Same one-liner as toll-tools.ts (TS) — reimplemented here for .mjs use. */
+/** Same one-liner as toll-tools.ts (TS) - reimplemented here for .mjs use. */
 export function perMbUusdc(bytesIn) {
   return Math.max(1_000, Math.ceil(bytesIn / 1_000_000) * 10_000);
 }
 
-// ── Hashing ─────────────────────────────────────────────────────────────
+//  Hashing 
 
 function sha256HexBytes(buf) {
   return createHash("sha256").update(buf).digest("hex");
@@ -70,15 +70,15 @@ function isPlainObject(v) {
   return typeof v === "object" && v !== null && !Array.isArray(v);
 }
 
-// ── 1. cuni-proof ───────────────────────────────────────────────────────
+//  1. cuni-proof 
 
 export const CUNI_SEATS = ["js", "py"];
 export const CUNI_SOURCE_MAX_BYTES = 64 * 1024;
 export const CUNI_TIMEOUT_MS = 120_000;
 
 /**
- * POST { source, seats? } — seats default to ["js","py"], the toolchains
- * that exist in the image. Any other seat → 400 seat_unavailable.
+ * POST { source, seats? } - seats default to ["js","py"], the toolchains
+ * that exist in the image. Any other seat -> 400 seat_unavailable.
  */
 export function validateCuniProof(body) {
   if (!isPlainObject(body))
@@ -104,10 +104,10 @@ export function validateCuniProof(body) {
 /**
  * Runs `cuni check <tmpfile> --only <seats> --receipt` with a 120s timeout.
  * result "pass" on `exactness: PASS (N langs)`; "refuse" on
- * `exactness: FAIL` / front-end refusal — STILL returns the outcome (the
+ * `exactness: FAIL` / front-end refusal - STILL returns the outcome (the
  * route wraps it in a signed receipt attesting the negative outcome).
- * Missing/unexecutable binary → 503 cuni_unavailable;
- * timeout → 503 cuni_timeout.
+ * Missing/unexecutable binary -> 503 cuni_unavailable;
+ * timeout -> 503 cuni_timeout.
  */
 export async function runCuniProof(input, opts = {}) {
   const bin = opts.binPath ?? process.env.CUNI_BIN ?? "/app/cuni-bin/cuni";
@@ -157,14 +157,14 @@ export async function runCuniProof(input, opts = {}) {
   }
 }
 
-// ── 2. trustream-pack ───────────────────────────────────────────────────
+//  2. trustream-pack 
 
 export const TRUSTREAM_MAX_BYTES = 8 * 1024 * 1024;
 export const TRUSTREAM_TIMEOUT_MS = 60_000;
 export const TRUSTREAM_TILE = 4096;
 
 /**
- * POST { data_base64 } — max 8MB decoded. The vendored trustream.py is a
+ * POST { data_base64 } - max 8MB decoded. The vendored trustream.py is a
  * LIBRARY (encode_stream/decode_stream), so the driver is written inline
  * as `python3 -c`, loading the module via importlib from the TRUSTREAM_PY
  * path, reading raw bytes from stdin and writing packed bytes to stdout.
@@ -201,7 +201,7 @@ export async function runTristreamPack(input, opts = {}) {
   } catch {
     throw new ToolRunError("trustream_unavailable", "TRUSTREAM packer module not found", 500);
   }
-  // argv after -c: ['-c', '--', '<pyPath>'] — path lands in sys.argv[2].
+  // argv after -c: ['-c', '--', '<pyPath>'] - path lands in sys.argv[2].
   const driver = [
     "import sys, importlib.util",
     "spec = importlib.util.spec_from_file_location('trustream_lib', sys.argv[2])",
@@ -218,7 +218,7 @@ export async function runTristreamPack(input, opts = {}) {
   if (res.error) {
     if (res.error.code === "ETIMEDOUT")
       throw new ToolRunError("trustream_timeout", "TRUSTREAM pack timed out", 503);
-    throw res.error; // unexpected — route rethrows
+    throw res.error; // unexpected - route rethrows
   }
   if (res.status !== 0)
     throw new Error(
@@ -240,15 +240,15 @@ export async function runTristreamPack(input, opts = {}) {
   };
 }
 
-// ── 3. chamber-seal ─────────────────────────────────────────────────────
+//  3. chamber-seal 
 
 export const CHAMBER_SEAL_CUSTODY = "lab";
 
 /**
- * POST { payload: object } — seals payload_hash (sha256 of the canonical
+ * POST { payload: object } - seals payload_hash (sha256 of the canonical
  * JSON of payload) in a Chamber envelope signed with CHAMBER_SIGNING_KEY
- * (ES256 P-256 PKCS8 PEM). Absent/empty key → 503 chamber_key_unavailable
- * (fail closed — EXPECTED in production until Corey installs the key as a
+ * (ES256 P-256 PKCS8 PEM). Absent/empty key -> 503 chamber_key_unavailable
+ * (fail closed - EXPECTED in production until Corey installs the key as a
  * Fly secret; the tool exists and refuses, never fakes a seal).
  * NEVER reads ~/.config/slidphi-chamber; tests use ephemeral dev keys.
  */
@@ -267,7 +267,7 @@ export async function runChamberSeal(input, opts = {}) {
   if (!pem)
     throw new ToolRunError(
       "chamber_key_unavailable",
-      "CHAMBER_SIGNING_KEY is not installed — failing closed (no seal is minted without the lab's chamber key)",
+      "CHAMBER_SIGNING_KEY is not installed - failing closed (no seal is minted without the lab's chamber key)",
       503
     );
   let privateKey;
@@ -306,7 +306,7 @@ export async function runChamberSeal(input, opts = {}) {
   };
 }
 
-// ── 4. awlpay-quote ─────────────────────────────────────────────────────
+//  4. awlpay-quote 
 
 export const AWL_RAILS = ["tron", "bitcoin", "lightning", "stellar", "bsc", "base"];
 export const AWL_FEE_TIER = "free-0.5pct";
@@ -338,7 +338,7 @@ export function validateAwlpayQuote(body) {
   return { ok: true, value: { amount_uusdc, rail } };
 }
 
-/** Pure integer math, no dependencies — cannot fail closed. */
+/** Pure integer math, no dependencies - cannot fail closed. */
 export function runAwlpayQuote(input) {
   const fee_uusdc = awlpayFeeUusdc(input.amount_uusdc);
   const net_uusdc = input.amount_uusdc - fee_uusdc;

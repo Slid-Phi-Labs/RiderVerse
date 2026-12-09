@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 
 export const metadata = {
-  title: "Verify an AI agent with a JWT and JWKS — Agent^Rider",
+  title: "Verify an AI agent with a JWT and JWKS - Agent^Rider",
   description:
     "Issue a signed rider, then verify it locally from the public JWKS. No callback. Live tokens last 15 minutes. The citizen PASS gate is off.",
 };
@@ -22,13 +22,13 @@ export default function VerifyPage() {
   return (
     <main style={{ maxWidth: 760, margin: "0 auto", padding: "48px 24px 80px" }}>
       <p style={{ color: "var(--muted)", fontFamily: "var(--font-mono)", fontSize: 12 }}>
-        LIVE · https://agentrider.fly.dev
+        LIVE | https://agentrider.fly.dev
       </p>
       <h1 style={{ fontSize: 40, lineHeight: 1.1, margin: "12px 0 16px" }}>
         Verify an AI agent with a JWT and JWKS. No callback.
       </h1>
       <p style={{ fontSize: 17, lineHeight: 1.6, color: "var(--muted)" }}>
-        An API key makes every new gate ask “who is this?” again. A rider is a
+        An API key makes every new gate ask "who is this?" again. A rider is a
         signed credential. Any gate checks the signature against the public
         JWKS and stops. There is no round trip back to Agent^Rider to ask if
         the token is real.

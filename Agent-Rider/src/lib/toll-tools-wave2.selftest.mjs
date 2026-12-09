@@ -1,11 +1,11 @@
 /**
- * Toll Tools wave 2 (ExactOdds) selftest — validators, constants, upstream
+ * Toll Tools wave 2 (ExactOdds) selftest - validators, constants, upstream
  * route verification, timeout handling, receipt-detail shape.
  * Run: cd src && npm run selftest:toll-tools-2
  *
  * Live upstream assertions hit https://exactodds-api.fly.dev (read-only,
  * no money). If the upstream is unreachable at run time those assertions
- * are SKIPPED with a clear note — never faked.
+ * are SKIPPED with a clear note - never faked.
  */
 import assert from "node:assert/strict";
 import http from "node:http";
@@ -33,7 +33,7 @@ const ok = (cond, msg) => { n++; assert.ok(cond, msg); };
 const eq = (a, b, msg) => { n++; assert.equal(a, b, msg); };
 const deepEq = (a, b, msg) => { n++; assert.deepEqual(a, b, msg); };
 
-// ── validators: exactodds-draw ───────────────────────────────────────────
+//  validators: exactodds-draw 
 {
   const v = validateExactoddsDraw({ game_id: "dice" });
   eq(v.ok, true, "draw: minimal good body validates");
@@ -59,7 +59,7 @@ const deepEq = (a, b, msg) => { n++; assert.deepEqual(a, b, msg); };
   eq(validateExactoddsDraw({ game_id: "dice", draw_id: 42 }).code, "bad_draw_id", "draw: numeric draw_id");
 }
 
-// ── validators: exactodds-resolve ────────────────────────────────────────
+//  validators: exactodds-resolve 
 {
   const v = validateExactoddsResolve({ game_id: "roulette", draw_id: "d9" });
   eq(v.ok, true, "resolve: good body validates");
@@ -72,7 +72,7 @@ const deepEq = (a, b, msg) => { n++; assert.deepEqual(a, b, msg); };
   eq(validateExactoddsResolve({ game_id: "dice", draw_id: "" }).code, "missing_draw_id", "resolve: empty draw_id");
 }
 
-// ── constants / helpers ──────────────────────────────────────────────────
+//  constants / helpers 
 {
   eq(UPSTREAM_BASE, "https://exactodds-api.fly.dev", "UPSTREAM_BASE constant");
   eq(UPSTREAM_TIMEOUT_MS, 15000, "upstream timeout is 15s");
@@ -104,7 +104,7 @@ const deepEq = (a, b, msg) => { n++; assert.deepEqual(a, b, msg); };
   ok(rdet.settled === true && rdet.settlement === "reexecution", "resolveDetailOf carries settlement fields");
 }
 
-// ── failure handling: unreachable / timeout / malformed (local stubs) ───
+//  failure handling: unreachable / timeout / malformed (local stubs) 
 const withBase = async (base, fn) => {
   const prev = process.env.EXACTODDS_BASE;
   process.env.EXACTODDS_BASE = base;
@@ -177,7 +177,7 @@ const closeSrv = (srv) => new Promise((r) => srv.close(r));
   await closeSrv(okFalse);
 }
 
-// ── live upstream verification (skipped honestly if unreachable) ─────────
+//  live upstream verification (skipped honestly if unreachable) 
 let liveSkipped = 0;
 let live = false;
 try {
@@ -188,7 +188,7 @@ try {
 
 if (!live) {
   liveSkipped = 6;
-  console.log("SKIP (upstream unreachable): 6 live upstream assertions skipped — exactodds-api.fly.dev not reachable from this run");
+  console.log("SKIP (upstream unreachable): 6 live upstream assertions skipped - exactodds-api.fly.dev not reachable from this run");
 } else {
   // draw route: real shape
   {

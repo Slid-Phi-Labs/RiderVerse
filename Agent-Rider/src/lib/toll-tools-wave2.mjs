@@ -1,5 +1,5 @@
 /**
- * Toll Tools wave 2 — ExactOdds proxy core (draw + resolve).
+ * Toll Tools wave 2 - ExactOdds proxy core (draw + resolve).
  *
  * UPSTREAM CONTRACT (verified live 2026-10-08 against
  * https://exactodds-api.fly.dev, source at ~/workspace/exactodds/api/server.js):
@@ -21,7 +21,7 @@
  *     POST /v1/casino-sportsbook-settlement/settle_moneyline {stake_cents,american_odds,result}
  *     POST /v1/provably-fair-crash/settle_crash {bet_cents,cashout_hundredths,crash_hundredths}
  *
- * ADAPTER (honest, documented — no upstream behavior is invented):
+ * ADAPTER (honest, documented - no upstream behavior is invented):
  * The toll tool speaks { game_id, draw_id?, count? } while the upstream
  * speaks integer seeds. The adapter maps a fixed game catalog to upstream
  * draw functions and derives the integer seeds DETERMINISTICALLY with
@@ -33,7 +33,7 @@
  *
  * Every result byte comes from a real upstream call. Same (game_id, draw_id)
  * always replays the same upstream params, so draw_id is a genuine
- * idempotency key — no upstream state is assumed or fabricated.
+ * idempotency key - no upstream state is assumed or fabricated.
  *
  * RESOLVE SEMANTICS (documented limitation): the upstream settle functions
  * require caller-supplied stake/outcome integers (stake_cents, bet_on,
@@ -41,17 +41,17 @@
  * carry. Inventing those values would fake the upstream, so the resolve tool
  * does NOT call a settle route: for provably-fair games the outcome IS the
  * settlement, and resolve returns the canonical outcome obtained by
- * re-executing the exact upstream draw call for (game_id, draw_id) —
+ * re-executing the exact upstream draw call for (game_id, draw_id) -
  * deterministic, verifiable, zero invented inputs. To proxy the true
  * stake-based settle routes (baccarat_settle, settle_moneyline,
- * settle_crash), the schema must grow stake/outcome params — noted, not
+ * settle_crash), the schema must grow stake/outcome params - noted, not
  * built here.
  *
  * Failure policy (fail closed): network/timeout/5xx -> 503
  * "exactodds_unavailable"; upstream 4xx / non-JSON / {ok:false} / missing
  * result -> 503 "exactodds_bad_response". Garbage is never passed through.
  *
- * No secrets, no money movement — pure read/compute proxy.
+ * No secrets, no money movement - pure read/compute proxy.
  */
 
 import { createHash } from "node:crypto";
@@ -88,7 +88,7 @@ export class ExactOddsUpstreamError extends Error {
   }
 }
 
-// ── canonical JSON + hashing ─────────────────────────────────────────────
+//  canonical JSON + hashing 
 
 export function canonicalJson(value) {
   if (value === null || typeof value !== "object") return JSON.stringify(value);
@@ -125,7 +125,7 @@ export function deriveDrawParams(game_id, draw_id) {
   };
 }
 
-// ── upstream fetch with timeout ──────────────────────────────────────────
+//  upstream fetch with timeout 
 
 /**
  * POST JSON to the upstream with an AbortController timeout.
@@ -191,7 +191,7 @@ export async function upstreamDrawRound(game, server_seed, client_seed, round, o
   };
 }
 
-// ── validators ───────────────────────────────────────────────────────────
+//  validators 
 // Return { ok:true, value } | { ok:false, code, reason }.
 
 function isNonEmptyString(v) {
@@ -251,7 +251,7 @@ export function validateExactoddsResolve(body) {
   return { ok: true, value: { game_id, draw_id } };
 }
 
-// ── runners (throw ExactOddsUpstreamError on dependency failure) ─────────
+//  runners (throw ExactOddsUpstreamError on dependency failure) 
 
 export async function runExactoddsDraw({ game_id, draw_id, count }, opts) {
   const game = DRAW_GAMES[game_id];
@@ -305,7 +305,7 @@ export async function runExactoddsResolve({ game_id, draw_id }, opts) {
   };
 }
 
-// ── receipt detail builders (shape-tested, used by the routes) ───────────
+//  receipt detail builders (shape-tested, used by the routes) 
 
 export function drawDetailOf(out) {
   return {

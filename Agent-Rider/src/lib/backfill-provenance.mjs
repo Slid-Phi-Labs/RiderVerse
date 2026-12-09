@@ -7,8 +7,8 @@
  * - Does not print ar_ keys or secrets.
  *
  * Heuristics (optional):
- * - Host Chat default roster agent_ids → lab
- * - name matching /smoke|test|selftest/i → smoke
+ * - Host Chat default roster agent_ids -> lab
+ * - name matching /smoke|test|selftest/i -> smoke
  * - else leave unknown
  *
  * Usage (operator machine with SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY):
@@ -67,9 +67,9 @@ console.log(
   `backfill-provenance: dry=${!APPLY} candidates=${candidates.length} lab_roster_ids=${labIds.size}`
 );
 for (const c of candidates.slice(0, 50)) {
-  console.log(`  ${c.id}  ${c.from} → ${c.to}  name=${JSON.stringify(c.name)}`);
+  console.log(`  ${c.id}  ${c.from} -> ${c.to}  name=${JSON.stringify(c.name)}`);
 }
-if (candidates.length > 50) console.log(`  … +${candidates.length - 50} more`);
+if (candidates.length > 50) console.log(`  ... +${candidates.length - 50} more`);
 
 if (!APPLY) {
   console.log("backfill-provenance: dry-run only (pass --apply to write). No data destroyed.");

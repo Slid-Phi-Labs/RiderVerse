@@ -5,7 +5,7 @@ import {
 } from "@/lib/host-attestation";
 
 /**
- * Host attestation evidence entry — PARKED NOT LIVE.
+ * Host attestation evidence entry - PARKED NOT LIVE.
  * Always 501 { error: "host_attestation_planned", status: "not_live" }.
  * Does not produce Nitro/SEV quotes.
  */

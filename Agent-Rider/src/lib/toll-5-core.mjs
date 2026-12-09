@@ -1,5 +1,5 @@
 /**
- * Toll 5 — verification oracle / exactness attestations: pure logic core.
+ * Toll 5 - verification oracle / exactness attestations: pure logic core.
  * Selftest-importable. TypeScript routes import this .mjs directly
  * (same pattern as toll-3-core.mjs).
  *
@@ -16,7 +16,7 @@
  * The default is a stub that byte-compares the claimed stdout against a
  * simulated stdout on two seats (same-stdout-or-refuse).
  *
- * A "refuse" result is a SUCCESSFUL check with a negative outcome —
+ * A "refuse" result is a SUCCESSFUL check with a negative outcome -
  * it is never raised as an error.
  *
  * Money: integer micro-USDC only. 10c = 100_000. No float arithmetic.
@@ -103,7 +103,7 @@ export function validateCheckResult(res) {
 /**
  * Build the unsigned attestation payload for a completed check.
  * attestation_id is deterministic: "at_" + sha256(canonical(core))[:16].
- * Returns { attestation_id, payload } — the caller signs payload.
+ * Returns { attestation_id, payload } - the caller signs payload.
  */
 export function buildAttestationPayload({ artifact, claim, checkResult, checked_at }) {
   if (!Number.isInteger(checked_at))

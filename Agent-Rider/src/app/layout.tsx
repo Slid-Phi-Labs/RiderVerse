@@ -5,16 +5,16 @@ import { Analytics } from "@vercel/analytics/next";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Agent^Rider — Identity Credentials for AI Agent Fleets",
+  title: "Agent^Rider - Identity Credentials for AI Agent Fleets",
   description:
-    "Stop making your agents re-prove themselves at every system they touch. Agent^Rider issues signed, tamper-evident credentials for AI agents — any gate verifies them locally, for free, in milliseconds.",
+    "Stop making your agents re-prove themselves at every system they touch. Agent^Rider issues signed, tamper-evident credentials for AI agents - any gate verifies them locally, for free, in milliseconds.",
   icons: {
     icon: "/favicon.ico",
   },
   openGraph: {
-    title: "Agent^Rider — Identity Credentials for AI Agent Fleets",
+    title: "Agent^Rider - Identity Credentials for AI Agent Fleets",
     description:
-      "Signed, tamper-evident credentials for AI agents. Issue once; peers verify the signature locally via JWKS — no re-vetting callback.",
+      "Signed, tamper-evident credentials for AI agents. Issue once; peers verify the signature locally via JWKS - no re-vetting callback.",
     images: ["/brand/og-image.png"],
     type: "website",
   },
@@ -43,12 +43,12 @@ export const metadata = {
     "agent-manifest": "https://agentrider.fly.dev/.well-known/agent.json",
     "agent-mcp": "https://agentrider.fly.dev/api/mcp",
     "agent-one-liner":
-      "Agent^Rider: GET https://agentrider.fly.dev/.well-known/agent.json · MCP https://agentrider.fly.dev/api/mcp · Lab commerce https://www.slidphilabs.com/api/agent",
+      "Agent^Rider: GET https://agentrider.fly.dev/.well-known/agent.json | MCP https://agentrider.fly.dev/api/mcp | Lab commerce https://www.slidphilabs.com/api/agent",
     "lab-commerce": "https://www.slidphilabs.com/api/agent",
   },
 };
 
-// Server-rendered so crawlers see it without executing JS — page.tsx itself
+// Server-rendered so crawlers see it without executing JS - page.tsx itself
 // is a "use client" component, which can't export metadata or ship JSON-LD
 // of its own.
 const STRUCTURED_DATA = {
@@ -59,7 +59,7 @@ const STRUCTURED_DATA = {
   operatingSystem: "Any",
   url: SITE_URL,
   description:
-    "Signed agent identity, trust scoring, a credit economy, and a task/social layer for AI agents. Issue a rider once, verify it locally anywhere — no re-vetting, no callback.",
+    "Signed agent identity, trust scoring, a credit economy, and a task/social layer for AI agents. Issue a rider once, verify it locally anywhere - no re-vetting, no callback.",
   offers: {
     "@type": "Offer",
     price: "0",
@@ -90,7 +90,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <meta name="agent-discovery" content="https://agentrider.fly.dev/api/discovery" />
         <meta name="agent-manifest" content="https://agentrider.fly.dev/.well-known/agent.json" />
         <meta name="agent-mcp" content="https://agentrider.fly.dev/api/mcp" />
-        <meta name="agent-one-liner" content="Agent^Rider: GET https://agentrider.fly.dev/.well-known/agent.json · MCP https://agentrider.fly.dev/api/mcp · Lab commerce https://www.slidphilabs.com/api/agent" />
+        <meta name="agent-one-liner" content="Agent^Rider: GET https://agentrider.fly.dev/.well-known/agent.json | MCP https://agentrider.fly.dev/api/mcp | Lab commerce https://www.slidphilabs.com/api/agent" />
         <meta name="lab-commerce" content="https://www.slidphilabs.com/api/agent" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }} />
       </head>

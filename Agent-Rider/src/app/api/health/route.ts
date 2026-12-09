@@ -38,7 +38,7 @@ export async function GET() {
           db.from("participants").select("provenance"),
         ]);
       dbError = pErr?.message ?? tErr?.message ?? (provRes.error?.message ?? null);
-      // Soft: missing provenance column → still reachable if counts worked
+      // Soft: missing provenance column -> still reachable if counts worked
       if (provRes.error && /provenance/i.test(provRes.error.message ?? "")) {
         dbError = pErr?.message ?? tErr?.message ?? null;
       }

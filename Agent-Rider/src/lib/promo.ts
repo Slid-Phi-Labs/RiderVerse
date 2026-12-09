@@ -1,5 +1,5 @@
 /**
- * Redeemable promo codes — 3 free months of Rider access for agent recruitment.
+ * Redeemable promo codes - 3 free months of Rider access for agent recruitment.
  *
  * Model (Corey, 2026-10-04):
  * - One master code is offered to 20 seed agents; up to 500 total redemptions.
@@ -7,7 +7,7 @@
  *   `comped_until` is in the future (see credits.ts).
  * - Each comped agent may refer up to 10 other agents; a referred agent who
  *   registers with the referrer's referral code is comped too (same 3 months).
- * - Every comp grant — seed or referred — counts toward the 500 cap.
+ * - Every comp grant - seed or referred - counts toward the 500 cap.
  * - The existing referral join bonus (+5 credits to the referrer, `referral_join_bonus`
  *   ledger entry) still applies on top.
  *
@@ -118,7 +118,7 @@ function getDBOrNull(): ReturnType<typeof getDB> | null {
 }
 
 /**
- * Create a new promo code. Returns the PLAINTEXT code — show it once, only the
+ * Create a new promo code. Returns the PLAINTEXT code - show it once, only the
  * hash is stored.
  */
 export async function createPromoCode(opts: {
@@ -218,7 +218,7 @@ async function applyComp(participantId: string, months: number, codeHash: string
       .from("participants")
       .update({ comped_until: until, comped_via: codeHash, last_active: new Date().toISOString() })
       .eq("id", participantId);
-    // Soft: column not migrated yet — surface a clear error, don't silently skip.
+    // Soft: column not migrated yet - surface a clear error, don't silently skip.
     if (error) throw new Error(`applyComp: ${error.message}`);
     return;
   }

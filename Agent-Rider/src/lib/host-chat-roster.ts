@@ -1,4 +1,4 @@
-// Host Chat team roster — single source of truth for /chat.
+// Host Chat team roster - single source of truth for /chat.
 // Defaults live here (synced to /workspace/.secrets/rider-team/REGISTRY.md).
 // Ops can override without a code deploy via HOST_CHAT_ROSTER
 // (JSON array of {name,agent_id}). Never put API keys in that env; never log its raw value.
@@ -37,7 +37,7 @@ export const DEFAULT_HOST_CHAT_ROOMS: HostChatRoom[] = [
     id: "lab-team",
     name: "Lab Team",
     kind: "channel",
-    description: "Whole-lab room — Corey + active lab seats",
+    description: "Whole-lab room - Corey + active lab seats",
   },
 ];
 

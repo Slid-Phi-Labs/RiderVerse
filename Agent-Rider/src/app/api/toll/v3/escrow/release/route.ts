@@ -19,22 +19,22 @@ import {
 } from "@/lib/toll-3-core.mjs";
 
 /**
- * Toll 3 — escrow release. REAL USDC settlement on Base.
+ * Toll 3 - escrow release. REAL USDC settlement on Base.
  *
  * On a valid lab-sealed delivery receipt the escrow wallet sends 99% of the
- * locked amount to the agent's payout wallet and 1% to the lab fee wallet —
+ * locked amount to the agent's payout wallet and 1% to the lab fee wallet -
  * two real Base USDC transfers via AwLPay, both idempotent.
  *
  * Safety rules:
  * - Escrows locked before real settlement (no deposit_tx_hash) can NEVER
- *   release real money → 409 escrow_predates_real_settlement.
- * - locked → releasing → released, each flip conditional. A retry on a row
+ *   release real money -> 409 escrow_predates_real_settlement.
+ * - locked -> releasing -> released, each flip conditional. A retry on a row
  *   stuck in "releasing" reuses the same idempotency keys, so AwLPay never
  *   double-sends; recovery is crash-safe.
  * - TOLL_FEE_WALLET must be set, or the release fails closed (the 1% must
  *   land somewhere real, never stranded).
  *
- * Flag TOLL3_ESCROW_LIVE default OFF → 503.
+ * Flag TOLL3_ESCROW_LIVE default OFF -> 503.
  */
 
 const CORS_HEADERS = {
@@ -67,7 +67,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "bad_delivery_receipt" }, { status: 400, headers: CORS_HEADERS });
   }
 
-  // Fail closed on receipt verification: unknown kid / bad sig / malformed → 400 with reason.
+  // Fail closed on receipt verification: unknown kid / bad sig / malformed -> 400 with reason.
   let receipt;
   try {
     receipt = verifyTollEnvelope(envelope, labJwks());
@@ -104,7 +104,7 @@ export async function POST(req: NextRequest) {
   }
   const row = escRow.data;
 
-  // Mock-era escrows never received real deposits — real money must never
+  // Mock-era escrows never received real deposits - real money must never
   // move against them.
   if (!row.deposit_tx_hash) {
     return NextResponse.json(
@@ -191,7 +191,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  // Append-only chain transfer log — fail open; the chain tx is the truth.
+  // Append-only chain transfer log - fail open; the chain tx is the truth.
   try {
     await db.from("toll_chain_transfers").insert([
       { kind: "release", ref_id: String(escrow_id), tx_hash: releaseTx, from_slot: "escrow", to_wallet: payoutWallet, amount_uusdc: net_uusdc, idempotency_key: `t3:release:${escrow_id}`, created_at: now },

@@ -5,7 +5,7 @@
  * (PCC roundtrip sections need the local codec binary; set
  *  PCC_BIN=<worktree>/src/pcc-bin/savant_codec2.)
  *
- * ≥30 assertions. Node builtins only — no side effects beyond spawning
+ * >=30 assertions. Node builtins only - no side effects beyond spawning
  * the local PCC binary in a temp dir.
  */
 
@@ -46,14 +46,14 @@ function ok(cond, label) {
   assert.ok(cond, label);
 }
 
-// ── limits constants ────────────────────────────────────────────────────
+//  limits constants 
 ok(PCC_MAX_DECODED_BYTES === 4 * 1024 * 1024, "compress cap is 4MB");
 ok(PCC_ENCODE_TIMEOUT_MS === 90_000, "encode timeout 90s");
 ok(PCC_DECODE_TIMEOUT_MS === 60_000, "decode timeout 60s");
 ok(PCC_MAX_BLOB_BYTES === 8 * 1024 * 1024, "verify blob cap 8MB");
 ok(ATTEST_MAX_BODY_BYTES === 64 * 1024, "attest body cap 64KB");
 
-// ── validatePccCompress ─────────────────────────────────────────────────
+//  validatePccCompress 
 {
   const good = Buffer.from("hello world").toString("base64");
   const v = validatePccCompress({ data_base64: good });
@@ -71,7 +71,7 @@ ok(ATTEST_MAX_BODY_BYTES === 64 * 1024, "attest body cap 64KB");
   ok(tv.ok === false && tv.code === "input_too_large", "compress rejects over-cap input");
 }
 
-// ── pricing math (perMbUusdc boundaries) ────────────────────────────────
+//  pricing math (perMbUusdc boundaries) 
 // perMbUusdc lives in toll-tools.ts; lock the formula here AND confirm the
 // live implementation carries the identical arithmetic.
 function perMbUusdc(bytesIn) {
@@ -91,7 +91,7 @@ ok(perMbUusdc(4_000_000) === 40_000, "pricing: 4MB cap = 40,000 ($0.04)");
   );
 }
 
-// ── real-binary PCC roundtrip (needs PCC_BIN) ───────────────────────────
+//  real-binary PCC roundtrip (needs PCC_BIN) 
 const PCC = process.env.PCC_BIN ?? "/app/pcc-bin/savant_codec2";
 let haveBinary = true;
 try {
@@ -101,10 +101,10 @@ try {
   haveBinary = e?.code !== "ENOENT";
 }
 if (!haveBinary) {
-  console.log("PCC binary missing at", PCC, "— skipping binary tests");
+  console.log("PCC binary missing at", PCC, "- skipping binary tests");
 } else {
   // Compressible 16KB input: bake-off should produce an output file.
-  const raw = Buffer.from("agent-rider toll tools wave1 · ".repeat(512));
+  const raw = Buffer.from("agent-rider toll tools wave1 | ".repeat(512));
   const dir = mkdtempSync(join(tmpdir(), "wave1self-"));
   try {
     writeFileSync(join(dir, "in.bin"), raw);
@@ -151,7 +151,7 @@ if (!haveBinary) {
     ok(vresBad.result === "refuse", "runPccVerify refuses on sha256 mismatch");
     ok(vresBad.detail.refusal === "sha256_mismatch", "verify refuse names sha256_mismatch");
 
-    // runPccCompress refuse path (incompressible random input → no output file)
+    // runPccCompress refuse path (incompressible random input -> no output file)
     const noise = randomBytes(4096);
     const nv = validatePccCompress({ data_base64: noise.toString("base64") });
     ok(nv.ok === true, "compress validator accepts random input shape");
@@ -163,7 +163,7 @@ if (!haveBinary) {
   }
 }
 
-// ── validatePccVerify shapes ────────────────────────────────────────────
+//  validatePccVerify shapes 
 {
   ok(validatePccVerify(null).ok === false, "verify rejects null body");
   ok(validatePccVerify({ blob_base64: "eA==", orig_size: 1 }).ok === false, "verify rejects missing expected_sha256");
@@ -185,7 +185,7 @@ if (!haveBinary) {
   );
 }
 
-// ── attest-notarize ─────────────────────────────────────────────────────
+//  attest-notarize 
 {
   const v = validateAttestNotarize({ payload: { a: 1, note: "wave1" } });
   ok(v.ok === true, "notarize validator accepts plain object payload");
@@ -193,7 +193,7 @@ if (!haveBinary) {
   ok(res.result === "pass", "notarize runner passes");
   ok(typeof res.detail.payload_hash === "string" && res.detail.payload_hash.length === 64, "notarize detail has payload_hash");
   ok(res.detail.mode === "notarization", "notarize detail mode set");
-  // Same hash as the shared builder → we are metering, not reimplementing.
+  // Same hash as the shared builder -> we are metering, not reimplementing.
   const direct = buildNotarizationPayload({ payload: { a: 1, note: "wave1" }, attested_at: res.detail.attested_at });
   ok(direct.payload_hash === res.detail.payload_hash, "notarize hash equals shared builder output");
   ok(validateAttestNotarize({ payload: [1, 2] }).code === "bad_payload", "notarize rejects array payload");
@@ -213,7 +213,7 @@ if (!haveBinary) {
   ok(big.ok === false && big.code === "body_too_large", "notarize enforces 64KB cap");
 }
 
-// ── attest-exactness ────────────────────────────────────────────────────
+//  attest-exactness 
 {
   ok(validateAttestExactness(null).code === "malformed_request", "exactness rejects null body");
   ok(validateAttestExactness({ artifact: [1], claim: {} }).code === "bad_artifact", "exactness rejects array artifact");
@@ -231,7 +231,7 @@ if (!haveBinary) {
   const pv = validateAttestExactness({ artifact, claim: { stdout: seatOut } });
   const pres = runAttestExactness(pv.value);
   ok(pres.result === "pass", "exactness passes on matching stdout");
-  // OracleError path: claim without string stdout → run throws (route maps to 400).
+  // OracleError path: claim without string stdout -> run throws (route maps to 400).
   const ov = validateAttestExactness({ artifact, claim: { stdout: 42 } });
   let oracleErr = null;
   try {
@@ -242,7 +242,7 @@ if (!haveBinary) {
   ok(oracleErr !== null && oracleErr.constructor.name === "OracleError", "exactness run throws OracleError on bad claim");
 }
 
-// ── receipt plumbing helpers ────────────────────────────────────────────
+//  receipt plumbing helpers 
 {
   ok(
     canonicalInputBytes("pcc-compress", "abc").toString("utf8").startsWith("pcc-compress:"),
@@ -254,7 +254,7 @@ if (!haveBinary) {
   ok(id1 !== id2, "receipt ids unique");
 }
 
-// ── route contract: every new route carries the required response fields ─
+//  route contract: every new route carries the required response fields 
 {
   const routeDir = join(__dirname, "../app/api/toll/tools");
   const required = ["live:", "metered:", "price_usd", "receipt_id", "envelope", "usage:", "payer:"];

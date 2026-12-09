@@ -22,7 +22,7 @@ import { TOOL_SCHEMAS_WAVE2 } from "./toll-tools-schemas-wave2";
 import { TOOL_SCHEMAS_WAVE3 } from "./toll-tools-schemas-wave3";
 
 const TOLL_AUTH =
-  "Authorization: Bearer ar_… (toll API key from POST /api/agents) or X-Merchant-Key (caller pays)";
+  "Authorization: Bearer ar_... (toll API key from POST /api/agents) or X-Merchant-Key (caller pays)";
 
 export const TOLL_SCHEMAS: TollEndpointSchema[] = [
   {
@@ -30,7 +30,7 @@ export const TOLL_SCHEMAS: TollEndpointSchema[] = [
     method: "POST",
     auth: TOLL_AUTH,
     price: "$0.005/query after 100 free/month",
-    gate: "Gate 1 — identity verify",
+    gate: "Gate 1 - identity verify",
     body_schema: {
       type: "object",
       required: ["rider"],
@@ -43,7 +43,7 @@ export const TOLL_SCHEMAS: TollEndpointSchema[] = [
     method: "POST",
     auth: TOLL_AUTH,
     price: "$0.02/lookup",
-    gate: "Gate 2 — discovery lookup",
+    gate: "Gate 2 - discovery lookup",
     body_schema: {
       type: "object",
       required: ["query"],
@@ -61,7 +61,7 @@ export const TOLL_SCHEMAS: TollEndpointSchema[] = [
     method: "POST",
     auth: TOLL_AUTH,
     price: "$9/month per capability (Stripe subscription)",
-    gate: "Gate 2 — promoted placement",
+    gate: "Gate 2 - promoted placement",
     body_schema: {
       type: "object",
       required: ["capability_id"],
@@ -77,13 +77,13 @@ export const TOLL_SCHEMAS: TollEndpointSchema[] = [
     method: "POST",
     auth: TOLL_AUTH,
     price: "1% of escrowed amount (realized at release)",
-    gate: "Gate 3 — escrow lock",
+    gate: "Gate 3 - escrow lock",
     body_schema: {
       type: "object",
       required: ["agent_id", "amount_uusdc", "job_id", "job_spec_hash", "timeout_sec", "deposit_tx_hash", "payer_sig", "payout_wallet"],
       properties: {
         agent_id: { type: "string" },
-        amount_uusdc: { type: "integer", minimum: 10000, description: "micro-USDC (1 USDC = 1,000,000); min 1¢ so the 1% fee rounds to ≥1" },
+        amount_uusdc: { type: "integer", minimum: 10000, description: "micro-USDC (1 USDC = 1,000,000); min 1¢ so the 1% fee rounds to >=1" },
         job_id: { type: "string" },
         job_spec_hash: { type: "string" },
         timeout_sec: { type: "integer", minimum: 1 },
@@ -97,11 +97,11 @@ export const TOLL_SCHEMAS: TollEndpointSchema[] = [
       agent_id: "a4fbaf7cafaf3016",
       amount_uusdc: 1000000,
       job_id: "job-1",
-      job_spec_hash: "sha256:…",
+      job_spec_hash: "sha256:...",
       timeout_sec: 3600,
-      deposit_tx_hash: "0x…",
-      payer_sig: "0x…",
-      payout_wallet: "0x…",
+      deposit_tx_hash: "0x...",
+      payer_sig: "0x...",
+      payout_wallet: "0x...",
     },
   },
   {
@@ -109,7 +109,7 @@ export const TOLL_SCHEMAS: TollEndpointSchema[] = [
     method: "POST",
     auth: TOLL_AUTH,
     price: "1% of escrowed amount",
-    gate: "Gate 3 — escrow release",
+    gate: "Gate 3 - escrow release",
     body_schema: {
       type: "object",
       required: ["escrow_id", "delivery_receipt_envelope"],
@@ -125,7 +125,7 @@ export const TOLL_SCHEMAS: TollEndpointSchema[] = [
     method: "POST",
     auth: TOLL_AUTH,
     price: "$0.01/issue",
-    gate: "Gate 4 — grant issue",
+    gate: "Gate 4 - grant issue",
     body_schema: {
       type: "object",
       required: ["agent_id", "cap_uusdc", "grantor", "scope", "not_before", "not_after"],
@@ -153,7 +153,7 @@ export const TOLL_SCHEMAS: TollEndpointSchema[] = [
     method: "POST",
     auth: TOLL_AUTH,
     price: "$0.005/check",
-    gate: "Gate 4 — grant check",
+    gate: "Gate 4 - grant check",
     body_schema: {
       type: "object",
       required: ["action", "amount_uusdc", "grant_envelope"],
@@ -172,7 +172,7 @@ export const TOLL_SCHEMAS: TollEndpointSchema[] = [
     method: "POST",
     auth: TOLL_AUTH,
     price: "$0.10/check",
-    gate: "Gate 5 — CuNi exactness check",
+    gate: "Gate 5 - CuNi exactness check",
     body_schema: {
       type: "object",
       required: ["artifact", "claim"],
@@ -193,7 +193,7 @@ export const TOLL_SCHEMAS: TollEndpointSchema[] = [
     method: "POST",
     auth: TOLL_AUTH,
     price: "1% of staked amount (metered via Stripe; full deposit stands as slashable collateral)",
-    gate: "Gate 6 — bond stake",
+    gate: "Gate 6 - bond stake",
     body_schema: {
       type: "object",
       required: ["agent_id", "amount_uusdc", "conditions", "deposit_tx_hash", "payer_sig", "payout_wallet"],
@@ -225,9 +225,9 @@ export const TOLL_SCHEMAS: TollEndpointSchema[] = [
       agent_id: "a4fbaf7cafaf3016",
       amount_uusdc: 1000000,
       conditions: [{ on: "oracle_refuse", slash_pct: 50 }],
-      deposit_tx_hash: "0x…",
-      payer_sig: "0x…",
-      payout_wallet: "0x…",
+      deposit_tx_hash: "0x...",
+      payer_sig: "0x...",
+      payout_wallet: "0x...",
     },
   },
   {
@@ -235,7 +235,7 @@ export const TOLL_SCHEMAS: TollEndpointSchema[] = [
     method: "POST",
     auth: TOLL_AUTH,
     price: "1% of staked amount",
-    gate: "Gate 6 — bond slash",
+    gate: "Gate 6 - bond slash",
     body_schema: {
       type: "object",
       required: ["bond_id", "trigger", "evidence_envelope"],
@@ -255,7 +255,7 @@ export const TOLL_SCHEMAS: TollEndpointSchema[] = [
     method: "POST",
     auth: TOLL_AUTH,
     price: "$0.02/export",
-    gate: "Gate 7 — memory transfer",
+    gate: "Gate 7 - memory transfer",
     body_schema: {
       type: "object",
       required: ["agent_id", "to_host", "memories"],
@@ -268,7 +268,7 @@ export const TOLL_SCHEMAS: TollEndpointSchema[] = [
     },
     example: { agent_id: "a4fbaf7cafaf3016", to_host: "host-b", memories: [] },
   },
-  // ── Toll Tools shelf (10 metered micro-tools) ──────────────────────────
+  //  Toll Tools shelf (10 metered micro-tools) 
   ...TOOL_SCHEMAS_WAVE1,
   ...TOOL_SCHEMAS_WAVE2,
   ...TOOL_SCHEMAS_WAVE3,
@@ -278,7 +278,7 @@ export function tollSchemaDoc() {
   return {
     live: true,
     auth: TOLL_AUTH,
-    register: "POST /api/agents → { agent_id, api_key } — self-service, no human needed",
+    register: "POST /api/agents -> { agent_id, api_key } - self-service, no human needed",
     funding:
       "Gates 3 and 6 settle in real USDC on Base (native USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913). Send USDC to the lab escrow address and pass the deposit tx hash.",
     wallets: {

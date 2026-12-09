@@ -11,6 +11,6 @@ export async function POST(req: NextRequest) {
     ok: true,
     gate_level: "L2",
     agent: gate.rider.agent_id,
-    message: `Checkout authorized for ${gate.rider.agent_id} — no callback to a trust service was made, just a local signature check.`,
+    message: `Checkout authorized for ${gate.rider.agent_id} - no callback to a trust service was made, just a local signature check.`,
   });
 }

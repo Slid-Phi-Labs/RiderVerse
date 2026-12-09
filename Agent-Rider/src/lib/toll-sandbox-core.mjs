@@ -1,5 +1,5 @@
 /**
- * Toll-gate corruption sandbox — pure decision engine.
+ * Toll-gate corruption sandbox - pure decision engine.
  *
  * "Let me break a field in staging and watch the gate refuse dispatch."
  *
@@ -7,7 +7,7 @@
  * (envelope signature verification, grant policy, exactness checks) but
  * performs ZERO side effects: no DB writes, no attestation signing, no
  * metering, no settlement, no charge. It is pure: every DB-dependent input
- * (revocation state, spend totals) is injected by the caller — the Next.js
+ * (revocation state, spend totals) is injected by the caller - the Next.js
  * route performs read-only lookups; tests inject fixtures.
  *
  * No Next.js, no DB, no network, no signing key. Selftest-importable.
@@ -23,7 +23,7 @@ import {
 } from "./toll-5-core.mjs";
 
 /** The public demo credential. Documented in SANDBOX.md. It authorizes
- *  NOTHING real — presenting it routes the request into the sandbox
+ *  NOTHING real - presenting it routes the request into the sandbox
  *  handler, which can never mint an attestation or touch state. */
 export const DEFAULT_SANDBOX_DEMO_KEY = "sk_sandbox_demo";
 
@@ -34,7 +34,7 @@ export function sandboxDemoKey() {
 /**
  * True iff the presented credential is the public demo key.
  * Fail-safe: if an operator misconfigures TOLL_SANDBOX_DEMO_KEY to look like
- * a real billing key (ar_…), it is NOT treated as sandbox — it falls through
+ * a real billing key (ar_...), it is NOT treated as sandbox - it falls through
  * to normal auth and fails there unless genuinely valid.
  */
 export function isSandboxCredential(bearerToken, merchantKey) {
@@ -47,7 +47,7 @@ export function isSandboxCredential(bearerToken, merchantKey) {
  * Map a toll-receipt envelope verification failure to a refusal code.
  * The live v4 route collapses every envelope failure to "bad_signature";
  * the sandbox refines the code so a researcher can see WHICH check fired.
- * Same failure, more precise label — never a different verdict.
+ * Same failure, more precise label - never a different verdict.
  */
 export function classifyEnvelopeError(message) {
   const m = String(message ?? "");
@@ -69,12 +69,12 @@ function isInt(v) {
   return typeof v === "number" && Number.isInteger(v);
 }
 
-// ── v4: delegation-grant check ──────────────────────────────────────────
+//  v4: delegation-grant check 
 // Split into two pure phases so the route can interleave its read-only DB
 // lookups (revocation, spends) exactly where the live route does them.
 
 /**
- * Phase 1 — input shape + envelope signature. No DB.
+ * Phase 1 - input shape + envelope signature. No DB.
  * Returns { decision, refusal_code, checks_run, http_status, payload? }.
  * payload is present only when decision is still undecided (signature ok).
  */
@@ -141,7 +141,7 @@ export function sandboxV4Verify({
 }
 
 /**
- * Phase 2 — pure grant policy (checkGrantPure). The caller supplies the
+ * Phase 2 - pure grant policy (checkGrantPure). The caller supplies the
  * read-only lookup results: revoked (bool) and spentTotal (int).
  */
 export function sandboxV4Policy({
@@ -175,8 +175,8 @@ export function sandboxV4Policy({
   };
 }
 
-// ── v5: exactness check ─────────────────────────────────────────────────
-// Fully pure — no DB reads in the live pipeline either.
+//  v5: exactness check 
+// Fully pure - no DB reads in the live pipeline either.
 
 export function sandboxV5Decide({ artifact, claim }) {
   const checks_run = ["request_shape"];
@@ -212,7 +212,7 @@ export function sandboxV5Decide({ artifact, claim }) {
   };
 }
 
-// ── v1: rider-JWT verify ────────────────────────────────────────────────
+//  v1: rider-JWT verify 
 // The route performs verifyRider(token) (pure JWT check, no DB) and injects
 // the result; this maps it to the sandbox verdict. Same reason strings as live.
 

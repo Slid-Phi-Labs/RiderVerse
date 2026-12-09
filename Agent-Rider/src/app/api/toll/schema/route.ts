@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { tollSchemaDoc } from "@/lib/toll-schemas";
 
 /**
- * GET /api/toll/schema — machine-readable discovery for every toll endpoint.
+ * GET /api/toll/schema - machine-readable discovery for every toll endpoint.
  *
  * An agent that gets a 400/401 from any toll route fetches this instead of
  * guessing field shapes. No auth needed: schemas are public.

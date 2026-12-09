@@ -1,4 +1,4 @@
-"""RiderXL group-agent spend governance — lab-only, MOCK only."""
+"""RiderXL group-agent spend governance - lab-only, MOCK only."""
 
 from .service import (
     GroupSpendService, SpendRefused, VoteError, ProposalError,

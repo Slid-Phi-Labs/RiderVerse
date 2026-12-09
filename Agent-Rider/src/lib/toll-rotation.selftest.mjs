@@ -8,7 +8,7 @@
  *  (d) unknown kids fail closed with "unknown_kid";
  *  (e) a stale verifier (pre-rotation JWKS snapshot) fails closed, never passes;
  *  (f) old Rider-key receipts still verify (backwards compat);
- *  (g) the full rotation walkthrough: grace period → revoke → old refused, new ok.
+ *  (g) the full rotation walkthrough: grace period -> revoke -> old refused, new ok.
  *
  * Ephemeral keypairs only. Saves/restores process.env. No network, no DB.
  * Run: cd src && npm run selftest:toll-rotation
@@ -42,7 +42,7 @@ function throws(fn, re, msg) {
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-// ── ephemeral fixtures ─────────────────────────────────────────────────────
+//  ephemeral fixtures 
 function ephemeralKey() {
   const { privateKey, publicKey } = generateKeyPairSync("ec", {
     namedCurve: "prime256v1",
@@ -84,7 +84,7 @@ function baseEnv() {
   delete process.env.TOLL_PREVIOUS_PUBLIC_JWKS;
 }
 
-// ── 1. toll-signed receipt verifies; kid != rider kid ──────────────────────
+//  1. toll-signed receipt verifies; kid != rider kid 
 {
   baseEnv();
   const env = signTollPayload({ t: 1 });
@@ -99,7 +99,7 @@ function baseEnv() {
   deq(jwks.revoked, [], "revoked list starts empty");
 }
 
-// ── 2. missing TOLL_SIGNING_KEY → throws, NO fallback to rider key ─────────
+//  2. missing TOLL_SIGNING_KEY -> throws, NO fallback to rider key 
 {
   baseEnv();
   delete process.env.TOLL_SIGNING_KEY;
@@ -125,7 +125,7 @@ function baseEnv() {
   restoreEnv();
 }
 
-// ── 3. revoked kid → revoked_kid (recognizable, fail closed) ────────────────
+//  3. revoked kid -> revoked_kid (recognizable, fail closed) 
 {
   baseEnv();
   const envA = signTollPayload({ t: 3 });
@@ -155,7 +155,7 @@ function baseEnv() {
   throws(() => parseRevokedKids("kid:not-a-date"), /malformed/, "bad timestamp throws");
 }
 
-// ── 4. unknown kid → unknown_kid ────────────────────────────────────────────
+//  4. unknown kid -> unknown_kid 
 {
   baseEnv();
   const forged = signTollPayload(
@@ -174,7 +174,7 @@ function baseEnv() {
   );
 }
 
-// ── 5. stale verifier: pre-rotation JWKS snapshot fails closed ──────────────
+//  5. stale verifier: pre-rotation JWKS snapshot fails closed 
 {
   baseEnv(); // TOLL_A is the signer
   const kidBefore = tollSignerKid();
@@ -191,7 +191,7 @@ function baseEnv() {
   ok(freshOk, "fresh JWKS verifies the rotated receipt");
 }
 
-// ── 6. old Rider-key receipts still verify (backwards compat) ───────────────
+//  6. old Rider-key receipts still verify (backwards compat) 
 {
   baseEnv();
   const riderEnv = signTollPayload(
@@ -205,7 +205,7 @@ function baseEnv() {
   );
 }
 
-// ── 7. rotation walkthrough: grace → revoke ─────────────────────────────────
+//  7. rotation walkthrough: grace -> revoke 
 {
   baseEnv(); // TOLL_A signs
   const envV1 = signTollPayload({ t: 7 });
@@ -227,7 +227,7 @@ function baseEnv() {
   const envV2 = signTollPayload({ t: 8 });
   eq(verifyTollEnvelope(envV2, jwksGrace).t, 8, "new receipt verifies during grace");
 
-  // step 4: grace over — mark old kid revoked (it STAYS listed)
+  // step 4: grace over - mark old kid revoked (it STAYS listed)
   process.env.TOLL_REVOKED_KIDS = `${kidV1}:2026-10-08T13:00:00Z`;
   const jwksRevoked = labJwks();
   throws(
@@ -253,7 +253,7 @@ function baseEnv() {
   );
 }
 
-// ── 8. rider.ts getJwks publishes the contract shape ────────────────────────
+//  8. rider.ts getJwks publishes the contract shape 
 {
   const src = readFileSync(join(__dirname, "rider.ts"), "utf8");
   ok(/revoked/.test(src), "rider.ts getJwks mentions revoked");

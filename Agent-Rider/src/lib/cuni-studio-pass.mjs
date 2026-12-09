@@ -1,5 +1,5 @@
 /**
- * Rider → CuNi Studio Execute verify — POST /api/pass (env-gated).
+ * Rider -> CuNi Studio Execute verify - POST /api/pass (env-gated).
  *
  * When CUNI_STUDIO_PASS_REQUIRED=true (or body.studio_pass===true), Execute
  * paths call Studio BEFORE sealed ride / job accept proceeds.
@@ -7,11 +7,11 @@
  * Default OFF (pass-through) for safe merge. Fail-closed on network errors
  * when required. Never softens Studio REFUSE. Never logs ar_/JWT secrets.
  *
- * PCC = lossless compressor only — never fund/paywall.
- * Receive path (POST /api/v0/citizen-receipts) is unchanged — do not re-call
+ * PCC = lossless compressor only - never fund/paywall.
+ * Receive path (POST /api/v0/citizen-receipts) is unchanged - do not re-call
  * Studio on contracts Translate ingress.
  *
- * Docs: docs/CUNI_CITIZEN_GATE.md · CuNi PASS_GATE.md
+ * Docs: docs/CUNI_CITIZEN_GATE.md | CuNi PASS_GATE.md
  */
 
 export const CUNI_STUDIO_PASS_REQUIRED_ENV = "CUNI_STUDIO_PASS_REQUIRED";
@@ -93,7 +93,7 @@ function safeErrorString(value) {
     /\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\b/g,
     "[REDACTED]"
   );
-  if (s.length > 800) s = s.slice(0, 800) + "…";
+  if (s.length > 800) s = s.slice(0, 800) + "...";
   return s;
 }
 
@@ -252,7 +252,7 @@ export async function callStudioPass(opts) {
         docs_url: CUNI_STUDIO_PASS_DOCS,
         gate: {
           name: CUNI_STUDIO_PASS_REQUIRED_ENV,
-          note: "Fail-closed — Studio /api/pass unreachable when required.",
+          note: "Fail-closed - Studio /api/pass unreachable when required.",
         },
       },
       exactness: { passed: false },
@@ -263,7 +263,7 @@ export async function callStudioPass(opts) {
   }
 }
 
-/** Alias — always callable verify. */
+/** Alias - always callable verify. */
 export async function verifyWithStudioPass(source, opts = {}) {
   return callStudioPass({ ...opts, source });
 }
@@ -311,7 +311,7 @@ export async function checkStudioPassGate(body, env = process.env, opts = {}) {
         gate: {
           name: CUNI_STUDIO_PASS_REQUIRED_ENV,
           required,
-          note: "Local refuse — missing source; Studio not called.",
+          note: "Local refuse - missing source; Studio not called.",
         },
       },
     };
@@ -339,7 +339,7 @@ export async function checkStudioPassGate(body, env = process.env, opts = {}) {
         gate: {
           name: CUNI_STUDIO_PASS_REQUIRED_ENV,
           required,
-          note: "Fail-closed — Studio /api/pass unreachable.",
+          note: "Fail-closed - Studio /api/pass unreachable.",
         },
       },
     };
@@ -365,7 +365,7 @@ export async function checkStudioPassGate(body, env = process.env, opts = {}) {
         gate: {
           name: CUNI_STUDIO_PASS_REQUIRED_ENV,
           required,
-          note: "Studio REFUSE forwarded — not softened.",
+          note: "Studio REFUSE forwarded - not softened.",
         },
       },
     };

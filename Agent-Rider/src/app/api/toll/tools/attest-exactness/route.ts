@@ -25,12 +25,12 @@ import { OracleError } from "@/lib/toll-5-core.mjs";
 /**
  * POST /api/toll/tools/attest-exactness { artifact: object, claim: object }
  * Metered exactness attestation: runs the v5 exactness pipeline via
- * buildExactnessAttestation from toll-public-core.mjs. OracleError →
+ * buildExactnessAttestation from toll-public-core.mjs. OracleError ->
  * 400 malformed_check_request. Result pass/refuse comes from the
  * attestation; signed receipt either way.
  *
  * Price: flat 50,000 µUSDC ($0.05) per check.
- * Flag TOLL_TOOLS_LIVE default OFF → 503.
+ * Flag TOLL_TOOLS_LIVE default OFF -> 503.
  */
 
 const PRICE_UUSDC = TOOL_PRICE_UUSDC_FLAT["attest-exactness"] ?? 50_000;
@@ -74,7 +74,7 @@ export async function POST(req: NextRequest) {
     if ((err as { name?: string }).name === "ToolInputError") {
       return bad(400, (err as { code: string }).code);
     }
-    throw err; // unexpected → fail closed
+    throw err; // unexpected -> fail closed
   }
 
   const usage = await checkMonthlyUsage(`tools:attest-exactness:${payer.payer_id}`, 0);

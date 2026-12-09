@@ -93,7 +93,7 @@ assert.equal(assertAttestationForSensitiveOp({ bogus: true }, {}).ok, true);
   assert.equal(r.body.error, "attestation_evidence_malformed");
 }
 
-// --- gate: on + good shape = still refuse (verify not implemented — fail-closed) ---
+// --- gate: on + good shape = still refuse (verify not implemented - fail-closed) ---
 {
   const r = assertAttestationForSensitiveOp(good, { ATTESTATION_REQUIRED: "1" });
   assert.equal(r.ok, false);

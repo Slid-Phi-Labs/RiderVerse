@@ -24,14 +24,14 @@ import {
 } from "@/lib/toll-tools-wave2.mjs";
 
 /**
- * Toll Tool — exactodds-draw ($0.01 per draw, 10,000 µUSDC).
+ * Toll Tool - exactodds-draw ($0.01 per draw, 10,000 µUSDC).
  * POST /api/toll/tools/exactodds-draw { game_id, draw_id?, count? }
- * → provably-fair draw via the real ExactOdds upstream
+ * -> provably-fair draw via the real ExactOdds upstream
  *   (https://exactodds-api.fly.dev, POST /v1/<program>/<function>).
  * game_id selects a fixed upstream draw function; integer seeds are derived
  * deterministically from (game_id, draw_id) via sha256, so draw_id is a real
  * idempotency key: same inputs replay the same upstream call. Fail closed on
- * any upstream failure. Flag TOLL_TOOLS_LIVE default OFF → 503.
+ * any upstream failure. Flag TOLL_TOOLS_LIVE default OFF -> 503.
  */
 
 const TOOL = "exactodds-draw" as const;
@@ -62,14 +62,14 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(payer.body, { status: payer.status, headers: TOOL_CORS_HEADERS });
   }
 
-  // 4. Validate input → 400 named codes.
+  // 4. Validate input -> 400 named codes.
   const body = await req.json().catch(() => null);
   const v = validateExactoddsDraw(body);
   if (v.ok === false) {
     return bad(400, v.code, v.reason ? { reason: v.reason } : undefined);
   }
 
-  // 5. Upstream draw (15s timeout). Dependency errors → named 503s;
+  // 5. Upstream draw (15s timeout). Dependency errors -> named 503s;
   //    anything unexpected throws (fail closed).
   let out;
   try {
@@ -96,7 +96,7 @@ export async function POST(req: NextRequest) {
     detail,
   });
 
-  // 8. Sign — fail closed without the toll signing key.
+  // 8. Sign - fail closed without the toll signing key.
   let envelope;
   try {
     envelope = signTollPayload(payload);
@@ -109,7 +109,7 @@ export async function POST(req: NextRequest) {
     .digest("hex")
     .slice(0, 16)}`;
 
-  // 9. Meter — fail-open, never blocks the result.
+  // 9. Meter - fail-open, never blocks the result.
   await meterToolUse(TOOL, PRICE_UUSDC, receipt_id);
 
   // 10. Response.

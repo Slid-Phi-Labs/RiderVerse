@@ -21,7 +21,7 @@ function SuccessInner() {
 
   useEffect(() => {
     if (!sessionId) {
-      setError("Missing session — if you just paid, refresh this page.");
+      setError("Missing session - if you just paid, refresh this page.");
       setLoading(false);
       return;
     }
@@ -56,11 +56,11 @@ function SuccessInner() {
         Merchant Gate is active
       </h1>
       <p style={{ color: "var(--muted)", marginBottom: 32 }}>
-        Your subscription is live. Here's your merchant API key — store it
+        Your subscription is live. Here's your merchant API key - store it
         somewhere safe, it won't be shown again.
       </p>
 
-      {loading && <p style={{ color: "var(--muted)" }}>Provisioning your key…</p>}
+      {loading && <p style={{ color: "var(--muted)" }}>Provisioning your key...</p>}
 
       {error && (
         <p style={{ color: "var(--crimson)" }}>
@@ -95,7 +95,7 @@ function SuccessInner() {
           color: "var(--gold)",
         }}
       >
-        ← Back to Agent^Rider
+        <- Back to Agent^Rider
       </a>
     </main>
   );

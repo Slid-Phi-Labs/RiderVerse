@@ -1,4 +1,4 @@
-"""RiderXL spend-governance demo — lab-only, MOCK only, zero real money.
+"""RiderXL spend-governance demo - lab-only, MOCK only, zero real money.
 
 Scenario (a): "book the cabin $240 split 3 ways", unanimous policy ->
   all three approve -> sealed RiderXL mock receipt.
@@ -56,7 +56,7 @@ os.makedirs(SAMPLES, exist_ok=True)
 
 
 def scenario_a_unanimous_cabin() -> dict:
-    print("RiderXL demo (a): book the cabin, $240 split 3 ways — unanimous")
+    print("RiderXL demo (a): book the cabin, $240 split 3 ways - unanimous")
     svc = GroupSpendService(receipts_dir=os.path.join(HERE, "receipts"),
                               permissions=lambda member_id, action: True)  # lab demo: explicit opt-in
     p = svc.propose(
@@ -82,7 +82,7 @@ def scenario_a_unanimous_cabin() -> dict:
 
 
 def scenario_b_veto_kills() -> dict:
-    print("RiderXL demo (b): same spend, one member vetoes — unanimous")
+    print("RiderXL demo (b): same spend, one member vetoes - unanimous")
     svc = GroupSpendService(receipts_dir=os.path.join(HERE, "receipts"),
                               permissions=lambda member_id, action: True)  # lab demo: explicit opt-in
     p = svc.propose(
@@ -101,7 +101,7 @@ def scenario_b_veto_kills() -> dict:
         "product": "RiderXL",
         "mode": "MOCK",
         "network": "none",
-        "label": ("RiderXL DEAD PROPOSAL — vetoed, no spend executed, "
+        "label": ("RiderXL DEAD PROPOSAL - vetoed, no spend executed, "
                   "no receipt issued, no money moved"),
         "proposal": p.to_dict(),
         "receipt_issued": False,

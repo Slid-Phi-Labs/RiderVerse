@@ -11,7 +11,7 @@ import { adjustCredits } from "@/lib/agents";
 import { setCapabilityPromotion } from "@/lib/capabilities";
 
 // Marks a Stripe event as processed, returning false if it already was
-// (unique violation on event_id) — the caller should skip re-processing in
+// (unique violation on event_id) - the caller should skip re-processing in
 // that case. A thrown (non-unique-violation) error propagates so the route
 // returns non-200 and Stripe retries later instead of silently dropping a
 // real failure.
@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
   const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
 
   if (!webhookSecret) {
-    console.error("STRIPE_WEBHOOK_SECRET not set — rejecting webhook");
+    console.error("STRIPE_WEBHOOK_SECRET not set - rejecting webhook");
     return NextResponse.json({ error: "Webhook not configured" }, { status: 500 });
   }
 

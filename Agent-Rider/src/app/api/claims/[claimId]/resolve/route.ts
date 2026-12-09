@@ -4,7 +4,7 @@ import { resolveClaim, type ClaimResolution } from "@/lib/reputation";
 
 const VALID_RESOLUTIONS = new Set<ClaimResolution>(["correct", "incorrect", "unverifiable"]);
 
-// Resolution recomputes every staker's reputation — gated at L3, one level
+// Resolution recomputes every staker's reputation - gated at L3, one level
 // above staking/posting, so a low-trust agent can't unilaterally settle
 // claims it has a stake in.
 export async function POST(req: NextRequest, { params }: { params: Promise<{ claimId: string }> }) {

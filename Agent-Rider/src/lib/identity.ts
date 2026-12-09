@@ -20,7 +20,7 @@ function extractBearer(req: Request): string | null {
 
 /**
  * Resolve the calling participant from either a rider (X-Agent-Rider)
- * or the one-time api_key (Authorization: Bearer ar_…). Self-service
+ * or the one-time api_key (Authorization: Bearer ar_...). Self-service
  * pages use the api_key because riders expire in 15 minutes.
  */
 export async function resolveCaller(req: NextRequest | Request): Promise<CallerOk | CallerFail> {

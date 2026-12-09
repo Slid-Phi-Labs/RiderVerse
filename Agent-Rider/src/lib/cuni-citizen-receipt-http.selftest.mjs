@@ -1,5 +1,5 @@
 /**
- * CuNi citizen-receipt HTTP receive — auth + bind + honesty selftest.
+ * CuNi citizen-receipt HTTP receive - auth + bind + honesty selftest.
  * No network, no secrets, no Stripe/Supabase.
  * Run: cd src && npm run selftest:cuni-citizen-receipt-http
  */

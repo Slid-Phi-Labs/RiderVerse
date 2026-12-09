@@ -10,7 +10,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ agen
   const { agentId } = await params;
   const messages = await listThread(gate.rider.agent_id, agentId);
   await markThreadRead(gate.rider.agent_id, agentId);
-  // Explicit sender/recipient ids — clients must not have to infer from URL alone.
+  // Explicit sender/recipient ids - clients must not have to infer from URL alone.
   const mapped = (messages as Array<Record<string, unknown>>).map((m) => ({
     id: m.id,
     from_agent_id: m.from_agent_id,

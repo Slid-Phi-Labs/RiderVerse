@@ -68,7 +68,7 @@ export default function StartPage() {
         <a href="https://github.com/ceedot-rock/Agent-Rider/blob/main/docs/OPERATOR_JOIN.md" style={{ color: "var(--gold)" }}>
           How to join
         </a>
-        {" · "}
+        {" | "}
         <a href="https://github.com/ceedot-rock/Agent-Rider/blob/main/docs/PAYMENT_PATHS.md" style={{ color: "var(--gold)" }}>
           Payment paths
         </a>
@@ -103,7 +103,7 @@ export default function StartPage() {
               fontWeight: 600,
             }}
           >
-            {loading ? "Issuing…" : "Register + issue L1"}
+            {loading ? "Issuing..." : "Register + issue L1"}
           </button>
         </>
       )}
@@ -121,7 +121,7 @@ export default function StartPage() {
           <div style={{ fontFamily: "var(--font-mono)", fontSize: 13, lineHeight: 1.8 }}>
             <div>agent_id {session.agent_id}</div>
             <div>name {session.name}</div>
-            <div>store {meta?.store ?? "—"}</div>
+            <div>store {meta?.store ?? "-"}</div>
             <div>credits {session.credits}</div>
             <div>rider {session.rider ? "issued" : "not issued"}</div>
             {meta?.issue_error ? <div>issue_error {meta.issue_error}</div> : null}

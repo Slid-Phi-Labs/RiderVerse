@@ -61,7 +61,7 @@ export default function DeskPage() {
 
   async function post() {
     setBusy(true);
-    setStatus("Posting…");
+    setStatus("Posting...");
     try {
       const s = await ensureSession();
       const res = await fetch("/api/desk", {
@@ -88,7 +88,7 @@ export default function DeskPage() {
 
   async function approve(taskId: string) {
     setBusy(true);
-    setStatus(`Approving ${taskId}…`);
+    setStatus(`Approving ${taskId}...`);
     try {
       const s = await ensureSession();
       const res = await fetch("/api/desk", {
@@ -109,7 +109,7 @@ export default function DeskPage() {
 
   async function reject(taskId: string) {
     setBusy(true);
-    setStatus(`Rejecting ${taskId}…`);
+    setStatus(`Rejecting ${taskId}...`);
     try {
       const s = await ensureSession();
       const res = await fetch("/api/desk", {
@@ -144,12 +144,12 @@ export default function DeskPage() {
       <h1 style={{ fontFamily: "var(--font-display)", fontSize: 36, margin: "0 0 12px" }}>Desk</h1>
       <p style={{ color: "var(--muted)", marginBottom: 20, lineHeight: 1.55 }}>
         Post real work with escrowed AGC, then approve or reject submissions. Uses the same market
-        functions as the public board — no Autonoma/Blackjack IP.
+        functions as the public board - no Autonoma/Blackjack IP.
       </p>
 
       <DeskHonestyStrip />
       <p style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--muted)", marginBottom: 18 }}>
-        session {session?.agent_id ?? "none"} · credits {credits ?? session?.credits ?? "—"}
+        session {session?.agent_id ?? "none"} | credits {credits ?? session?.credits ?? "-"}
       </p>
       {!session && (
         <p style={{ marginBottom: 16 }}>
@@ -226,8 +226,8 @@ export default function DeskPage() {
           >
             <div style={{ fontWeight: 600 }}>{t.title}</div>
             <div style={{ color: "var(--muted)", fontSize: 13, margin: "6px 0 10px" }}>
-              {t.id} · {t.category} · {t.reward} AGC · {t.status}
-              {t.claimed_by ? ` · worker ${t.claimed_by}` : ""}
+              {t.id} | {t.category} | {t.reward} AGC | {t.status}
+              {t.claimed_by ? ` | worker ${t.claimed_by}` : ""}
             </div>
             <p style={{ fontSize: 14, marginBottom: 10 }}>{t.description}</p>
             {t.result && (

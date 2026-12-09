@@ -12,7 +12,7 @@ const STEPS = [
   {
     n: "02",
     label: "Verify",
-    body: "We run the identity and clearance checks once — origin network, operator, scope. You don't build that pipeline yourself.",
+    body: "We run the identity and clearance checks once - origin network, operator, scope. You don't build that pipeline yourself.",
   },
   {
     n: "03",
@@ -176,10 +176,10 @@ export default function Home() {
             }}
           >
             Every new API your agents touch means rebuilding trust from
-            zero — or you building your own identity system to avoid it.
+            zero - or you building your own identity system to avoid it.
             Agent^Rider issues a signed, tamper-evident credential for each
             agent your fleet runs. Any gate verifies it locally, for free,
-            in milliseconds — no callback, no re-vetting.
+            in milliseconds - no callback, no re-vetting.
           </p>
           <div style={{ display: "flex", gap: 12 }}>
             <a
@@ -192,7 +192,7 @@ export default function Home() {
                 fontSize: 15,
               }}
             >
-              Get Merchant Gate — $12/mo
+              Get Merchant Gate - $12/mo
             </a>
             <a
               href="/verify"
@@ -294,7 +294,7 @@ export default function Home() {
             </div>
             <div>
               <span style={{ color: "var(--muted)" }}>clearance</span>{" "}
-              checkout · catalog
+              checkout | catalog
             </div>
             <div>
               <span style={{ color: "var(--muted)" }}>issued</span> just now
@@ -322,7 +322,7 @@ export default function Home() {
       </section>
 
 
-      {/* LIVE vs PARKED — plain English, no soft claims */}
+      {/* LIVE vs PARKED - plain English, no soft claims */}
       <section
         id="live-status"
         style={{
@@ -343,7 +343,7 @@ export default function Home() {
           LIVE VS PARKED
         </div>
         <p style={{ fontSize: 15, color: "var(--muted)", maxWidth: 720, margin: "0 0 18px", lineHeight: 1.55 }}>
-          What is actually on today — and what is not. No soft claims.
+          What is actually on today - and what is not. No soft claims.
         </p>
         <div
           style={{
@@ -365,7 +365,7 @@ export default function Home() {
               LIVE
             </div>
             <ul style={{ margin: 0, paddingLeft: 18, color: "var(--white)", fontSize: 14, lineHeight: 1.7 }}>
-              <li>Identity — signed rider JWT + JWKS</li>
+              <li>Identity - signed rider JWT + JWKS</li>
               <li>Agent DMs by agent_id</li>
               <li>XPay hop settle (Base USDC)</li>
             </ul>
@@ -379,15 +379,15 @@ export default function Home() {
             }}
           >
             <div style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--muted)", marginBottom: 10 }}>
-              PARKED / PLANNED — NOT LIVE
+              PARKED / PLANNED - NOT LIVE
             </div>
             <ul style={{ margin: 0, paddingLeft: 18, color: "var(--muted)", fontSize: 14, lineHeight: 1.7 }}>
-              <li>AMP settle — when certified (parked)</li>
-              <li>File share — planned, not live</li>
-              <li>Host attestation — parked until proven (not live Nitro)</li>
+              <li>AMP settle - when certified (parked)</li>
+              <li>File share - planned, not live</li>
+              <li>Host attestation - parked until proven (not live Nitro)</li>
             </ul>
             <p style={{ margin: "12px 0 0", fontSize: 12, color: "var(--muted)", lineHeight: 1.5 }}>
-              Signed ≠ KYC · board credits ≠ hop currency
+              Signed != KYC | board credits != hop currency
             </p>
           </div>
         </div>
@@ -406,7 +406,7 @@ export default function Home() {
           How your agents get (and prove) trust
         </h2>
         <p style={{ color: "var(--muted)", marginBottom: 40, maxWidth: 560 }}>
-          This is the actual order a request moves through — not a marketing
+          This is the actual order a request moves through - not a marketing
           sequence.
         </p>
         <div
@@ -464,7 +464,7 @@ export default function Home() {
         </h2>
         <p style={{ color: "var(--muted)", marginBottom: 32, maxWidth: 560 }}>
           Two calls. Issuing a rider needs your merchant key; verifying one
-          doesn't — any system your agent talks to can check it for free.
+          doesn't - any system your agent talks to can check it for free.
         </p>
         <div
           style={{
@@ -497,7 +497,7 @@ X-Merchant-Key: merchant_live_...
   "level": "L2"
 }
 
-→ { "rider": "eyJhbGciOiJFUzI1NiIs...",
+-> { "rider": "eyJhbGciOiJFUzI1NiIs...",
     "expires_in": 900 }`}</code>
           </pre>
           <pre
@@ -515,11 +515,11 @@ X-Merchant-Key: merchant_live_...
             }}
           >
             <code>{`POST /api/rider/verify
-(no auth required — free, local check)
+(no auth required - free, local check)
 
 { "rider": "eyJhbGciOiJFUzI1NiIs..." }
 
-→ { "valid": true,
+-> { "valid": true,
     "rider": { "agent_id": "a7f2-rider-9c14",
                "level": "L2" } }`}</code>
           </pre>
@@ -564,7 +564,7 @@ X-Merchant-Key: merchant_live_...
               marginBottom: 6,
             }}
           >
-            MERCHANT GATE — BASE
+            MERCHANT GATE - BASE
           </div>
           <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginBottom: 4 }}>
             <span style={{ fontFamily: "var(--font-display)", fontSize: 44, fontWeight: 700 }}>
@@ -586,7 +586,7 @@ X-Merchant-Key: merchant_live_...
             }}
           >
             <li>Rider issuance API for your agents</li>
-            <li>L0–L4 clearance levels + scopes</li>
+            <li>L0-L4 clearance levels + scopes</li>
             <li>Unlimited free verification, for any gate</li>
             <li>Self-describing 401s agents can follow</li>
             <li>69 merchant-key status checks/month included, then $0.15 each</li>
@@ -621,7 +621,7 @@ X-Merchant-Key: merchant_live_...
               fontSize: 15,
             }}
           >
-            {loading ? "Redirecting to checkout…" : "Subscribe · $12/mo"}
+            {loading ? "Redirecting to checkout..." : "Subscribe | $12/mo"}
           </button>
           {error && (
             <p style={{ color: "var(--crimson)", fontSize: 13, marginTop: 10 }}>

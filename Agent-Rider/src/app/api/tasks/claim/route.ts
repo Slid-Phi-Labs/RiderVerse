@@ -21,13 +21,13 @@ export async function POST(req: NextRequest) {
 
   const body = await req.json().catch(() => ({}));
 
-  // 1) Local citizen receipt shape (unchanged) — studio:"not_called"
+  // 1) Local citizen receipt shape (unchanged) - studio:"not_called"
   const citizenGate = checkCitizenReceiptGate(body);
   if (!isCitizenGateOk(citizenGate)) {
     return NextResponse.json(citizenGate.body, { status: citizenGate.status });
   }
 
-  // 2) Rider → Studio POST /api/pass when CUNI_STUDIO_PASS_REQUIRED or body.studio_pass
+  // 2) Rider -> Studio POST /api/pass when CUNI_STUDIO_PASS_REQUIRED or body.studio_pass
   const studioGate = await checkStudioPassGate(body);
   if (!isStudioPassGateOk(studioGate)) {
     return NextResponse.json(studioGate.body, { status: studioGate.status });

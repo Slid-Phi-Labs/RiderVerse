@@ -1,8 +1,8 @@
 /**
- * Tollkeeper signed receipts — typed wrapper.
+ * Tollkeeper signed receipts - typed wrapper.
  * Pure logic lives in toll-receipt-core.mjs (selftest-importable, node:crypto).
  *
- * Production signing key: the DEDICATED TOLL_SIGNING_KEY ES256 pair — never
+ * Production signing key: the DEDICATED TOLL_SIGNING_KEY ES256 pair - never
  * the Rider identity key. kid is the RFC 7638 JWK thumbprint. The JWKS
  * carries the Rider identity key (backwards compat), the current toll
  * signer, previous toll signers in their grace period, and a "revoked" list;
