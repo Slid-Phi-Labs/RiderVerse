@@ -1,3 +1,5 @@
+> **Consolidated:** this project moved into the private monorepo `Slid-Phi-Labs/agent-rider` at `verse/` on 2026-12-21. This repository is archived; full history is preserved in the monorepo (see its PROVENANCE.md).
+
 # RiderVerse
 
 The Name of the Slid Phi machine: signed identity for AI agents.
